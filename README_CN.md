@@ -101,7 +101,7 @@ python3 scripts/plot_paper_figures.py --style ai --layout double \
   --add-run /path/to/my_protocol_run --add-label "Ours" --latex --out-dir paper_figures/ai
 ```
 
-此外，网页端榜单与图表下方也已直接提供 **复制 LaTeX 表格** 与 **导出矢量 SVG ↓** 快捷按钮。
+常用选项：`--label-mode smart|all`（默认 `smart` 自动避让密集 Pareto 前沿标注）与 `--no-title`（去掉图内标题以便直接配 LaTeX `\caption{}`）。此外，网页端榜单与图表下方也已直接提供 **复制 LaTeX 表格**、**导出矢量 SVG ↓** 以及 **拖拽框选放大** 功能。
 
 ---
 

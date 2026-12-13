@@ -95,7 +95,7 @@ python3 scripts/plot_paper_figures.py --style ai --layout double \
   --add-run /path/to/my_protocol_run --add-label "Ours" --latex --out-dir paper_figures/ai
 ```
 
-You can also click **Copy LaTeX** or **Export SVG ↓** directly on the live leaderboard page.
+Useful flags: `--label-mode smart|all` (default `smart` declutters dense Pareto frontiers automatically) and `--no-title` (omits internal figure titles when using LaTeX `\caption{}`). You can also click **Copy LaTeX** or **Export SVG ↓** (and drag-to-zoom dense clusters) directly on the live leaderboard page.
 
 ## Citation
 
