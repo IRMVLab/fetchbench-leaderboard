@@ -24,6 +24,9 @@ protocol = ["fetchbench-protocol @ git+https://github.com/ZhouYixuanRobtic/fetch
 Repository = "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard"
 Protocol = "https://github.com/ZhouYixuanRobtic/fetchbench-protocol"
 
+[tool.hatch.metadata]
+allow-direct-references = true
+
 [tool.hatch.build.targets.wheel]
 only-include = ["scripts", "protocols", "schemas"]
 
