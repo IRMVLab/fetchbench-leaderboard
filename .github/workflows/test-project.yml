@@ -1,0 +1,31 @@
+name: Test proposed project changes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - 'submissions/**'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install '.[test,exact]'
+      - run: python -c "import fcl, scipy, trimesh"
+      - run: python -m pytest -q
+      - run: python scripts/validate_submission.py --all
+      - run: python scripts/audit_trajectories.py --all
+      - run: python scripts/build_leaderboard.py
+      - run: node --check site/assets/app.js

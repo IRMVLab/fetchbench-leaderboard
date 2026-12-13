@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "scene_name": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_]{1,100}$"
+      },
+      "task_id": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+      },
+      "category": {
+        "enum": [
+          "on_table",
+          "in_drawer",
+          "on_shelf",
+          "in_basket"
+        ]
+      },
+      "official_success": {
+        "type": "boolean"
+      },
+      "official_zxe": {
+        "type": "boolean"
+      },
+      "strict_cf_success": {
+        "type": "boolean"
+      },
+      "pure_approach_ok": {
+        "type": "boolean"
+      },
+      "pure_retrieval_ok": {
+        "type": "boolean"
+      },
+      "grasp_contact_ok": {
+        "type": "boolean"
+      },
+      "retract_contact_ok": {
+        "type": "boolean"
+      },
+      "app_gt_mesh_col": {
+        "type": "boolean"
+      },
+      "ret_gt_mesh_col": {
+        "type": "boolean"
+      },
+      "failure_bucket": {
+        "enum": [
+          "success",
+          "physical_grasp_slip",
+          "retrieval_plan_fail",
+          "retrieval_collision",
+          "approach_plan_fail",
+          "approach_collision",
+          "start_invalid"
+        ]
+      },
+      "build_ms": {
+        "type": "number",
+        "minimum": 0
+      },
+      "ik_ms": {
+        "type": "number",
+        "minimum": 0
+      },
+      "plan_ms": {
+        "type": "number",
+        "minimum": 0
+      },
+      "total_wall_ms": {
+        "type": "number",
+        "minimum": 0
+      },
+      "eval_flags": {
+        "type": "object",
+        "properties": {
+          "z": {
+            "type": "boolean"
+          },
+          "x": {
+            "type": "boolean"
+          },
+          "e": {
+            "type": "boolean"
+          },
+          "approach_e": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "z",
+          "x",
+          "e",
+          "approach_e"
+        ],
+        "additionalProperties": false
+      },
+      "grasp_candidates": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "translation_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "rotation": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "translation_m",
+            "rotation"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 0,
+        "maxItems": 4096
+      },
+      "grasp_diag": {
+        "type": "object",
+        "properties": {
+          "n_proposed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096
+          },
+          "n_so3_valid": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096
+          }
+        },
+        "required": [
+          "n_proposed",
+          "n_so3_valid"
+        ],
+        "additionalProperties": false
+      },
+      "settle_diag": {
+        "type": "object",
+        "properties": {
+          "target_drop_z_m": {
+            "type": "number"
+          },
+          "target_disp_m": {
+            "type": "number"
+          },
+          "max_distractor_drop_z_m": {
+            "type": "number"
+          },
+          "max_distractor_disp_m": {
+            "type": "number"
+          },
+          "dropped": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "dropped"
+        ],
+        "additionalProperties": false
+      },
+      "exact_mesh_audit": {
+        "type": "object",
+        "properties": {
+          "auditor_mesh_source": {
+            "const": "fetchbench_collision_cvx"
+          },
+          "approach": {
+            "$ref": "#/$defs/phaseMeshAudit"
+          },
+          "retrieval": {
+            "$ref": "#/$defs/phaseMeshAudit"
+          }
+        },
+        "required": [
+          "auditor_mesh_source",
+          "approach",
+          "retrieval"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "scene_name",
+      "task_id",
+      "category",
+      "official_success",
+      "strict_cf_success",
+      "pure_approach_ok",
+      "pure_retrieval_ok",
+      "app_gt_mesh_col",
+      "ret_gt_mesh_col",
+      "failure_bucket",
+      "build_ms",
+      "ik_ms",
+      "plan_ms"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 52,
+  "maxItems": 52,
+  "$defs": {
+    "phaseMeshAudit": {
+      "type": "object",
+      "properties": {
+        "audited_pts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "col_steps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20000
+        },
+        "col_step": {
+          "type": "integer",
+          "minimum": -1,
+          "maximum": 19999
+        },
+        "col_body": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "max_pen_mm": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "audited_pts",
+        "col_steps",
+        "col_step",
+        "col_body",
+        "max_pen_mm"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

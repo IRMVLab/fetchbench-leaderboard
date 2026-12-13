@@ -1,0 +1,124 @@
+# FetchBench++ 公开排行榜（Public Leaderboard）
+
+[English](README.md) | **简体中文**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Protocol v2.0](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.0.0-246744.svg)](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)
+
+面向 FetchBench 固定 **52 任务**评测集的 GitHub Pages 公开排行榜与提交证据校验系统，覆盖**运动规划、抓取规划、联合抓取-运动规划**三大赛道，底层由 **[fetchbench-protocol v2.0.0](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** 驱动，并基于 [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html)。
+
+<p align="center">
+  <img src="site/assets/showcase/showcase_4cat_strictcf.gif" alt="FetchBench++ 四类场景 StrictCF 严格零碰撞成功回放" width="88%">
+  <br>
+  <em>当前总榜 <code>StrictCF</code> 第一基线（<code>GraspGen + curobo_v2_fast (1,451 球)</code>，22/52 = 42.3% StrictCF，0/52 开局掉落）覆盖四类场景几何的真实 MuJoCo 零碰撞回放。</em>
+</p>
+
+### 为什么要发展 FetchBench++？
+
+原版 FetchBench 依赖已停更的 Python 3.8 Isaac Gym（串行跑完 52 题需 15–40 分钟，且存在 PhysX 开局静置掉落）、缺少精确三角网格碰撞审计（机械臂穿模隔板仍可能算成功），并在点云模式下存在 GT Mesh IK 泄露。**FetchBench++（`v2.0`）** 针对性地解决了这些问题，让算法对比更快、更干净、更可复现：
+
+- **约 `99 秒` 跑完全量 52 题**：`fetchbench-protocol v2.0.0`（8 路并行 MuJoCo，单卡 RTX 4090）跑完完整 52 任务仅需 **`92.5–107.4 s`**（`curobo_v2_fast` / `GraspGen`）、**`101.5–126.1 s`**（`VAMP`）或 **`198.5 s`**（`OMPL RRT-Connect` Mesh），全量 52 题 C++17 精确三角网格审计仅需 **`< 1 s`**。
+- **开局零掉落与 `52/52` 主分母**：对齐 35 N 稳态夹持力的 MuJoCo 后端实现 **0/52 开局掉落**（最大目标 Δz = `0.31 mm`），主榜全面采用干净的 52 题分母。
+- **严格零碰撞 `StrictCF` + 三赛道解耦**：Track A 固定真值抓取；Track B 锁定开源 C++ OMPL `RRT-Connect`（`ompl_rrtconnect`，候选上限 200）；Track C 评测联合抓取-运动流水线与端到端策略，配套 7 桶失败归因与中英双语交互榜单。
+
+---
+
+## 本地预览与构建
+
+用浏览器直接打开 [site/index.html](site/index.html) 即可本地预览（页面会自动加载同步生成的 `site/data/leaderboard.js`），也可以通过 HTTP 静态服务器查看。运行完整测试套件、校验全部提交并重新生成站点数据：
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install '.[test,exact]'
+pytest -q
+python3 scripts/validate_submission.py --all
+python3 scripts/audit_trajectories.py --all
+python3 scripts/build_leaderboard.py
+python3 -m http.server 8000 --directory site
+```
+
+如需同时安装配套的协议 SDK（`fetchbench-protocol v2.0.0`）：
+
+```sh
+python -m pip install '.[protocol]'
+```
+
+---
+
+## 如何提交榜单成绩
+
+1. **安装锁定版评测协议**（`fetchbench-protocol v2.0.0`）：
+   ```sh
+   pip install "git+https://github.com/ZhouYixuanRobtic/fetchbench-protocol.git@v2.0.0"
+   ```
+2. **跑完全量 52 个公开任务**：通过 `fb.evaluate(...)` 运行你的轻量 `fb.Planner` 适配器（示例见 [fetchbench-protocol](https://github.com/ZhouYixuanRobtic/fetchbench-protocol) 中的 `examples/`），并使用 `output_dir=...` 保存完整评测包（必须保留所有 52 题记录，包含失败与超时任务）。
+3. **一键转换为榜单提交目录**（输出到 `submissions/<track>/<submission_id>/`）：
+   ```sh
+   python3 scripts/import_protocol_run.py /path/to/protocol_run \
+     submissions/motion_planning/my-planner-mesh \
+     --submission-id my-planner-mesh \
+     --method-name "My Planner" \
+     --authors "Alice Author" "Bob Author" \
+     --affiliation "Your Lab" \
+     --paper-url "https://arxiv.org/abs/xxxx.xxxxx" \
+     --repo-url "https://github.com/your-org/your-repo" \
+     --commit-sha "<40位公开仓库commit SHA>"
+   ```
+   申请 **Tier 2**（`tier2_traj_audited`）时，请一并附上评测端签名的 `execution_receipt.json` 以及 `trajectories.npz`（≤ 5 MB）或经校验的 GitHub Release `trajectories.manifest.json`；Track B Tier 1–2 还需保留每题的 `grasp_candidates`。
+4. **本地校验并提交纯数据 PR**：
+   ```sh
+   python3 scripts/validate_submission.py submissions/<track>/<submission_id>
+   ```
+   生产级校验会自动检查 JSON Schema 合规性、`/52` 指标与 7 桶归因精确重算、耗时守恒（`build + ik + plan == total_wall`）、公开仓库 `commit_sha` 匿名可达性，以及（针对 Tier 1–2 与隔离 Partial-PC）Ed25519 签名与轨迹合法性。
+
+---
+
+### 核心评分指标说明
+
+| 指标列 | 定义（主分母 = **52**） |
+| --- | --- |
+| **Fetch (`z&x`)** | 目标物体被成功抬升（`z ≥ 0.28 m`）并取出至自由空间（`x ≤ 0.15 m`）。 |
+| **Official (`z&x&e`)** | 上游 FetchBench `eval()["success"]`：在 `z & x` 基础上要求所有干扰物最大位移 `< 0.10 m`。 |
+| **StrictCF (zero-col)** | 在 `Official (z&x&e)` 基础上进一步要求接近阶段无干扰（`approach_e`）且接近与回撤两阶段**零精确三角网格碰撞**。 |
+
+点击排行榜任意一行即可展开查看：7 桶失败归因条形图、四类场景几何分布（`on_table` / `in_drawer` / `on_shelf` / `in_basket`）、阶段耗时分解与硬件/仿真后端溯源。详细规则请参阅 [protocols/evaluation_protocol.md](protocols/evaluation_protocol.md) 与 [protocols/anti_hacking.md](protocols/anti_hacking.md)。
+
+---
+
+## 引用格式（Citation）
+
+如果你在研究中使用了 FetchBench++ 评测协议或公开排行榜，请**同时引用**本项目与原始 **FetchBench** 基准论文：
+
+```bibtex
+@misc{zhou2026fetchbenchprotocol,
+  title   = {FetchBench++: Standardized Evaluation Protocol, Exact-Mesh Audit, and Public Leaderboard for Cluttered Fetch Manipulation},
+  author  = {Zhou, Yixuan and Wang, Hesheng},
+  year    = {2026},
+  url     = {https://github.com/ZhouYixuanRobtic/fetchbench-protocol}
+}
+
+@inproceedings{han2024fetchbench,
+  title     = {FetchBench: A Simulation Benchmark for Robot Fetching},
+  author    = {Han, Beining and Parakh, Meenal and Geng, Derek and Defay, Jack A and Gan, Luyang and Deng, Jia},
+  booktitle = {Proceedings of the 8th Conference on Robot Learning (CoRL)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {270},
+  pages     = {3053--3071},
+  year      = {2024},
+  publisher = {PMLR},
+  url       = {https://proceedings.mlr.press/v270/han25a.html}
+}
+```
+
+---
+
+## GitHub Pages 自动部署
+
+在仓库设置中开启 **Settings → Pages → Build and deployment → GitHub Actions**。当仓库设为公开（Public）后，[Deploy GitHub Pages](.github/workflows/deploy-pages.yml) 工作流会在每次推送 `main` 时自动校验全部提交、重建 `site/data/leaderboard.{json,js}` 并发布 `site/` 静态站点。
+
+---
+
+## 开源协议（License）
+
+本仓库源代码、Schema、校验脚本与站点资源均采用 **[MIT License](LICENSE)** 开源（`Copyright (c) 2026 Yixuan Zhou, Hesheng Wang`）。上游 FetchBench 场景资产与机械臂网格仍遵循其原始许可协议。

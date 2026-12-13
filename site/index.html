@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The public FetchBench++ leaderboard for motion planning, grasp planning, and joint grasp-motion methods on 52 fixed tasks (~99 s full evaluation).">
+  <title>FetchBench++ · Public Leaderboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">FB</span> FetchBench++</a>
+      <nav aria-label="Site navigation">
+        <a id="sdk-link" href="https://github.com/ZhouYixuanRobtic/fetchbench-protocol" rel="noopener noreferrer" target="_blank">Protocol SDK ↗</a>
+        <a id="protocol-link" href="https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/blob/main/protocols/evaluation_protocol.md" rel="noopener noreferrer" target="_blank">Protocol ↗</a>
+        <a id="submit-link" href="https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/blob/main/README.md#submit-a-result" rel="noopener noreferrer" target="_blank">Submit ↗</a>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="signal"></span> <span id="hero-eyebrow">FETCHBENCH++ / PROTOCOL V2.0 · 52 TASKS · ~99s FULL RUN</span></p>
+        <h1 id="page-title">FetchBench++<br>Leaderboard<span>.</span></h1>
+        <p id="hero-desc">Standardized 52-task evaluation in ~99 s (8-worker MuJoCo) with &lt;1 s C++17 exact triangle-mesh collision auditing. Track A fixes ground-truth grasps; Track B fixes open-source OMPL <code>RRT-Connect</code>; Track C evaluates joint grasp-motion pipelines &amp; policies.</p>
+      </div>
+      <dl aria-label="Benchmark size" class="hero-stats">
+        <div><dt id="stat-tasks">Fixed tasks</dt><dd>52</dd></div>
+        <div><dt id="stat-speed">52-task eval</dt><dd>~99s</dd></div>
+        <div><dt id="stat-inputs">Scene inputs</dt><dd>3</dd></div>
+        <div><dt id="stat-tracks">Planning tracks</dt><dd>3</dd></div>
+      </dl>
+    </section>
+
+    <section class="scoreboard" aria-labelledby="ranking-title">
+      <div class="section-heading"><h2 id="ranking-title">Rankings</h2><span id="release-state" class="pill" hidden></span></div>
+      <div class="track-tabs" role="tablist" aria-label="Planning track">
+        <button id="track-a" role="tab" aria-selected="true" aria-controls="rank-panel" data-track="motion_planning"><b>A</b> <span data-i18n="track_a">Motion Planning</span></button>
+        <button id="track-b" role="tab" aria-selected="false" aria-controls="rank-panel" data-track="grasp_planning" tabindex="-1"><b>B</b> <span data-i18n="track_b">Grasp Planning</span></button>
+        <button id="track-c" role="tab" aria-selected="false" aria-controls="rank-panel" data-track="joint_grasp_motion" tabindex="-1"><b>C</b> <span data-i18n="track_c">Joint Grasp-Motion</span></button>
+      </div>
+      <div id="rank-panel" role="tabpanel" aria-labelledby="track-a">
+        <div class="controls">
+          <label><span data-i18n="filter_mode">Scene input</span><select id="mode"></select></label>
+          <label><span data-i18n="filter_backend">Backend</span><select id="backend">
+            <option value="">All backends</option>
+            <option value="mujoco">MuJoCo (v2.0)</option>
+            <option value="isaacgym">Isaac Gym</option>
+          </select></label>
+          <label><span data-i18n="filter_budget">Budget</span><select id="budget">
+            <option value="">All budgets</option><option value="official_60s">Official 60s</option>
+            <option value="fast_5s">Fast ≤5s</option><option value="custom">Custom</option>
+          </select></label>
+          <label><span data-i18n="filter_tier">Verification</span><select id="tier">
+            <option value="">All tiers</option><option value="tier1_docker_reproduced">Tier 1 · Docker reproduced</option>
+            <option value="tier2_traj_audited">Tier 2 · Trajectory audited</option>
+            <option value="tier3_log_verified">Tier 3 · Log verified</option>
+            <option value="tier4_paper_reported">Tier 4 · Paper reported</option>
+          </select></label>
+          <label><span data-i18n="filter_gpu">GPU</span><select id="gpu"><option value="">All GPUs</option></select></label>
+          <label class="search-label"><span data-i18n="filter_search">Search</span><input id="search" type="search" placeholder="Method or author"></label>
+        </div>
+        <div class="table-meta">
+          <span id="result-count" role="status">Loading rankings…</span>
+          <span id="hardware-notice" class="warning" hidden>⚠ Cross-hardware or cross-backend comparison · filter by backend and GPU to compare timings cleanly.</span>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Sortable rankings" tabindex="0">
+          <table class="leader-table">
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col" data-i18n="col_method">Method / evidence</th>
+                <th rowspan="2" scope="col" data-sort="official_success"><button><span class="lbl" data-i18n="col_fetch">Fetch</span> <small>(z&amp;x)</small><span class="sort-arrow"></span></button></th>
+                <th rowspan="2" scope="col" data-sort="official_zxe"><button><span class="lbl" data-i18n="col_official">Official</span> <small>(z&amp;x&amp;e)</small><span class="sort-arrow"></span></button></th>
+                <th rowspan="2" scope="col" data-sort="strict_cf_success"><button><span class="lbl" data-i18n="col_strict">StrictCF</span> <small data-i18n="col_strict_sub">(zero-col)</small><span class="sort-arrow"></span></button></th>
+                <th colspan="2" scope="colgroup" data-i18n="col_pure">Pure planning</th>
+                <th colspan="2" scope="colgroup" data-i18n="col_mesh_col">GT mesh col.</th>
+                <th rowspan="2" scope="col" data-sort="wall"><button title="Wall median in milliseconds, with Build / Online IK / Plan medians below"><span class="lbl" data-i18n="col_wall">Wall med.</span><small>ms</small><span class="sort-arrow"></span></button></th>
+                <th rowspan="2" scope="col" data-i18n="col_hw">Budget / GPU</th>
+              </tr>
+              <tr>
+                <th scope="col" data-sort="pure_approach_ok"><button><span class="lbl" data-i18n="col_app">App</span><span class="sort-arrow"></span></button></th>
+                <th scope="col" data-sort="pure_retrieval_ok"><button><span class="lbl" data-i18n="col_ret">Ret</span><span class="sort-arrow"></span></button></th>
+                <th scope="col" data-sort="app_gt_mesh_col"><button><span class="lbl" data-i18n="col_app">App</span><span class="sort-arrow"></span></button></th>
+                <th scope="col" data-sort="ret_gt_mesh_col"><button><span class="lbl" data-i18n="col_ret">Ret</span><span class="sort-arrow"></span></button></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="caption" id="table-caption"></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="pareto-title" class="chart-section">
+      <div class="section-heading chart-heading">
+        <div>
+          <h2 id="pareto-title">Speed vs. Success Trade-off</h2>
+          <p id="pareto-sub">Pareto frontier of median planning latency against 52-task success rate (higher &amp; further left is better).</p>
+        </div>
+        <div class="chart-controls">
+          <div class="toggle" aria-label="Success metric">
+            <button data-axis="strict_cf_success" aria-pressed="true" data-i18n="axis_strict">StrictCF</button>
+            <button data-axis="official_zxe" aria-pressed="false" data-i18n="axis_official">Official (z&amp;x&amp;e)</button>
+            <button data-axis="official_success" aria-pressed="false" data-i18n="axis_fetch">Fetch (z&amp;x)</button>
+          </div>
+          <div class="toggle" aria-label="Y-axis scale">
+            <button data-scale="zoom" aria-pressed="true" data-i18n="scale_zoom">Auto-zoom</button>
+            <button data-scale="full" aria-pressed="false">0–100%</button>
+          </div>
+        </div>
+      </div>
+      <div class="plot-frame">
+        <div class="chart-legend" id="chart-legend"></div>
+        <div class="plot-stage">
+          <div id="plot"></div>
+          <div id="plot-tooltip" class="plot-tooltip" role="tooltip" hidden></div>
+        </div>
+        <p class="caption" id="plot-note">Click any point to expand full 52-task diagnostics in the table above.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="showcase-title" class="showcase-section">
+      <div class="section-heading">
+        <div>
+          <h2 id="showcase-title">Top StrictCF Rollout Showcase</h2>
+          <p id="showcase-sub">Zero-collision MuJoCo 35 N rollouts from the current #1 overall baseline (<code>GraspGen + curobo_v2_fast (1451-sph)</code>, 22/52 = 42.3% StrictCF) across all four geometry categories.</p>
+        </div>
+        <span class="pill" data-i18n="showcase_pill">0.0 mm GT mesh col.</span>
+      </div>
+      <div class="showcase-grid">
+        <figure class="showcase-card">
+          <video autoplay loop muted playsinline preload="metadata" poster="assets/showcase/on_table.jpg">
+            <source src="assets/showcase/on_table.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong data-i18n="sc_table">On Table · RigidObjDesk_0 t1</strong>
+            <span class="sc-pass">StrictCF PASS</span>
+          </figcaption>
+        </figure>
+        <figure class="showcase-card">
+          <video autoplay loop muted playsinline preload="metadata" poster="assets/showcase/in_drawer.jpg">
+            <source src="assets/showcase/in_drawer.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong data-i18n="sc_drawer">In Drawer · DrawerShelf_0 t0</strong>
+            <span class="sc-pass">StrictCF PASS</span>
+          </figcaption>
+        </figure>
+        <figure class="showcase-card">
+          <video autoplay loop muted playsinline preload="metadata" poster="assets/showcase/on_shelf.jpg">
+            <source src="assets/showcase/on_shelf.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong data-i18n="sc_shelf">On Shelf · LargeShelf_0 t1</strong>
+            <span class="sc-pass">StrictCF PASS</span>
+          </figcaption>
+        </figure>
+        <figure class="showcase-card">
+          <video autoplay loop muted playsinline preload="metadata" poster="assets/showcase/in_basket.jpg">
+            <source src="assets/showcase/in_basket.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <strong data-i18n="sc_basket">In Basket · LargeShelfDesk_0 t0</strong>
+            <span class="sc-pass">StrictCF PASS</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <details class="dataset-notes">
+      <summary id="notes-title">Dataset &amp; Backend Physics Notes</summary>
+      <p id="notes-p1"></p>
+    </details>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span id="footer-title">FetchBench++ Public Leaderboard · MIT License</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <a href="https://github.com/ZhouYixuanRobtic/fetchbench-protocol" rel="noopener noreferrer" target="_blank">fetchbench-protocol v2.0 ↗</a>
+        <a href="https://proceedings.mlr.press/v270/han25a.html" rel="noopener noreferrer" target="_blank">Han et al. · CoRL 2024 ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

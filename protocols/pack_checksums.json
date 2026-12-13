@@ -1,0 +1,55 @@
+{
+  "protocol_version": "2.0",
+  "protocol_repo": "https://github.com/ZhouYixuanRobtic/fetchbench-protocol",
+  "protocol_tag": "v2.0.0",
+  "protocol_commit": "103f96c34c1d38fda7355713b08ba4579bc24fd0",
+  "upstream_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+  "production": {
+    "packs": {
+      "ga_pack": null,
+      "graspgen_pack": null,
+      "frozen_ik_pack": null
+    },
+    "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+    "fixed_eval_client_version": "fetchbench-protocol==2.0.0",
+    "sim_backends": [
+      "mujoco",
+      "isaacgym"
+    ],
+    "fixed_motion_planner": {
+      "id": "ompl_rrtconnect",
+      "version": "fetchbench-protocol==2.0.0",
+      "ompl_planner": "RRTConnect",
+      "max_grasp_candidates": 200
+    },
+    "maintainer_public_keys": {},
+    "maintainer_github_user_ids": [
+      39017590
+    ],
+    "evaluator_public_keys": {}
+  },
+  "demo": {
+    "packs": {
+      "ga_pack": "8b0c6ab30008c0d5086924486b08d31cd67760c6b63bb507505fa9ce986c8c5e",
+      "graspgen_pack": "35754a2371aa30f6d03947e477184351617f5969f6b6a6cf82bdd2eb2a56cd49",
+      "frozen_ik_pack": "39d541b0b6be7e6d081e7b28717ec63693befaed1a08517d61bf757277dbb5f5"
+    },
+    "fixed_eval_client_version": "demo-evaluator-v1",
+    "fixed_motion_planner": {
+      "id": "demo-frozen-planner",
+      "version": "demo-v1",
+      "max_grasp_candidates": 32
+    },
+    "execution_receipt_sha256": {
+      "demo-canopy": "bf8948aa48e40613e89aceab599181bc18df4b37e41f6dea98f823969b514792",
+      "demo-vector": "897b376db06b4a664e8de7c218a2da287da552ea10fca5a74546667957bc5be6",
+      "demo-atlas": "82d5595dbaa9e53336728168b33635aaa948cab7292193ccb260940a24f6db09"
+    }
+  },
+  "generation": "Protocol v2.0 pins fetchbench-protocol==2.0.0 (tag v2.0.0), the open-source OMPL RRT-Connect (ompl_rrtconnect) Track B planner lock, and upstream FetchBench assets commit 2ed02606. Legacy tarball packs remain optional for v2.0 direct-mount runs and strictly verified when provided.",
+  "public_git_hosts": [
+    "github.com",
+    "gitlab.com",
+    "codeberg.org"
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "submission_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "method_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 250
+    },
+    "track": {
+      "enum": [
+        "motion_planning",
+        "grasp_planning",
+        "joint_grasp_motion"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "exact-mesh",
+        "full-pc",
+        "partial-pc",
+        "GA-Mesh",
+        "GA-Full-PC",
+        "GA-Partial-PC",
+        "GraspGen-Mesh",
+        "GraspGen-Full-PC",
+        "GraspGen-Partial-PC"
+      ]
+    },
+    "protocol_version": {
+      "enum": [
+        "1.2",
+        "2.0"
+      ]
+    },
+    "sim_backend": {
+      "enum": [
+        "mujoco",
+        "isaacgym"
+      ]
+    },
+    "sim_backend_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "isolation": {
+      "enum": [
+        "in_process",
+        "subprocess",
+        "docker"
+      ]
+    },
+    "upstream_assets_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 250
+      },
+      "minItems": 1,
+      "maxItems": 30
+    },
+    "affiliation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 250
+    },
+    "paper_url": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 2048
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "repo_url": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 2048
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "commit_sha": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "verification_tier": {
+      "enum": [
+        "tier1_docker_reproduced",
+        "tier2_traj_audited",
+        "tier3_log_verified",
+        "tier4_paper_reported"
+      ]
+    },
+    "budget_tier": {
+      "enum": [
+        "official_60s",
+        "fast_5s",
+        "custom"
+      ]
+    },
+    "timeout_s": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hardware": {
+      "type": "object",
+      "properties": {
+        "gpu": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "cpu": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "num_threads": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ram_gb": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "gpu",
+        "cpu",
+        "num_threads",
+        "ram_gb"
+      ],
+      "additionalProperties": false
+    },
+    "fairness_declaration": {
+      "type": "object",
+      "properties": {
+        "online_ik_included": {
+          "type": "boolean"
+        },
+        "zero_scene_cache": {
+          "type": "boolean"
+        },
+        "partial_pc_no_gt_access": {
+          "type": "boolean"
+        },
+        "fixed_eval_client_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        }
+      },
+      "required": [
+        "online_ik_included",
+        "zero_scene_cache",
+        "partial_pc_no_gt_access",
+        "fixed_eval_client_version"
+      ],
+      "additionalProperties": false
+    },
+    "pack_sha256": {
+      "type": "object",
+      "properties": {
+        "ga_pack": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "graspgen_pack": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frozen_ik_pack": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ga_pack",
+        "graspgen_pack",
+        "frozen_ik_pack"
+      ],
+      "additionalProperties": false
+    },
+    "timing_breakdown_ms": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "build_med_ms": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ik_med_ms": {
+              "type": "number",
+              "minimum": 0
+            },
+            "plan_med_ms": {
+              "type": "number",
+              "minimum": 0
+            },
+            "total_wall_med_ms": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "build_med_ms",
+            "ik_med_ms",
+            "plan_med_ms",
+            "total_wall_med_ms"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "media_urls": {
+      "type": "object",
+      "properties": {
+        "contact_sheet_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 2048
+        },
+        "failure_video_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 2048
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "grasp_eval_meta": {
+      "type": "object",
+      "properties": {
+        "fixed_motion_planner_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "fixed_motion_planner_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250
+        },
+        "max_grasp_candidates": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "ompl_planner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "sphere_yml_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "so3_orthogonality_max_err": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 0.0001
+        }
+      },
+      "required": [
+        "fixed_motion_planner_id",
+        "fixed_motion_planner_version",
+        "max_grasp_candidates"
+      ],
+      "additionalProperties": false
+    },
+    "demo": {
+      "type": "boolean"
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 250,
+      "pattern": "^(HEAD|refs/(heads|tags)/.+)$"
+    }
+  },
+  "required": [
+    "submission_id",
+    "method_name",
+    "track",
+    "mode",
+    "authors",
+    "affiliation",
+    "paper_url",
+    "repo_url",
+    "commit_sha",
+    "date",
+    "verification_tier",
+    "budget_tier",
+    "timeout_s",
+    "hardware",
+    "fairness_declaration",
+    "timing_breakdown_ms"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "track": {
+            "const": "grasp_planning"
+          },
+          "verification_tier": {
+            "not": {
+              "const": "tier4_paper_reported"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "grasp_eval_meta"
+        ]
+      }
+    }
+  ]
+}

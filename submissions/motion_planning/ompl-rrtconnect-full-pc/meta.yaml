@@ -1,0 +1,40 @@
+submission_id: ompl-rrtconnect-full-pc
+method_name: OMPL RRT-Connect
+track: motion_planning
+mode: full-pc
+protocol_version: '2.0'
+sim_backend: mujoco
+sim_backend_version: mujoco_4.1.0_cpu
+isolation: in_process
+upstream_assets_commit: 2ed02606aff62372e842d6238517ebc248500da6
+authors:
+- Ioan A. Sucan
+- Mark Moll
+- Lydia E. Kavraki
+affiliation: Rice University / FetchBench Reference (evaluated via fetchbench-protocol
+  v2.0.0)
+paper_url: https://doi.org/10.1109/MRA.2012.2205651
+repo_url: https://github.com/ompl/ompl
+commit_sha: 9bf017da5118f570c5ae8260b61667d403d33021
+source_ref: refs/heads/main
+date: '2026-12-13'
+verification_tier: tier3_log_verified
+budget_tier: official_60s
+timeout_s: 60
+hardware:
+  gpu: NVIDIA GeForce RTX 4090
+  cpu: AMD EPYC 7F72 24-Core Processor
+  num_threads: 48
+  ram_gb: 251.6
+fairness_declaration:
+  online_ik_included: true
+  zero_scene_cache: true
+  partial_pc_no_gt_access: false
+  fixed_eval_client_version: fetchbench-protocol==2.0.0
+timing_breakdown_ms:
+  build_med_ms: 270.134155
+  ik_med_ms: 16.278
+  plan_med_ms: 3012.5862825000004
+  total_wall_med_ms: 3145.743787
+notes: Reference MuJoCo 4.1.0 (35 N) Track A baseline using C++ OMPL RRT-Connect +
+  FCL/5mm voxel (planners/ompl_rrtconnect.py).

@@ -1,0 +1,751 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "n": {
+          "const": 52
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "official_success": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 52
+                },
+                "pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "count",
+                "pct"
+              ],
+              "additionalProperties": false
+            },
+            "official_zxe": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 52
+                },
+                "pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "count",
+                "pct"
+              ],
+              "additionalProperties": false
+            },
+            "strict_cf_success": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 52
+                },
+                "pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "count",
+                "pct"
+              ],
+              "additionalProperties": false
+            },
+            "pure_approach_ok": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 52
+                },
+                "pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "count",
+                "pct"
+              ],
+              "additionalProperties": false
+            },
+            "pure_retrieval_ok": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 52
+                },
+                "pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "count",
+                "pct"
+              ],
+              "additionalProperties": false
+            },
+            "app_gt_mesh_col": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 52
+                },
+                "pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "count",
+                "pct"
+              ],
+              "additionalProperties": false
+            },
+            "ret_gt_mesh_col": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 52
+                },
+                "pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "count",
+                "pct"
+              ],
+              "additionalProperties": false
+            },
+            "grasp_contact_ok": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 52
+                },
+                "pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "count",
+                "pct"
+              ],
+              "additionalProperties": false
+            },
+            "retract_contact_ok": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 52
+                },
+                "pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "count",
+                "pct"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "official_success",
+            "strict_cf_success",
+            "pure_approach_ok",
+            "pure_retrieval_ok",
+            "app_gt_mesh_col",
+            "ret_gt_mesh_col"
+          ],
+          "additionalProperties": false
+        },
+        "failure_buckets": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 52
+            },
+            "physical_grasp_slip": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 52
+            },
+            "retrieval_plan_fail": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 52
+            },
+            "retrieval_collision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 52
+            },
+            "approach_plan_fail": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 52
+            },
+            "approach_collision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 52
+            },
+            "start_invalid": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 52
+            }
+          },
+          "required": [
+            "success",
+            "physical_grasp_slip",
+            "retrieval_plan_fail",
+            "retrieval_collision",
+            "approach_plan_fail",
+            "approach_collision",
+            "start_invalid"
+          ],
+          "additionalProperties": false
+        },
+        "categories": {
+          "type": "object",
+          "properties": {
+            "on_table": {
+              "type": "object",
+              "properties": {
+                "n": {
+                  "const": 4
+                },
+                "official": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                },
+                "strict_cf": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "n",
+                "official",
+                "strict_cf"
+              ],
+              "additionalProperties": false
+            },
+            "in_drawer": {
+              "type": "object",
+              "properties": {
+                "n": {
+                  "const": 8
+                },
+                "official": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                },
+                "strict_cf": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "n",
+                "official",
+                "strict_cf"
+              ],
+              "additionalProperties": false
+            },
+            "on_shelf": {
+              "type": "object",
+              "properties": {
+                "n": {
+                  "const": 22
+                },
+                "official": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                },
+                "strict_cf": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "n",
+                "official",
+                "strict_cf"
+              ],
+              "additionalProperties": false
+            },
+            "in_basket": {
+              "type": "object",
+              "properties": {
+                "n": {
+                  "const": 18
+                },
+                "official": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                },
+                "strict_cf": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "n",
+                "official",
+                "strict_cf"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "on_table",
+            "in_drawer",
+            "on_shelf",
+            "in_basket"
+          ],
+          "additionalProperties": false
+        },
+        "timing_breakdown_ms": {
+          "type": "object",
+          "properties": {
+            "build_med_ms": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ik_med_ms": {
+              "type": "number",
+              "minimum": 0
+            },
+            "plan_med_ms": {
+              "type": "number",
+              "minimum": 0
+            },
+            "total_wall_med_ms": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "build_med_ms",
+            "ik_med_ms",
+            "plan_med_ms",
+            "total_wall_med_ms"
+          ],
+          "additionalProperties": false
+        },
+        "settle_diagnostics": {
+          "type": "object",
+          "properties": {
+            "n_checked": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 52
+            },
+            "n_dropped": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 52
+            },
+            "max_target_drop_z_m": {
+              "type": "number"
+            },
+            "max_target_disp_m": {
+              "type": "number"
+            },
+            "max_distractor_disp_m": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "n_checked",
+            "n_dropped"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "n",
+        "metrics",
+        "failure_buckets",
+        "categories",
+        "timing_breakdown_ms"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "n": {
+          "const": 52
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "official_success": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "strict_cf_success": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pure_approach_ok": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pure_retrieval_ok": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "app_gt_mesh_col": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ret_gt_mesh_col": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 52
+                    },
+                    "pct": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "count",
+                    "pct"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "official_success",
+            "strict_cf_success",
+            "pure_approach_ok",
+            "pure_retrieval_ok",
+            "app_gt_mesh_col",
+            "ret_gt_mesh_col"
+          ],
+          "additionalProperties": false
+        },
+        "failure_buckets": {
+          "type": "null"
+        },
+        "categories": {
+          "type": "null"
+        },
+        "timing_breakdown_ms": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "n",
+        "metrics",
+        "failure_buckets",
+        "categories",
+        "timing_breakdown_ms"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
