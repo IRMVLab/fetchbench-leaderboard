@@ -27,8 +27,8 @@ Every submission includes all 52 task records (`per_task.json`), retaining timeo
 ## Success and planning diagnostics
 
 - **Fetch (`z&x`, `official_success`)**: conjunction of final target lift (`z >= 0.28 m`) and free-space retrieval (`x <= 0.15 m`) in robot-relative coordinates.
-- **Official (`z&x&e`, `official_zxe`)**: upstream FetchBench `eval()["success"]`, requiring `z & x` plus max non-target displacement `< 0.10 m`.
-- **StrictCF (`strict_cf_success`)**: requires `Official (z&x&e)`, approach disturbance check `approach_e`, and zero prohibited exact triangle-mesh intersections (`app_gt_mesh_col == False` and `ret_gt_mesh_col == False`) against the SHA-256-locked FetchBench `collision_cvx/*.obj` robot geometry, static scene meshes, self-collision pairs, and carried object geometry.
+- **Original Protocol (`z&x&e`, `official_zxe`)**: original FetchBench paper (CoRL 2024) `eval()["success"]`, requiring `z & x` plus max non-target displacement `< 0.10 m`.
+- **StrictCF (`strict_cf_success`)**: FetchBench++ official primary metric — requires `Original Protocol (z&x&e)`, approach disturbance check `approach_e`, and zero prohibited exact triangle-mesh intersections (`app_gt_mesh_col == False` and `ret_gt_mesh_col == False`) against the SHA-256-locked FetchBench `collision_cvx/*.obj` robot geometry, static scene meshes, self-collision pairs, and carried object geometry.
 - **Pure Approach / Pure Retrieval**: tasks on which the respective planning stage returned a valid, limit-safe path within budget.
 - **GT Mesh Col (App / Ret)**: tasks with at least one prohibited exact triangle-mesh intersection on the submitted phase trajectory (denominator = 52).
 

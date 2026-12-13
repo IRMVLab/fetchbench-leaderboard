@@ -73,8 +73,8 @@ python -m pip install '.[protocol]'
 | Column | Definition (Denominator = **52**) |
 | --- | --- |
 | **Fetch (`z&x`)** | Target lifted (`z ≥ 0.28 m`) and retrieved into free space (`x ≤ 0.15 m`). |
-| **Official (`z&x&e`)** | Upstream FetchBench `eval()["success"]`: `z & x` plus non-target displacement `< 0.10 m`. |
-| **StrictCF (zero-col)** | `Official (z&x&e)` + approach disturbance `approach_e` + zero exact FR3/scene/carried triangle-mesh intersections on both planned phases. |
+| **Original Protocol (`z&x&e`)** | Original FetchBench paper (CoRL 2024) `eval()["success"]`: `z & x` plus non-target displacement `< 0.10 m`. |
+| **StrictCF (zero-col)** | FetchBench++ official primary metric: `Original Protocol (z&x&e)` + approach disturbance `approach_e` + zero exact FR3/scene/carried triangle-mesh intersections on both planned phases. |
 
 Expand any row on the leaderboard to inspect 7-bucket failure attribution, per-category breakdowns (`on_table`, `in_drawer`, `on_shelf`, `in_basket`), timing shares, and hardware/backend provenance. See [protocols/evaluation_protocol.md](protocols/evaluation_protocol.md) and [protocols/anti_hacking.md](protocols/anti_hacking.md).
 

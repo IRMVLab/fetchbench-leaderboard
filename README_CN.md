@@ -79,8 +79,8 @@ python -m pip install '.[protocol]'
 | 指标列 | 定义（主分母 = **52**） |
 | --- | --- |
 | **Fetch (`z&x`)** | 目标物体被成功抬升（`z ≥ 0.28 m`）并取出至自由空间（`x ≤ 0.15 m`）。 |
-| **Official (`z&x&e`)** | 上游 FetchBench `eval()["success"]`：在 `z & x` 基础上要求所有干扰物最大位移 `< 0.10 m`。 |
-| **StrictCF (zero-col)** | 在 `Official (z&x&e)` 基础上进一步要求接近阶段无干扰（`approach_e`）且接近与回撤两阶段**零精确三角网格碰撞**。 |
+| **原论文协议 (`z&x&e`)** | 原论文 FetchBench (CoRL 2024) `eval()["success"]`：在 `z & x` 基础上要求所有干扰物最大位移 `< 0.10 m`。 |
+| **StrictCF (zero-col)** | FetchBench++ 官方主指标：在 `原论文协议 (z&x&e)` 基础上进一步要求接近阶段无干扰（`approach_e`）且接近与回撤两阶段**零精确三角网格碰撞**。 |
 
 点击排行榜任意一行即可展开查看：7 桶失败归因条形图、四类场景几何分布（`on_table` / `in_drawer` / `on_shelf` / `in_basket`）、阶段耗时分解与硬件/仿真后端溯源。详细规则请参阅 [protocols/evaluation_protocol.md](protocols/evaluation_protocol.md) 与 [protocols/anti_hacking.md](protocols/anti_hacking.md)。
 
