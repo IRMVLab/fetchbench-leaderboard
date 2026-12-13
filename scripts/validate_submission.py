@@ -18,7 +18,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = Path(__file__).resolve().parents[1]
 FILE_LIMIT = 5_000_000
 EPS = 1e-6
-TRACKS = ("motion_planning", "grasp_planning", "joint_grasp_motion")
+TRACKS = ("motion_planning", "grasp_planning", "joint_grasp_motion", "closed_loop_vla", "agentic_rua")
 TIER1 = "tier1_docker_reproduced"
 TIER2 = "tier2_traj_audited"
 TIER3 = "tier3_log_verified"
@@ -36,11 +36,11 @@ RELEASE_PATH = re.compile(r"/[\w.-]+/[\w.-]+/releases/download/[^/]+/[^/]+", re.
 
 
 def is_partial_mode(mode):
-    return mode == "partial-pc" or mode.endswith("Partial-PC")
+    return mode in ("partial-pc", "closed-loop-rgb", "closed-loop-rgbd") or mode.endswith("Partial-PC")
 
 
 def canonical_observation(mode):
-    if mode in ("exact-mesh", "full-pc", "partial-pc"):
+    if mode in ("exact-mesh", "full-pc", "partial-pc", "closed-loop-rgb", "closed-loop-rgbd"):
         return mode
     if mode.endswith("-Mesh"):
         return "exact-mesh"
@@ -252,6 +252,12 @@ def check_meta_rules(meta, profile):
     if meta["track"] == "motion_planning":
         require(meta["mode"].startswith("GA-") or meta["mode"] in ("exact-mesh", "full-pc", "partial-pc"),
                 "Track A requires ground-truth GA grasps")
+    if meta["track"] == "closed_loop_vla":
+        require(meta["mode"] == "closed-loop-rgb",
+                "Track C2 (closed_loop_vla) requires mode closed-loop-rgb")
+    if meta["track"] == "agentic_rua":
+        require(meta["mode"] == "closed-loop-rgbd",
+                "Track D (agentic_rua) requires mode closed-loop-rgbd")
     if "sim_backend" in meta and profile.get("sim_backends"):
         require(meta["sim_backend"] in profile["sim_backends"],
                 f"unsupported sim_backend {meta['sim_backend']!r}")
@@ -267,7 +273,8 @@ def check_meta_rules(meta, profile):
     require(fairness["zero_scene_cache"], "zero_scene_cache must be true")
     if is_partial_mode(meta["mode"]):
         require(fairness["partial_pc_no_gt_access"], "partial_pc_no_gt_access must be true for Partial-PC")
-    require(fairness["fixed_eval_client_version"] == profile["fixed_eval_client_version"],
+    allowed_clients = profile.get("fixed_eval_client_versions") or [profile["fixed_eval_client_version"]]
+    require(fairness["fixed_eval_client_version"] in allowed_clients,
             "fixed_eval_client_version does not match lock")
     if is_v2:
         expected_assets = profile.get("upstream_assets_commit")

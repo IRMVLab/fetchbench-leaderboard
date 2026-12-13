@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The public FetchBench++ leaderboard: Joint Grasp-Motion (default Partial-PC), Motion Planning, and Grasp Planning on 52 fixed tasks (~99 s full evaluation).">
+  <meta name="description" content="The public FetchBench++ leaderboard: 5 tracks across Joint Grasp-Motion, Motion Planning, Grasp Planning, Closed-Loop VLA, and Agentic Robots (RUA) on 52 fixed tasks.">
   <title>FetchBench++ · Public Leaderboard</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23152d27'/%3E%3Ctext x='18' y='23' text-anchor='middle' font-family='ui-monospace,monospace' font-weight='800' font-size='15' fill='%23d0ed81'%3EFB%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css">
@@ -30,13 +30,13 @@
       <div>
         <p class="eyebrow"><span class="signal"></span> <span id="hero-eyebrow">FETCHBENCH++ / PROTOCOL V2.0 · 52 TASKS · ~99s FULL RUN</span></p>
         <h1 id="page-title">FetchBench++<br>Leaderboard<span>.</span></h1>
-        <p id="hero-desc">Standardized 52-task evaluation in ~99 s (8-worker MuJoCo) with &lt;1 s C++17 exact triangle-mesh collision auditing. Main Track (Track C) evaluates end-to-end joint grasp-motion pipelines &amp; policies (default: Partial-PC); Track A isolates motion planning with fixed GT grasps; Track B isolates grasp planning with fixed OMPL RRT-Connect.</p>
+        <p id="hero-desc">Standardized 52-task evaluation in ~99 s (8-worker MuJoCo) with &lt;1 s C++17 exact triangle-mesh collision auditing across 5 paradigms: Joint Grasp-Motion (Main Track), Motion Planning (Track A), Grasp Planning (Track B), Closed-Loop VLA (Track C2), and Agentic Robots / RUA (Track D).</p>
       </div>
       <dl aria-label="Benchmark size" class="hero-stats">
         <div><dt id="stat-tasks">Fixed tasks</dt><dd>52</dd></div>
         <div><dt id="stat-speed">52-task eval</dt><dd>~99s</dd></div>
-        <div><dt id="stat-inputs">Scene inputs</dt><dd>3</dd></div>
-        <div><dt id="stat-tracks">Planning tracks</dt><dd>3</dd></div>
+        <div><dt id="stat-inputs">Scene inputs</dt><dd>5</dd></div>
+        <div><dt id="stat-tracks">Benchmark tracks</dt><dd>5</dd></div>
       </dl>
     </section>
 
@@ -47,7 +47,7 @@
       </div>
 
       <div class="primary-selectors">
-        <div class="track-tabs" role="tablist" aria-label="Planning track">
+        <div class="track-tabs" role="tablist" aria-label="Benchmark track">
           <button id="track-c" role="tab" aria-selected="true" aria-controls="rank-panel" data-track="joint_grasp_motion">
             <b data-i18n="badge_main">MAIN</b> <span data-i18n="track_c">Joint Grasp-Motion</span>
           </button>
@@ -56,6 +56,12 @@
           </button>
           <button id="track-b" role="tab" aria-selected="false" aria-controls="rank-panel" data-track="grasp_planning" tabindex="-1">
             <b>B</b> <span data-i18n="track_b">Grasp Planning</span>
+          </button>
+          <button id="track-vla" role="tab" aria-selected="false" aria-controls="rank-panel" data-track="closed_loop_vla" tabindex="-1">
+            <b>C2</b> <span data-i18n="track_vla">Closed-Loop VLA</span>
+          </button>
+          <button id="track-rua" role="tab" aria-selected="false" aria-controls="rank-panel" data-track="agentic_rua" tabindex="-1">
+            <b>D</b> <span data-i18n="track_rua">Agentic RUA</span>
           </button>
         </div>
 
@@ -73,6 +79,7 @@
             <small data-i18n="mode_mesh_sub">GT meshes</small>
           </button>
         </div>
+        <div class="closed-loop-pill" id="closed-loop-mode-pill" hidden></div>
       </div>
 
       <p class="slice-spec" id="slice-spec"></p>
@@ -134,7 +141,7 @@
           <p id="pareto-sub">Pareto frontier of median planning latency against 52-task success rate (higher &amp; further left is better).</p>
         </div>
         <div class="chart-controls">
-          <div class="toggle" aria-label="Modality comparison scope">
+          <div class="toggle" id="scope-toggle" aria-label="Modality comparison scope">
             <button type="button" data-scope="current" aria-pressed="true" data-i18n="scope_current">Current input</button>
             <button type="button" data-scope="all" aria-pressed="false" data-i18n="scope_all">Compare 3 inputs</button>
           </div>

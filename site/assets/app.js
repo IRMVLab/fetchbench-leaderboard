@@ -1,15 +1,23 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const MODES = ["partial-pc", "full-pc", "exact-mesh"];
-const TRACKS = ["joint_grasp_motion", "motion_planning", "grasp_planning"];
+const MODES = ["partial-pc", "full-pc", "exact-mesh", "closed-loop-rgb", "closed-loop-rgbd"];
+const OPEN_LOOP_MODES = ["partial-pc", "full-pc", "exact-mesh"];
+const TRACKS = ["joint_grasp_motion", "motion_planning", "grasp_planning", "closed_loop_vla", "agentic_rua"];
+const CLOSED_LOOP_TRACKS = new Set(["closed_loop_vla", "agentic_rua"]);
 const observation = mode => {
   if (MODES.includes(mode)) return mode;
   return mode.endsWith("-Mesh") ? "exact-mesh" : mode.endsWith("-Full-PC") ? "full-pc" : "partial-pc";
 };
 const backendOf = meta => meta.sim_backend || "mujoco";
 const BACKEND_LABELS = { mujoco: "MuJoCo" };
-const TRACK_MODE = { joint_grasp_motion: "partial-pc", motion_planning: "partial-pc", grasp_planning: "partial-pc" };
+const TRACK_MODE = {
+  joint_grasp_motion: "partial-pc",
+  motion_planning: "partial-pc",
+  grasp_planning: "partial-pc",
+  closed_loop_vla: "closed-loop-rgb",
+  agentic_rua: "closed-loop-rgbd",
+};
 const TIER1 = "tier1_docker_reproduced";
 const TIER4 = "tier4_paper_reported";
 
@@ -32,6 +40,16 @@ const SHOWCASE_CARDS = {
     { cat: "on_shelf",  task: "RigidObjLargeShelf_0__t1",    labelKey: "sc_shelf_t1",  jointVerdict: "pass" },
     { cat: "in_basket", task: "RigidObjLargeShelfDesk_0__t0",labelKey: "sc_basket_t0", jointVerdict: "pass" },
   ],
+  "closed-loop-rgb": [
+    { cat: "on_table",  task: "RigidObjDesk_0__t1",          labelKey: "sc_table_t1",  jointVerdict: "fail" },
+    { cat: "in_drawer", task: "RigidObjDrawerShelf_0__t0",   labelKey: "sc_drawer_t0", jointVerdict: "fail" },
+    { cat: "on_shelf",  task: "RigidObjLargeShelf_0__t1",    labelKey: "sc_shelf_t1",  jointVerdict: "fail" },
+  ],
+  "closed-loop-rgbd": [
+    { cat: "on_table",  task: "RigidObjDesk_0__t1",          labelKey: "sc_table_t1",  jointVerdict: "pass" },
+    { cat: "in_drawer", task: "RigidObjDrawerShelf_0__t0",   labelKey: "sc_drawer_t0", jointVerdict: "pass" },
+    { cat: "on_shelf",  task: "RigidObjLargeShelf_0__t1",    labelKey: "sc_shelf_t1",  jointVerdict: "info" },
+  ],
 };
 
 const I18N = {
@@ -43,11 +61,11 @@ const I18N = {
     hero_eyebrow: "FETCHBENCH++ / PROTOCOL V2.0 · 52 TASKS · ~99s FULL RUN",
     hero_h1_top: "FetchBench++",
     hero_h1_bot: "Leaderboard",
-    hero_desc: "Standardized 52-task evaluation in ~99 s (8-worker MuJoCo) with <1 s C++17 exact triangle-mesh collision auditing. Main Track (Track C) evaluates end-to-end joint grasp-motion pipelines & policies (default: Partial-PC); Track A isolates motion planning with fixed GT grasps; Track B isolates grasp planning with fixed OMPL RRT-Connect.",
+    hero_desc: "Standardized 52-task evaluation in ~99 s (8-worker MuJoCo) with <1 s C++17 exact triangle-mesh collision auditing across 5 paradigms: Joint Grasp-Motion (Main Track), Motion Planning (Track A), Grasp Planning (Track B), Closed-Loop VLA (Track C2), and Agentic Robots / RUA (Track D).",
     stat_tasks: "Fixed tasks",
     stat_speed: "52-task eval",
     stat_inputs: "Scene inputs",
-    stat_tracks: "Planning tracks",
+    stat_tracks: "Benchmark tracks",
     rankings: "Rankings",
     release_ready: v => `Protocol v${v} · 52 tasks`,
     release_preview: "Preview · production locks pending",
@@ -55,19 +73,35 @@ const I18N = {
     track_c: "Joint Grasp-Motion",
     track_a: "Motion Planning",
     track_b: "Grasp Planning",
-    mode_names: { "partial-pc": "Partial-PC", "full-pc": "Full-PC", "exact-mesh": "Exact-Mesh" },
+    track_vla: "Closed-Loop VLA",
+    track_rua: "Agentic RUA",
+    mode_names: {
+      "partial-pc": "Partial-PC",
+      "full-pc": "Full-PC",
+      "exact-mesh": "Exact-Mesh",
+      "closed-loop-rgb": "Closed-Loop RGB",
+      "closed-loop-rgbd": "Closed-Loop RGB-D",
+    },
     mode_partial_sub: "2-cam depth",
     mode_full_sub: "360° surface",
     mode_mesh_sub: "GT meshes",
+    cl_mode_pill: {
+      "closed-loop-rgb": ["Closed-Loop Dual RGB", "Front-left + wrist RGB · 15 Hz · zero GT"],
+      "closed-loop-rgbd": ["Closed-Loop RGB-D + Code", "Calibrated dual RGB-D + Python sandbox · zero GT"],
+    },
     slice_track: {
-      joint_grasp_motion: ["Main Track (Track C · Joint Grasp-Motion)", "End-to-end grasp + motion jointly · No GT grasps"],
-      motion_planning:    ["Diagnostic Track A (Motion Planning)", "Evaluator supplies fixed GT grasps (GA) · Compares motion planners"],
+      joint_grasp_motion: ["Main Track (Track C1 · Joint Grasp-Motion)", "End-to-end modular grasp + motion pipelines · No GT grasps"],
+      motion_planning:    ["Diagnostic Track A (Motion Planning)", "Evaluator supplies fixed GT grasps (GA) · Compares classical, GPU & neural motion planners"],
       grasp_planning:     ["Diagnostic Track B (Grasp Planning)", "Locked open-source OMPL RRT-Connect (cap 200) · Compares SO(3) grasp generators"],
+      closed_loop_vla:    ["Diagnostic Track C2 (Closed-Loop VLA)", "Zero-shot closed-loop RGB vision-language-action policies · Exact triangle-mesh audit"],
+      agentic_rua:        ["Diagnostic Track D (Agentic Robots · RUA)", "Multi-turn code-executing Robot-Use Agents with RGB-D 3D tools · Native IK vs. VAMP motion tool"],
     },
     slice_mode: {
       "partial-pc": "Input: Dual-camera EGL depth + seg partial point clouds (scene_xyz, goal_xyz) — realistic occlusion, no GT meshes",
       "full-pc":    "Input: Complete 360° surface-sampled point clouds (scene_xyz, goal_xyz) — no occlusion, no GT meshes",
       "exact-mesh": "Input: Privileged watertight GT triangle meshes & exact object poses",
+      "closed-loop-rgb": "Input: Dual RGB streams (unobstructed front-left + calibrated eye-in-hand) + 7-DoF proprioception + text instruction — zero GT/depth",
+      "closed-loop-rgbd": "Input: Dual calibrated RGB-D views + Python tool sandbox (HSV 3D perception + robot.goto) — zero GT mesh/pose leakage",
     },
     filter_budget: "Budget",
     filter_tier: "Verification",
@@ -232,6 +266,8 @@ const I18N = {
     sc_basket_t1: "In Basket · ShelfDesk t1",
     sc_badge_pass: "StrictCF PASS",
     sc_badge_retcol: "Orig. Proto · Ret. Col.",
+    sc_badge_fail: "0/52 Zero-Shot Gap",
+    sc_badge_rua: "Agentic RGB-D Rollout",
     sc_badge_ga_ref: "GA Fixed · Ref.",
     sc_badge_grasp_prev: "SO(3) Proposals",
     sc_title: (trackLabel, modeLabel) => `${trackLabel} · ${modeLabel} Simulation Showcase`,
@@ -244,16 +280,28 @@ const I18N = {
     sc_sub_grasp: (modeLabel, top) => top
       ? `Track B 6-DoF grasp evaluation under ${modeLabel} (locked OMPL RRT-Connect). Current #1: ${top.name} (${top.count}/${top.n} = ${top.pct}% StrictCF).`
       : `Track B protocol preview under ${modeLabel}: 6-DoF SE(3) grasp proposals evaluated on the active observation input before locked OMPL RRT-Connect execution (awaiting verified Track B submissions).`,
+    sc_sub_vla: (modeLabel, top) => top
+      ? `Track C2 zero-shot closed-loop VLA rollouts (front-left + eye-in-hand RGB, 15 Hz DROID native interface). Leading entry: ${top.name} (${top.count}/${top.n} = ${top.pct}% StrictCF).`
+      : `Track C2 zero-shot closed-loop VLA rollouts (front-left + eye-in-hand RGB, 15 Hz).`,
+    sc_sub_rua: (modeLabel, top) => top
+      ? `Track D closed-loop Robot-Use Agent (RUA) rollouts (dual RGB-D + Python sandbox). Current #1: ${top.name} (${top.count}/${top.n} = ${top.pct}% StrictCF).`
+      : `Track D closed-loop Robot-Use Agent (RUA) rollouts (dual RGB-D + Python sandbox).`,
     sc_pill_mode: {
       "partial-pc": "2-cam Partial-PC input",
       "full-pc":    "360° Surface Full-PC input",
       "exact-mesh": "Exact GT Mesh · 0.0 mm audit",
+      "closed-loop-rgb": "Dual RGB · 15 Hz Closed-Loop",
+      "closed-loop-rgbd": "Dual RGB-D · Agentic Python Loop",
     },
     sc_pill_trackb: "Protocol Preview · OMPL locked",
     sc_note_partial_joint: "Note: Under Partial-PC, In Basket (ShelfDesk t1) illustrates a classic 'dirty success' — it passes under the original FetchBench paper protocol (z&x&e), yet FetchBench++'s C++17 exact-mesh audit catches a retrieval collision against the occluded basket rim.",
     sc_note_motion: "Visualizing Track A's exact protocol inputs (authorized GT grasp annotations + active scene observation) with reference zero-collision FR3 execution across all 4 scene geometries.",
     sc_note_grasp: "Visualizing Track B's ranked SE(3) grasp candidate space (lime = top-ranked force-valid, emerald = valid, amber = rejected) over the active observation input prior to locked OMPL RRT-Connect planning.",
+    sc_note_vla: "Side-by-side diagnostic rollouts showing the exact front-left and eye-in-hand RGB streams fed to zero-shot DROID VLA policies under MuJoCo 35 N physics and exact-mesh collision auditing.",
+    sc_note_rua: "Diagnostic rollouts of multi-turn open-weight Robot-Use Agents executing RGB-D perception + Python tool calls with native Cartesian IK vs. collision-aware VAMP RRT-Connect.",
     sc_note_default: "Click any card to open full-size video inspection with playback controls and scrubbing.",
+    leg_rgb_streams: "Front-Left & Eye-in-Hand RGB Streams",
+    leg_rua_tools: "RGB-D 3D Tool Calls & Motion Execution",
     leg_partial_scene: "Partial Scene PC (2-cam depth)",
     leg_full_scene: "Full 360° Scene PC (surface)",
     leg_target_pc: "Target Object PC (goal_xyz)",
@@ -276,7 +324,7 @@ const I18N = {
     hero_eyebrow: "FETCHBENCH++ / 协议 V2.0 · 全量 52 题 · 约 99 秒跑完",
     hero_h1_top: "FetchBench++",
     hero_h1_bot: "公开排行榜",
-    hero_desc: "8 路并行 MuJoCo 引擎仅需约 99 秒跑完全量 52 题，并附带 <1 秒 C++17 精确三角网格碰撞审计。主榜（赛道 C）评测端到端联合抓取-运动流水线与策略（默认 Partial-PC 局部点云）；赛道 A 固定真值抓取单独评测运动规划；赛道 B 锁定 OMPL RRT-Connect 单独评测抓取规划。",
+    hero_desc: "8 路并行 MuJoCo 引擎仅需约 99 秒跑完全量 52 题，并附带 <1 秒 C++17 精确三角网格碰撞审计，覆盖五大技术范式：联合抓取-运动（主榜 C1）、运动规划（赛道 A）、抓取规划（赛道 B）、闭环 VLA 策略（赛道 C2）与具身智能体 RUA（赛道 D）。",
     stat_tasks: "固定任务",
     stat_speed: "52 题全量耗时",
     stat_inputs: "观测模态",
@@ -288,19 +336,35 @@ const I18N = {
     track_c: "联合抓取-运动",
     track_a: "运动规划",
     track_b: "抓取规划",
-    mode_names: { "partial-pc": "局部点云 Partial-PC", "full-pc": "完整点云 Full-PC", "exact-mesh": "精确网格 Exact-Mesh" },
+    track_vla: "闭环 VLA",
+    track_rua: "具身智能体 RUA",
+    mode_names: {
+      "partial-pc": "局部点云 Partial-PC",
+      "full-pc": "完整点云 Full-PC",
+      "exact-mesh": "精确网格 Exact-Mesh",
+      "closed-loop-rgb": "闭环双目 RGB",
+      "closed-loop-rgbd": "闭环 RGB-D + 代码工具",
+    },
     mode_partial_sub: "双目深度点云",
     mode_full_sub: "360° 表面点云",
     mode_mesh_sub: "精确真值网格",
+    cl_mode_pill: {
+      "closed-loop-rgb": ["闭环双目 RGB", "前左视角 + 腕部相机 · 15 Hz · 零真值"],
+      "closed-loop-rgbd": ["闭环 RGB-D + 代码沙箱", "标定双目 RGB-D + Python 工具调用 · 零真值"],
+    },
     slice_track: {
-      joint_grasp_motion: ["主榜 · 联合抓取-运动（赛道 C）", "端到端联合生成抓取与运动规划 · 无真值抓取"],
-      motion_planning:    ["诊断赛道 A · 运动规划", "评测器提供固定真值抓取 (GA) · 横向对比运动规划器"],
+      joint_grasp_motion: ["主榜 · 联合抓取-运动（赛道 C1）", "端到端模块化抓取+运动流水线 · 无真值抓取"],
+      motion_planning:    ["诊断赛道 A · 运动规划", "评测器提供固定真值抓取 (GA) · 横向对比经典/GPU/神经运动规划器"],
       grasp_planning:     ["诊断赛道 B · 抓取规划", "锁定开源 OMPL RRT-Connect（上限 200 抓取）· 横向对比 6-DoF 抓取生成器"],
+      closed_loop_vla:    ["诊断赛道 C2 · 闭环 VLA 策略", "零样本闭环 RGB 视觉-语言-动作策略 · 精确三角网格碰撞审计"],
+      agentic_rua:        ["诊断赛道 D · 具身智能体 (RUA)", "多轮 Python 代码调用具身智能体 · 原生笛卡尔 IK 对比 VAMP 避障规划工具"],
     },
     slice_mode: {
       "partial-pc": "输入：双目 EGL 深度+分割局部点云（scene_xyz, goal_xyz），存在真实相机遮挡，无真值网格",
       "full-pc":    "输入：完整 360° 表面采样点云（scene_xyz, goal_xyz），无相机遮挡，无真值网格",
       "exact-mesh": "输入：特权精确三角网格（Exact GT Mesh）与真值位姿",
+      "closed-loop-rgb": "输入：双路 RGB 图像流（无遮挡前左视角 + 标定腕部相机）+ 7-DoF 本体状态 + 文本指令，零真值/零深度",
+      "closed-loop-rgbd": "输入：双目标定 RGB-D 视图 + Python 工具沙箱（HSV 3D 定位与测距 + robot.goto），严格零真值泄露",
     },
     filter_budget: "时间预算",
     filter_tier: "验证等级",
@@ -465,6 +529,8 @@ const I18N = {
     sc_basket_t1: "篮筐 · ShelfDesk t1",
     sc_badge_pass: "StrictCF 零碰通过",
     sc_badge_retcol: "原协议通过 · 回撤穿模",
+    sc_badge_fail: "0/52 零样本鸿沟",
+    sc_badge_rua: "具身智能体 RGB-D 回放",
     sc_badge_ga_ref: "固定 GA · 参考回放",
     sc_badge_grasp_prev: "SO(3) 抓取候选",
     sc_title: (trackLabel, modeLabel) => `${trackLabel} · ${modeLabel} 仿真回放`,
@@ -477,16 +543,28 @@ const I18N = {
     sc_sub_grasp: (modeLabel, top) => top
       ? `赛道 B（抓取规划 · 锁定 OMPL RRT-Connect）在「${modeLabel}」输入下的 6-DoF 抓取评测。当前第一：${top.name}（StrictCF ${top.count}/${top.n} = ${top.pct}%）。`
       : `赛道 B（抓取规划）协议示意：呈现「${modeLabel}」观测输入及目标物体上的 6-DoF SE(3) 候选抓取分布，随后交由锁定的 OMPL RRT-Connect 执行验证（等待首批赛道 B 提交）。`,
+    sc_sub_vla: (modeLabel, top) => top
+      ? `赛道 C2 零样本闭环 VLA 回放（前左+腕部双目 RGB，15 Hz DROID 原生接口）。当前记录：${top.name}（StrictCF ${top.count}/${top.n} = ${top.pct}%）。`
+      : `赛道 C2 零样本闭环 VLA 仿真诊断回放（前左+腕部双目 RGB，15 Hz）。`,
+    sc_sub_rua: (modeLabel, top) => top
+      ? `赛道 D 闭环具身智能体 (RUA) 回放（双目 RGB-D + Python 工具沙箱）。当前第一：${top.name}（StrictCF ${top.count}/${top.n} = ${top.pct}%）。`
+      : `赛道 D 闭环具身智能体 (RUA) 仿真诊断回放（双目 RGB-D + Python 工具沙箱）。`,
     sc_pill_mode: {
       "partial-pc": "双目局部点云输入",
       "full-pc":    "360° 完整点云输入",
       "exact-mesh": "精确真值网格 · 0.0 mm 审计",
+      "closed-loop-rgb": "双目 RGB · 15 Hz 闭环控制",
+      "closed-loop-rgbd": "双目 RGB-D · 多轮代码工具闭环",
     },
     sc_pill_trackb: "协议示意 · 锁定 OMPL",
     sc_note_partial_joint: "注：在局部点云 (Partial-PC) 下，篮筐（ShelfDesk t1）展示了 FetchBench++ 捕获的典型“伪成功”——按原论文协议 (z&x&e) 判为通过，但 FetchBench++ 的 C++17 精确三角网格审计检出回撤阶段擦碰了被相机遮挡的篮筐边缘。",
     sc_note_motion: "呈现赛道 A 的真实协议输入（绿色固定真值抓取 GA + 当前观测点云/网格）与四类场景几何下的 FR3 零碰撞参考执行；点击任意卡片可放大暂停查看。",
     sc_note_grasp: "呈现赛道 B 在当前观测模态下的 6-DoF 候选抓取空间（黄绿=高分有效抓取，青绿=有效抓取，橙黄=无效/碰撞候选），点击任意卡片可放大检视。",
+    sc_note_vla: "左右分屏展示零样本 DROID VLA 策略实际接收的前左与腕部双目 RGB 视觉输入及 MuJoCo 35 N 物理闭环执行轨迹。",
+    sc_note_rua: "展示开源权重具身智能体（Fast-RUA）通过 RGB-D 3D 感知与 Python 工具调用完成抓取与避障运动执行的闭环过程。",
     sc_note_default: "点击任意卡片即可打开大图检视窗口，支持暂停与拖拽时间轴逐帧观察点云与机械臂间隙。",
+    leg_rgb_streams: "前左视角与腕部双目 RGB 流",
+    leg_rua_tools: "RGB-D 3D 感知工具与运动执行",
     leg_partial_scene: "局部场景点云 (双目深度)",
     leg_full_scene: "完整 360° 场景点云 (表面采样)",
     leg_target_pc: "目标物体点云 (goal_xyz)",
@@ -562,12 +640,24 @@ const MODE_COLORS = { "exact-mesh": "#315A5C", "full-pc": "#6E8FA2", "partial-pc
 
 function methodColor(name) {
   const n = name.toLowerCase();
+  if (n.includes("ompl") && n.includes("bit")) return "#6F8EA3";
   if (n.includes("ompl")) return "#4A6680";
   if (n.includes("graspgen")) return "#7B6D86";
+  if (n.includes("vn-edge")) return "#9E6A72";
+  if (n.includes("edgegrasp")) return "#46736C";
+  if (n.includes("m2t2")) return "#B69C6E";
+  if (n.includes("contact")) return "#B07B66";
+  if (n.includes("neural mp")) return "#9E6A72";
+  if (n.includes("mpinet") || n.includes("mπnet")) return "#778A74";
   if (n.includes("1451")) return "#46736C";
   if (n.includes("61-sph") || n.includes("61 sph")) return "#B07B66";
   if (n.includes("curobo")) return "#46736C";
+  if (n.includes("fcit")) return "#778A74";
   if (n.includes("vamp")) return "#B69C6E";
+  if (n.includes("fast-rua-9b")) return "#46736C";
+  if (n.includes("fast-rua-4b")) return "#B07B66";
+  if (n.includes("pi0.5") || n.includes("π0.5")) return "#7B6D86";
+  if (n.includes("fast")) return "#4A6680";
   let hash = 0;
   for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
   return PALETTE[hash % PALETTE.length];
@@ -627,6 +717,7 @@ function external(label, url) {
 }
 
 function syncTabButtons() {
+  const isCL = CLOSED_LOOP_TRACKS.has(state.track);
   for (const button of document.querySelectorAll("[data-track]")) {
     const active = button.dataset.track === state.track;
     button.setAttribute("aria-selected", String(active));
@@ -634,6 +725,20 @@ function syncTabButtons() {
     if (active) $("rank-panel").setAttribute("aria-labelledby", button.id);
   }
   const mode = activeMode();
+  const modeTabs = $("mode-tabs");
+  const clPill = $("closed-loop-mode-pill");
+  if (modeTabs) modeTabs.hidden = isCL;
+  if (clPill) {
+    clPill.hidden = !isCL;
+    if (isCL) {
+      const [title, sub] = (t().cl_mode_pill && t().cl_mode_pill[mode]) || [mode, ""];
+      clPill.replaceChildren();
+      add(clPill, "strong", "", title);
+      if (sub) add(clPill, "small", "", sub);
+    }
+  }
+  const scopeToggle = $("scope-toggle");
+  if (scopeToggle) scopeToggle.hidden = isCL;
   for (const button of document.querySelectorAll("[data-mode]")) {
     button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
   }
@@ -1233,7 +1338,8 @@ function drawPlot(entries) {
   legend.replaceChildren();
   hideTooltip();
 
-  const isAll = state.scope === "all";
+  const isCL = CLOSED_LOOP_TRACKS.has(state.track);
+  const isAll = !isCL && state.scope === "all";
   $("pareto-sub").textContent = isAll ? dict.pareto_sub_all : dict.pareto_sub;
   const plotEntries = isAll ? filterEntries({ allModes: true }) : entries;
 
@@ -1806,6 +1912,16 @@ function drawPlot(entries) {
 function showcaseLegendItems(track, mode) {
   const dict = t();
   const items = [];
+  if (mode === "closed-loop-rgb") {
+    items.push(["#7B6D86", dict.leg_rgb_streams, ""]);
+    items.push(["#dc2626", dict.leg_gt_target, ""]);
+    return items;
+  }
+  if (mode === "closed-loop-rgbd") {
+    items.push(["#46736C", dict.leg_rua_tools, ""]);
+    items.push(["#dc2626", dict.leg_gt_target, ""]);
+    return items;
+  }
   if (mode === "partial-pc") {
     items.push(["#0ea5e9", dict.leg_partial_scene, ""]);
     items.push(["#f43f5e", dict.leg_target_pc, ""]);
@@ -1841,11 +1957,21 @@ function populateLegend(container, items) {
   }
 }
 
+function trackDisplayLabel(track) {
+  const dict = t();
+  if (track === "joint_grasp_motion") return dict.track_c;
+  if (track === "motion_planning") return dict.track_a;
+  if (track === "grasp_planning") return dict.track_b;
+  if (track === "closed_loop_vla") return dict.track_vla;
+  if (track === "agentic_rua") return dict.track_rua;
+  return track;
+}
+
 function openShowcaseModal(cardInfo, track, mode, badgeText, badgeCls) {
   const dlg = $("showcase-modal");
   if (!dlg) return;
   const dict = t();
-  const trLabel = track === "joint_grasp_motion" ? dict.track_c : track === "motion_planning" ? dict.track_a : dict.track_b;
+  const trLabel = trackDisplayLabel(track);
   const modeLabel = dict.mode_names[mode] || mode;
   $("modal-title").textContent = `${dict[cardInfo.labelKey]} · ${trLabel}`;
   $("modal-meta").textContent = `${modeLabel} · ${cardInfo.task}`;
@@ -1881,7 +2007,7 @@ function renderShowcase(entries) {
   if (state.showcaseKey === key) return;
   state.showcaseKey = key;
 
-  const trLabel = track === "joint_grasp_motion" ? dict.track_c : track === "motion_planning" ? dict.track_a : dict.track_b;
+  const trLabel = trackDisplayLabel(track);
   const modeLabel = dict.mode_names[mode] || mode;
   $("showcase-title").textContent = dict.sc_title(trLabel, modeLabel);
 
@@ -1901,18 +2027,22 @@ function renderShowcase(entries) {
     ? dict.sc_sub_joint(modeLabel, topInfo)
     : track === "motion_planning"
       ? dict.sc_sub_motion(modeLabel, topInfo)
-      : dict.sc_sub_grasp(modeLabel, topInfo);
+      : track === "grasp_planning"
+        ? dict.sc_sub_grasp(modeLabel, topInfo)
+        : track === "closed_loop_vla"
+          ? dict.sc_sub_vla(modeLabel, topInfo)
+          : dict.sc_sub_rua(modeLabel, topInfo);
 
   const pill = $("showcase-pill");
   pill.className = `pill ${track === "grasp_planning" && !topInfo ? "preview" : mode === "partial-pc" ? "pill-pc" : mode === "full-pc" ? "pill-fullpc" : ""}`;
-  pill.textContent = (track === "grasp_planning" && !topInfo) ? dict.sc_pill_trackb : dict.sc_pill_mode[mode];
+  pill.textContent = (track === "grasp_planning" && !topInfo) ? dict.sc_pill_trackb : (dict.sc_pill_mode[mode] || modeLabel);
 
   populateLegend($("showcase-legend"), showcaseLegendItems(track, mode));
 
   const grid = $("showcase-grid");
   grid.replaceChildren();
   const cards = SHOWCASE_CARDS[mode] || SHOWCASE_CARDS["partial-pc"];
-  const modeShort = mode === "partial-pc" ? "Partial-PC" : mode === "full-pc" ? "Full-PC" : "Exact-Mesh";
+  const modeShort = mode === "partial-pc" ? "Partial-PC" : mode === "full-pc" ? "Full-PC" : mode === "exact-mesh" ? "Exact-Mesh" : mode === "closed-loop-rgb" ? "Dual RGB" : "RGB-D + Code";
 
   for (const c of cards) {
     const fig = add(grid, "figure", "showcase-card");
@@ -1946,6 +2076,12 @@ function renderShowcase(entries) {
     } else if (track === "grasp_planning") {
       badgeText = dict.sc_badge_grasp_prev;
       badgeCls = "sc-info";
+    } else if (track === "closed_loop_vla") {
+      badgeText = dict.sc_badge_fail;
+      badgeCls = "sc-fail";
+    } else if (track === "agentic_rua") {
+      badgeText = c.jointVerdict === "pass" ? dict.sc_badge_pass : dict.sc_badge_rua;
+      badgeCls = c.jointVerdict === "pass" ? "sc-pass" : "sc-info";
     }
 
     const cap = add(fig, "figcaption");
@@ -1968,7 +2104,11 @@ function renderShowcase(entries) {
       ? dict.sc_note_motion
       : track === "grasp_planning"
         ? dict.sc_note_grasp
-        : dict.sc_note_default;
+        : track === "closed_loop_vla"
+          ? dict.sc_note_vla
+          : track === "agentic_rua"
+            ? dict.sc_note_rua
+            : dict.sc_note_default;
 }
 
 function render() {
@@ -2046,9 +2186,14 @@ function texEscape(text) {
 function buildCurrentLatex(entries) {
   const mode = activeMode();
   const modeTitle = I18N.en.mode_names[mode] || mode;
-  const trackTitle = state.track === "joint_grasp_motion"
-    ? "Joint Grasp-Motion (Track C)"
-    : state.track === "motion_planning" ? "Motion Planning (Track A)" : "Grasp Planning (Track B)";
+  const trackTitles = {
+    joint_grasp_motion: "Joint Grasp-Motion (Track C1)",
+    motion_planning: "Motion Planning (Track A)",
+    grasp_planning: "Grasp Planning (Track B)",
+    closed_loop_vla: "Closed-Loop VLA (Track C2)",
+    agentic_rua: "Agentic Robots / RUA (Track D)",
+  };
+  const trackTitle = trackTitles[state.track] || state.track;
   const cols = [
     ["official_success", true], ["official_zxe", true], ["strict_cf_success", true],
     ["pure_approach_ok", true], ["pure_retrieval_ok", true],

@@ -15,7 +15,7 @@ from validate_submission import ROOT, ValidationError, validate_submission
 def test_real_v2_submissions_validate_and_build(tmp_path, monkeypatch):
     monkeypatch.setattr(source_commit, "verify_public_commit", lambda *args: None)
     paths = checker.submission_dirs(ROOT / "submissions")
-    assert len(paths) == 15
+    assert len(paths) == 60
     tracks = {}
     for path in paths:
         res = validate_submission(path, allow_maintainer_in_process=True)
@@ -25,33 +25,30 @@ def test_real_v2_submissions_validate_and_build(tmp_path, monkeypatch):
         assert res["summary"]["settle_diagnostics"]["n_dropped"] == 0
         assert "official_zxe" in res["summary"]["metrics"]
         tracks[res["meta"]["track"]] = tracks.get(res["meta"]["track"], 0) + 1
-    assert tracks == {"motion_planning": 12, "joint_grasp_motion": 3}
+    assert tracks == {
+        "motion_planning": 24,
+        "grasp_planning": 15,
+        "joint_grasp_motion": 15,
+        "closed_loop_vla": 2,
+        "agentic_rua": 4,
+    }
 
     out = tmp_path / "leaderboard.json"
     payload = build(ROOT / "submissions", out)
     assert payload["protocol_version"] == "2.0"
     assert payload["production_ready"] is True
     assert payload["denominator"] == 52
-    assert len(payload["entries"]) == 15
+    assert len(payload["entries"]) == 60
 
 
 def test_v2_track_b_rrtconnect_lock_and_external_partial_pc_gate(tmp_path, monkeypatch):
     monkeypatch.setattr(source_commit, "verify_public_commit", lambda *args: None)
     # 1. Track B production lock requires ompl_rrtconnect (RRTConnect); tampering fails closed
     tb_dir = Path(shutil.copytree(
-        ROOT / "submissions/joint_grasp_motion/graspgen-curobo-v2-fast-1451-mesh",
-        tmp_path / "grasp_planning/graspgen-rrtconnect-mesh",
+        ROOT / "submissions/grasp_planning/graspgen-mesh",
+        tmp_path / "grasp_planning/graspgen-mesh",
     ))
     meta = yaml.safe_load((tb_dir / "meta.yaml").read_text())
-    meta["submission_id"] = "graspgen-rrtconnect-mesh"
-    meta["track"] = "grasp_planning"
-    meta["grasp_eval_meta"] = {
-        "fixed_motion_planner_id": "ompl_rrtconnect",
-        "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
-        "ompl_planner": "RRTConnect",
-        "max_grasp_candidates": 200,
-    }
-    (tb_dir / "meta.yaml").write_text(yaml.safe_dump(meta))
     assert validate_submission(tb_dir)["meta"]["grasp_eval_meta"]["ompl_planner"] == "RRTConnect"
 
     meta["grasp_eval_meta"]["ompl_planner"] = "BITstar"
@@ -91,3 +88,15 @@ def test_v2_track_b_rrtconnect_lock_and_external_partial_pc_gate(tmp_path, monke
     with pytest.raises(ValidationError, match="evaluator receipt"):
         validate_submission(partial_copy, allow_maintainer_in_process=False)
     assert validate_submission(partial_copy, allow_maintainer_in_process=True)["audit"] == "log_in_process"
+
+    # 5. Closed-loop VLA & RUA tracks enforce exact sensor mode locking
+    rua_copy = Path(shutil.copytree(
+        ROOT / "submissions/agentic_rua/fast-rua-9b-vamp-rgbd",
+        tmp_path / "agentic_rua/fast-rua-9b-vamp-rgbd",
+    ))
+    assert validate_submission(rua_copy, allow_maintainer_in_process=True)["meta"]["mode"] == "closed-loop-rgbd"
+    rua_meta = yaml.safe_load((rua_copy / "meta.yaml").read_text())
+    rua_meta["mode"] = "partial-pc"
+    (rua_copy / "meta.yaml").write_text(yaml.safe_dump(rua_meta))
+    with pytest.raises(ValidationError, match="closed-loop-rgbd"):
+        validate_submission(rua_copy, allow_maintainer_in_process=True)

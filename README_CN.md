@@ -3,23 +3,23 @@
 [English](README.md) | **简体中文**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Protocol v2.0](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.0.0-246744.svg)](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)
+[![Protocol v2.0.1](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.0.1-246744.svg)](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)
 
-面向 FetchBench 固定 **52 任务**评测集的 GitHub Pages 公开排行榜与提交证据校验系统，覆盖**运动规划、抓取规划、联合抓取-运动规划**三大赛道，底层由 **[fetchbench-protocol v2.0.0](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** 驱动，并基于 [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html)。
+面向 FetchBench 固定 **52 任务**评测集的 GitHub Pages 公开排行榜与提交证据校验系统，覆盖**联合抓取-运动（主榜 C1）、运动规划（赛道 A）、抓取规划（赛道 B）、闭环 VLA 策略（赛道 C2）与具身智能体 RUA（赛道 D）**五大技术范式，底层由 **[fetchbench-protocol v2.0.1](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** 驱动，并基于 [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html)。
 
 <p align="center">
   <img src="site/assets/showcase/showcase_4cat_strictcf.gif" alt="FetchBench++ 四类场景 StrictCF 严格零碰撞成功回放" width="88%">
   <br>
-  <em>当前总榜 <code>StrictCF</code> 第一基线（<code>GraspGen + curobo_v2_fast (1,451 球)</code>，22/52 = 42.3% StrictCF，0/52 开局掉落）覆盖四类场景几何的真实 MuJoCo 零碰撞回放。</em>
+  <em>统一独占单卡 RTX 4090 五大范式全量体检（60 组完整 52 题已核验记录，全部 0/52 开局掉落）：覆盖桌面、抽屉、书架、篮筐四类几何的 MuJoCo 35 N 零碰撞回放。</em>
 </p>
 
 ### 为什么要发展 FetchBench++？
 
-原版 FetchBench 依赖已停更的 Python 3.8 Isaac Gym（串行跑完 52 题需 15–40 分钟，且存在 PhysX 开局静置掉落）、缺少精确三角网格碰撞审计（机械臂穿模隔板仍可能算成功），并在点云模式下存在 GT Mesh IK 泄露。**FetchBench++（`v2.0`）** 针对性地解决了这些问题，让算法对比更快、更干净、更可复现：
+原版 FetchBench 依赖已停更的 Python 3.8 Isaac Gym（串行跑完 52 题需 15–40 分钟，且存在 PhysX 开局静置掉落）、缺少精确三角网格碰撞审计（机械臂穿模隔板仍可能算成功），并在点云模式下存在 GT Mesh IK 泄露。**FetchBench++（`v2.0`）** 针对性地解决了这些问题，让经典规划、GPU 优化、神经规划、抓取生成、VLA 策略与具身智能体能够在同一标尺下快速、公平、可复现地对比：
 
-- **约 `99 秒` 跑完全量 52 题**：`fetchbench-protocol v2.0.0`（8 路并行 MuJoCo，单卡 RTX 4090）跑完完整 52 任务仅需 **`92.5–107.4 s`**（`curobo_v2_fast` / `GraspGen`）、**`101.5–126.1 s`**（`VAMP`）或 **`198.5 s`**（`OMPL RRT-Connect` Mesh），全量 52 题 C++17 精确三角网格审计仅需 **`< 1 s`**。
-- **开局零掉落与 `52/52` 主分母**：对齐 35 N 稳态夹持力的 MuJoCo 后端实现 **0/52 开局掉落**（最大目标 Δz = `0.31 mm`），主榜全面采用干净的 52 题分母。
-- **严格零碰撞 `StrictCF` + 三赛道解耦**：Track A 固定真值抓取；Track B 锁定开源 C++ OMPL `RRT-Connect`（`ompl_rrtconnect`，候选上限 200）；Track C 评测联合抓取-运动流水线与端到端策略，配套 7 桶失败归因与中英双语交互榜单。
+- **约 `99 秒` 跑完全量 52 题**：`fetchbench-protocol v2.0.1`（8 路并行 MuJoCo + 规划器进程池并发）在单卡 RTX 4090 上约 **`99 秒`** 即可跑完全部 52 题，全量 52 题 C++17 精确三角网格审计仅需 **`< 1 s`**。
+- **开局零掉落与 `52/52` 主分母**：对齐 35 N 稳态夹持力的 MuJoCo 后端在全部 60 组（3,120 题次）评测中实现 **0/52 开局掉落**（最大目标 Δz = `0.31 mm`），主榜全面采用干净的 52 题分母。
+- **严格零碰撞 `StrictCF` + 五赛道解耦**：Track A 固定真值抓取对比 OMPL / VAMP / cuRoboV2 / Neural MP / MπNets；Track B 锁定开源 C++ OMPL `RRT-Connect`（上限 200 抓取）对比 EdgeGraspNet / VN-EdgeGraspNet / M2T2 / Contact-GraspNet / GraspGen；Track C1 评测端到端联合抓取-运动流水线；Track C2 评测零样本闭环双目 RGB VLA（`π0.5-DROID`、`π0-FAST-DROID`）；Track D 评测多轮 RGB-D 代码调用具身智能体（`Fast-RUA-4B/9B` 原生 IK vs. VAMP 避障工具）。
 
 ---
 
@@ -48,9 +48,9 @@ python -m pip install '.[protocol]'
 
 ## 如何提交榜单成绩
 
-1. **安装锁定版评测协议**（`fetchbench-protocol v2.0.0`）：
+1. **安装锁定版评测协议**（`fetchbench-protocol v2.0.1`）：
    ```sh
-   pip install "git+https://github.com/ZhouYixuanRobtic/fetchbench-protocol.git@v2.0.0"
+   pip install "git+https://github.com/ZhouYixuanRobtic/fetchbench-protocol.git@v2.0.1"
    ```
 2. **跑完全量 52 个公开任务**：通过 `fb.evaluate(...)` 运行你的轻量 `fb.Planner` 适配器（示例见 [fetchbench-protocol](https://github.com/ZhouYixuanRobtic/fetchbench-protocol) 中的 `examples/`），并使用 `output_dir=...` 保存完整评测包（必须保留所有 52 题记录，包含失败与超时任务）。
 3. **一键转换为榜单提交目录**（输出到 `submissions/<track>/<submission_id>/`）：

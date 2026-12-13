@@ -1,0 +1,51 @@
+submission_id: graspgen-partial-pc
+method_name: GraspGen
+track: grasp_planning
+mode: partial-pc
+protocol_version: '2.0'
+sim_backend: mujoco
+sim_backend_version: mujoco_4.1.0_cpu
+isolation: external_tcp
+upstream_assets_commit: 2ed02606aff62372e842d6238517ebc248500da6
+authors:
+- Adithyavairavan Murali
+- Balakumar Sundaralingam
+- Yu-Wei Chao
+- Wentao Yuan
+- Jun Yamada
+- Mark Carlson
+- Fabio Ramos
+- Stan Birchfield
+- Dieter Fox
+- Clemens Eppner
+affiliation: NVIDIA Research (ICRA 2026, locked OMPL RRT-Connect Track B)
+paper_url: https://doi.org/10.1109/ICRA57385.2026.11696426
+repo_url: https://github.com/NVlabs/GraspGen
+commit_sha: 2dd8852e1be60f5f9d277fafcc621835cdf59110
+source_ref: refs/heads/main
+date: '2026-12-13'
+verification_tier: tier3_log_verified
+budget_tier: official_60s
+timeout_s: 60
+hardware:
+  gpu: NVIDIA GeForce RTX 4090
+  cpu: AMD EPYC 7352 24-Core Processor
+  num_threads: 48
+  ram_gb: 251.5
+fairness_declaration:
+  online_ik_included: true
+  zero_scene_cache: true
+  partial_pc_no_gt_access: true
+  fixed_eval_client_version: fetchbench-protocol==2.0.0
+timing_breakdown_ms:
+  build_med_ms: 203.11489
+  ik_med_ms: 1323.3145
+  plan_med_ms: 407.86596899999995
+  total_wall_med_ms: 2075.213297
+notes: 'Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): GraspGen diffusion
+  grasps.'
+grasp_eval_meta:
+  fixed_motion_planner_id: ompl_rrtconnect
+  fixed_motion_planner_version: fetchbench-protocol==2.0.0
+  max_grasp_candidates: 200
+  ompl_planner: RRTConnect

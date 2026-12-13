@@ -311,7 +311,7 @@ def audit_submission(path, meta, tasks, *, strict_fcl=False, assets_dir=None, do
         require(not strict_fcl, "strict FCL audit requires trajectory evidence")
         if is_partial_mode(meta["mode"]) and not meta.get("demo"):
             if (allow_maintainer_in_process and meta["verification_tier"] == TIER3 and
-                    meta.get("isolation") == "in_process" and meta.get("protocol_version") == "2.0"):
+                    meta.get("isolation") in ("in_process", "external_tcp", "subprocess") and meta.get("protocol_version") == "2.0"):
                 require(not (path / "execution_receipt.json").exists(), "execution receipt requires trajectory evidence")
                 return "log_in_process"
             require((path / "execution_receipt.json").is_file(), "production Partial-PC requires an evaluator receipt")

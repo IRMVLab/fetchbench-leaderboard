@@ -1,0 +1,43 @@
+submission_id: neural-mp-mesh
+method_name: Neural MP (TTO + In-Hand)
+track: motion_planning
+mode: exact-mesh
+protocol_version: '2.0'
+sim_backend: mujoco
+sim_backend_version: mujoco_4.1.0_cpu
+isolation: in_process
+upstream_assets_commit: 2ed02606aff62372e842d6238517ebc248500da6
+authors:
+- Murtaza Dalal
+- Jiahui Yang
+- Russell Mendonca
+- Youssef Khaky
+- Ruslan Salakhutdinov
+- Deepak Pathak
+affiliation: Carnegie Mellon University (IROS 2025, evaluated via fetchbench-protocol
+  v2.0)
+paper_url: https://doi.org/10.1109/IROS60139.2025.11246908
+repo_url: https://github.com/mihdalal/neuralmotionplanner
+commit_sha: 5b1e7095c8031b4f011806ac2a58bbe80a2292e6
+source_ref: refs/heads/main
+date: '2026-12-13'
+verification_tier: tier3_log_verified
+budget_tier: official_60s
+timeout_s: 60
+hardware:
+  gpu: NVIDIA GeForce RTX 4090
+  cpu: AMD EPYC 7352 24-Core Processor
+  num_threads: 48
+  ram_gb: 251.5
+fairness_declaration:
+  online_ik_included: true
+  zero_scene_cache: true
+  partial_pc_no_gt_access: false
+  fixed_eval_client_version: fetchbench-protocol==2.0.0
+timing_breakdown_ms:
+  build_med_ms: 163.88708350000002
+  ik_med_ms: 636.9257210000001
+  plan_med_ms: 5968.272667499999
+  total_wall_med_ms: 7175.858344
+notes: 'Exclusive RTX 4090 Track A neural motion planner: Neural MP (IROS 2025) with
+  TTO + in-hand retrieval.'

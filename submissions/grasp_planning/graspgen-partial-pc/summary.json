@@ -1,0 +1,109 @@
+{
+  "n": 52,
+  "metrics": {
+    "official_success": {
+      "count": 18,
+      "pct": 34.61538461538461
+    },
+    "strict_cf_success": {
+      "count": 8,
+      "pct": 15.384615384615385
+    },
+    "pure_approach_ok": {
+      "count": 41,
+      "pct": 78.84615384615384
+    },
+    "pure_retrieval_ok": {
+      "count": 23,
+      "pct": 44.23076923076923
+    },
+    "app_gt_mesh_col": {
+      "count": 4,
+      "pct": 7.6923076923076925
+    },
+    "ret_gt_mesh_col": {
+      "count": 14,
+      "pct": 26.923076923076923
+    },
+    "official_zxe": {
+      "count": 16,
+      "pct": 30.76923076923077
+    },
+    "grasp_contact_ok": {
+      "count": 31,
+      "pct": 59.61538461538461
+    },
+    "retract_contact_ok": {
+      "count": 32,
+      "pct": 61.53846153846154
+    }
+  },
+  "failure_buckets": {
+    "success": 8,
+    "physical_grasp_slip": 4,
+    "retrieval_plan_fail": 11,
+    "retrieval_collision": 14,
+    "approach_plan_fail": 11,
+    "approach_collision": 4,
+    "start_invalid": 0
+  },
+  "categories": {
+    "on_table": {
+      "n": 4,
+      "official": {
+        "count": 2,
+        "pct": 50.0
+      },
+      "strict_cf": {
+        "count": 2,
+        "pct": 50.0
+      }
+    },
+    "in_drawer": {
+      "n": 8,
+      "official": {
+        "count": 4,
+        "pct": 50.0
+      },
+      "strict_cf": {
+        "count": 1,
+        "pct": 12.5
+      }
+    },
+    "on_shelf": {
+      "n": 22,
+      "official": {
+        "count": 9,
+        "pct": 40.90909090909091
+      },
+      "strict_cf": {
+        "count": 5,
+        "pct": 22.727272727272727
+      }
+    },
+    "in_basket": {
+      "n": 18,
+      "official": {
+        "count": 3,
+        "pct": 16.666666666666668
+      },
+      "strict_cf": {
+        "count": 0,
+        "pct": 0.0
+      }
+    }
+  },
+  "timing_breakdown_ms": {
+    "build_med_ms": 203.11489,
+    "ik_med_ms": 1323.3145,
+    "plan_med_ms": 407.86596899999995,
+    "total_wall_med_ms": 2075.213297
+  },
+  "settle_diagnostics": {
+    "n_checked": 52,
+    "n_dropped": 0,
+    "max_target_drop_z_m": 0.000314,
+    "max_target_disp_m": 0.00552,
+    "max_distractor_disp_m": 0.022393
+  }
+}

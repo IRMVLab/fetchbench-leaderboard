@@ -1,0 +1,41 @@
+submission_id: vamp-fcit-full-pc
+method_name: VAMP FCIT*
+track: motion_planning
+mode: full-pc
+protocol_version: '2.0'
+sim_backend: mujoco
+sim_backend_version: mujoco_4.1.0_cpu
+isolation: in_process
+upstream_assets_commit: 2ed02606aff62372e842d6238517ebc248500da6
+authors:
+- Tyler S. Wilson
+- Wil Thomason
+- Zachary Kingston
+- Lydia E. Kavraki
+- Jonathan D. Gammell
+affiliation: University of Oxford / Rice University (evaluated via fetchbench-protocol
+  v2.0)
+paper_url: https://doi.org/10.1109/ICRA55743.2025.11127785
+repo_url: https://github.com/KavrakiLab/vamp
+commit_sha: 7a5052da0565ac17825af217ea82978ad46b28f6
+source_ref: refs/heads/main
+date: '2026-12-13'
+verification_tier: tier3_log_verified
+budget_tier: official_60s
+timeout_s: 60
+hardware:
+  gpu: NVIDIA GeForce RTX 4090
+  cpu: AMD EPYC 7352 24-Core Processor
+  num_threads: 48
+  ram_gb: 251.5
+fairness_declaration:
+  online_ik_included: true
+  zero_scene_cache: true
+  partial_pc_no_gt_access: false
+  fixed_eval_client_version: fetchbench-protocol==2.0.0
+timing_breakdown_ms:
+  build_med_ms: 197.6461325
+  ik_med_ms: 221.107
+  plan_med_ms: 77.395298
+  total_wall_med_ms: 531.2811635
+notes: 'Exclusive RTX 4090 Track A baseline: SIMD-vectorized VAMP FCIT*.'

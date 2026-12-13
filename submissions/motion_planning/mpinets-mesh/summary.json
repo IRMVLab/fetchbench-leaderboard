@@ -1,0 +1,109 @@
+{
+  "n": 52,
+  "metrics": {
+    "official_success": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "strict_cf_success": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "pure_approach_ok": {
+      "count": 2,
+      "pct": 3.8461538461538463
+    },
+    "pure_retrieval_ok": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "app_gt_mesh_col": {
+      "count": 2,
+      "pct": 3.8461538461538463
+    },
+    "ret_gt_mesh_col": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "official_zxe": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "grasp_contact_ok": {
+      "count": 1,
+      "pct": 1.9230769230769231
+    },
+    "retract_contact_ok": {
+      "count": 1,
+      "pct": 1.9230769230769231
+    }
+  },
+  "failure_buckets": {
+    "success": 0,
+    "physical_grasp_slip": 0,
+    "retrieval_plan_fail": 0,
+    "retrieval_collision": 0,
+    "approach_plan_fail": 50,
+    "approach_collision": 2,
+    "start_invalid": 0
+  },
+  "categories": {
+    "on_table": {
+      "n": 4,
+      "official": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "strict_cf": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "in_drawer": {
+      "n": 8,
+      "official": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "strict_cf": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "on_shelf": {
+      "n": 22,
+      "official": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "strict_cf": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "in_basket": {
+      "n": 18,
+      "official": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "strict_cf": {
+        "count": 0,
+        "pct": 0.0
+      }
+    }
+  },
+  "timing_breakdown_ms": {
+    "build_med_ms": 111.775318,
+    "ik_med_ms": 0.0,
+    "plan_med_ms": 3053.342129,
+    "total_wall_med_ms": 3160.6388925
+  },
+  "settle_diagnostics": {
+    "n_checked": 52,
+    "n_dropped": 0,
+    "max_target_drop_z_m": 0.000314,
+    "max_target_disp_m": 0.00552,
+    "max_distractor_disp_m": 0.022393
+  }
+}

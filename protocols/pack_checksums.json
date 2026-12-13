@@ -1,8 +1,8 @@
 {
   "protocol_version": "2.0",
   "protocol_repo": "https://github.com/ZhouYixuanRobtic/fetchbench-protocol",
-  "protocol_tag": "v2.0.0",
-  "protocol_commit": "103f96c34c1d38fda7355713b08ba4579bc24fd0",
+  "protocol_tag": "v2.0.1",
+  "protocol_commit": "cdf7de08975de57806750f6467bee1a4fa01be8e",
   "upstream_commit": "2ed02606aff62372e842d6238517ebc248500da6",
   "production": {
     "packs": {
@@ -12,6 +12,10 @@
     },
     "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
     "fixed_eval_client_version": "fetchbench-protocol==2.0.0",
+    "fixed_eval_client_versions": [
+      "fetchbench-protocol==2.0.0",
+      "fetchbench-protocol==2.0.1"
+    ],
     "sim_backends": [
       "mujoco",
       "isaacgym"

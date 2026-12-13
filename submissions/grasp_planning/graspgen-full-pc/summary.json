@@ -1,0 +1,109 @@
+{
+  "n": 52,
+  "metrics": {
+    "official_success": {
+      "count": 18,
+      "pct": 34.61538461538461
+    },
+    "strict_cf_success": {
+      "count": 12,
+      "pct": 23.076923076923077
+    },
+    "pure_approach_ok": {
+      "count": 37,
+      "pct": 71.15384615384616
+    },
+    "pure_retrieval_ok": {
+      "count": 26,
+      "pct": 50.0
+    },
+    "app_gt_mesh_col": {
+      "count": 5,
+      "pct": 9.615384615384615
+    },
+    "ret_gt_mesh_col": {
+      "count": 9,
+      "pct": 17.307692307692307
+    },
+    "official_zxe": {
+      "count": 15,
+      "pct": 28.846153846153847
+    },
+    "grasp_contact_ok": {
+      "count": 28,
+      "pct": 53.84615384615385
+    },
+    "retract_contact_ok": {
+      "count": 26,
+      "pct": 50.0
+    }
+  },
+  "failure_buckets": {
+    "success": 12,
+    "physical_grasp_slip": 5,
+    "retrieval_plan_fail": 6,
+    "retrieval_collision": 9,
+    "approach_plan_fail": 15,
+    "approach_collision": 5,
+    "start_invalid": 0
+  },
+  "categories": {
+    "on_table": {
+      "n": 4,
+      "official": {
+        "count": 1,
+        "pct": 25.0
+      },
+      "strict_cf": {
+        "count": 1,
+        "pct": 25.0
+      }
+    },
+    "in_drawer": {
+      "n": 8,
+      "official": {
+        "count": 4,
+        "pct": 50.0
+      },
+      "strict_cf": {
+        "count": 3,
+        "pct": 37.5
+      }
+    },
+    "on_shelf": {
+      "n": 22,
+      "official": {
+        "count": 6,
+        "pct": 27.272727272727273
+      },
+      "strict_cf": {
+        "count": 6,
+        "pct": 27.272727272727273
+      }
+    },
+    "in_basket": {
+      "n": 18,
+      "official": {
+        "count": 7,
+        "pct": 38.888888888888886
+      },
+      "strict_cf": {
+        "count": 2,
+        "pct": 11.11111111111111
+      }
+    }
+  },
+  "timing_breakdown_ms": {
+    "build_med_ms": 134.3994105,
+    "ik_med_ms": 1812.032,
+    "plan_med_ms": 794.7103885,
+    "total_wall_med_ms": 3400.9187365
+  },
+  "settle_diagnostics": {
+    "n_checked": 52,
+    "n_dropped": 0,
+    "max_target_drop_z_m": 0.000314,
+    "max_target_disp_m": 0.00552,
+    "max_distractor_disp_m": 0.022393
+  }
+}

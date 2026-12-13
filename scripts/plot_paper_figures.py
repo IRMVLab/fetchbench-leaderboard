@@ -42,16 +42,21 @@ FRONTIER_COLOR = "#2F5E57"
 DOMINATED_COLOR = "#A5B2BD"
 USER_COLOR = "#943E4C"
 
-MODES = ("exact-mesh", "full-pc", "partial-pc")
+MODES = ("exact-mesh", "full-pc", "partial-pc", "closed-loop-rgb", "closed-loop-rgbd")
+OPEN_LOOP_MODES = ("exact-mesh", "full-pc", "partial-pc")
 MODE_LABELS = {
     "exact-mesh": "Exact-Mesh",
     "full-pc": "Full-PC",
     "partial-pc": "Partial-PC",
+    "closed-loop-rgb": "Closed-Loop RGB",
+    "closed-loop-rgbd": "Closed-Loop RGB-D",
 }
 TRACK_LABELS = {
     "joint_grasp_motion": "Joint Grasp-Motion (Track C)",
     "motion_planning": "Motion Planning (Track A)",
     "grasp_planning": "Grasp Planning (Track B)",
+    "closed_loop_vla": "Closed-Loop VLA (Track C2)",
+    "agentic_rua": "Agentic Robots / RUA (Track D)",
 }
 METRIC_LABELS = {
     "strict_cf_success": "StrictCF Success (%)",
@@ -90,6 +95,8 @@ MODE_STYLE = {
     "exact-mesh": ("#315A5C", "o"),
     "full-pc": ("#6E8FA2", "s"),
     "partial-pc": ("#B88B72", "^"),
+    "closed-loop-rgb": ("#8A6D8B", "D"),
+    "closed-loop-rgbd": ("#5B7B6B", "P"),
 }
 
 STYLE_PRESETS: dict[str, dict[str, Any]] = {
@@ -170,6 +177,10 @@ STYLE_PRESETS: dict[str, dict[str, Any]] = {
 
 def canonical_obs(mode: str) -> str:
     m = str(mode or "").strip().lower()
+    if m in ("closed-loop-rgb", "closed_loop_rgb"):
+        return "closed-loop-rgb"
+    if m in ("closed-loop-rgbd", "closed_loop_rgbd"):
+        return "closed-loop-rgbd"
     if m in ("exact-mesh", "mesh") or m.endswith("-mesh"):
         return "exact-mesh"
     if m in ("full-pc", "full_pc") or m.endswith("-full-pc"):
@@ -1088,7 +1099,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA, help="Path to leaderboard.json")
     parser.add_argument("--style", choices=("ieee", "ai"), default="ieee", help="Journal/conference preset style")
     parser.add_argument("--layout", choices=("single", "double", "wide"), default="double", help="Figure width preset")
-    parser.add_argument("--track", choices=("joint_grasp_motion", "motion_planning", "grasp_planning"), default="motion_planning")
+    parser.add_argument(
+        "--track",
+        choices=("joint_grasp_motion", "motion_planning", "grasp_planning", "closed_loop_vla", "agentic_rua"),
+        default="motion_planning",
+    )
     parser.add_argument("--mode", choices=MODES, default="partial-pc")
     parser.add_argument("--metric", choices=tuple(METRIC_LABELS.keys()), default="strict_cf_success")
     parser.add_argument(

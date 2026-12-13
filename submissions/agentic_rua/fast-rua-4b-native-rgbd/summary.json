@@ -1,0 +1,109 @@
+{
+  "n": 52,
+  "metrics": {
+    "official_success": {
+      "count": 4,
+      "pct": 7.6923076923076925
+    },
+    "strict_cf_success": {
+      "count": 2,
+      "pct": 3.8461538461538463
+    },
+    "pure_approach_ok": {
+      "count": 52,
+      "pct": 100.0
+    },
+    "pure_retrieval_ok": {
+      "count": 15,
+      "pct": 28.846153846153847
+    },
+    "app_gt_mesh_col": {
+      "count": 27,
+      "pct": 51.92307692307692
+    },
+    "ret_gt_mesh_col": {
+      "count": 6,
+      "pct": 11.538461538461538
+    },
+    "official_zxe": {
+      "count": 4,
+      "pct": 7.6923076923076925
+    },
+    "grasp_contact_ok": {
+      "count": 15,
+      "pct": 28.846153846153847
+    },
+    "retract_contact_ok": {
+      "count": 9,
+      "pct": 17.307692307692307
+    }
+  },
+  "failure_buckets": {
+    "success": 2,
+    "physical_grasp_slip": 17,
+    "retrieval_plan_fail": 0,
+    "retrieval_collision": 6,
+    "approach_plan_fail": 0,
+    "approach_collision": 27,
+    "start_invalid": 0
+  },
+  "categories": {
+    "on_table": {
+      "n": 4,
+      "official": {
+        "count": 1,
+        "pct": 25.0
+      },
+      "strict_cf": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "in_drawer": {
+      "n": 8,
+      "official": {
+        "count": 1,
+        "pct": 12.5
+      },
+      "strict_cf": {
+        "count": 1,
+        "pct": 12.5
+      }
+    },
+    "on_shelf": {
+      "n": 22,
+      "official": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "strict_cf": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "in_basket": {
+      "n": 18,
+      "official": {
+        "count": 2,
+        "pct": 11.11111111111111
+      },
+      "strict_cf": {
+        "count": 1,
+        "pct": 5.555555555555555
+      }
+    }
+  },
+  "timing_breakdown_ms": {
+    "build_med_ms": 0.0,
+    "ik_med_ms": 1.0,
+    "plan_med_ms": 0.0,
+    "total_wall_med_ms": 1.0
+  },
+  "settle_diagnostics": {
+    "n_checked": 52,
+    "n_dropped": 0,
+    "max_target_drop_z_m": 0.000314,
+    "max_target_disp_m": 0.00552,
+    "max_distractor_disp_m": 0.022393
+  }
+}

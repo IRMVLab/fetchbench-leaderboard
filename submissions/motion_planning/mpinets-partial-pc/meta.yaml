@@ -1,0 +1,43 @@
+submission_id: mpinets-partial-pc
+method_name: "M\u03C0Nets"
+track: motion_planning
+mode: partial-pc
+protocol_version: '2.0'
+sim_backend: mujoco
+sim_backend_version: mujoco_4.1.0_cpu
+isolation: in_process
+upstream_assets_commit: 2ed02606aff62372e842d6238517ebc248500da6
+authors:
+- Adam Fishman
+- Adithyavairavan Murali
+- Clemens Eppner
+- Bryan Peele
+- Byron Boots
+- Dieter Fox
+affiliation: NVIDIA Research / University of Washington (CoRL 2022, fetchbench-protocol
+  v2.0)
+paper_url: https://proceedings.mlr.press/v205/fishman23a.html
+repo_url: https://github.com/NVlabs/motion-policy-networks
+commit_sha: 42ff07bb95bd75f7c7752bf4300eb53698ae099d
+source_ref: refs/heads/main
+date: '2026-12-13'
+verification_tier: tier3_log_verified
+budget_tier: official_60s
+timeout_s: 60
+hardware:
+  gpu: NVIDIA GeForce RTX 4090
+  cpu: AMD EPYC 7352 24-Core Processor
+  num_threads: 48
+  ram_gb: 251.5
+fairness_declaration:
+  online_ik_included: true
+  zero_scene_cache: true
+  partial_pc_no_gt_access: true
+  fixed_eval_client_version: fetchbench-protocol==2.0.0
+timing_breakdown_ms:
+  build_med_ms: 137.5537985
+  ik_med_ms: 0.0
+  plan_med_ms: 3166.287246
+  total_wall_med_ms: 3291.6507149999998
+notes: "Exclusive RTX 4090 Track A neural motion planner: M\u03C0Nets (CoRL 2022)\
+  \ with 128-pt EE goal cloud."

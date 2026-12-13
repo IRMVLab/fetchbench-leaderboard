@@ -4,11 +4,15 @@
 
 | Track | Held fixed | Compared |
 | --- | --- | --- |
-| Motion planning (`motion_planning`) | Evaluator-supplied ground-truth grasp annotations (GA) | Motion planner and online selection among authorized grasps |
-| Grasp planning (`grasp_planning`) | Locked open-source OMPL `RRT-Connect` (`ompl_rrtconnect` in `fetchbench-protocol==2.0.0`, FCL exact mesh / 5 mm voxel, cap 200) | Participant grasp generator (`SO(3)` verified) |
-| Joint grasp-motion (`joint_grasp_motion`) | Robot, controller, tasks and physical scoring | End-to-end or joint grasp + motion method |
+| Motion planning (`motion_planning`, Track A) | Evaluator-supplied ground-truth grasp annotations (GA) | Classical, SIMD, GPU, and neural motion planners + online grasp selection |
+| Grasp planning (`grasp_planning`, Track B) | Locked open-source OMPL `RRT-Connect` (`ompl_rrtconnect` in `fetchbench-protocol==2.0.x`, FCL exact mesh / 5 mm voxel, cap 200) | Participant 6-DoF grasp generator (`SO(3)` verified) |
+| Joint grasp-motion (`joint_grasp_motion`, Main Track C1) | Robot, controller, tasks and physical scoring | Modular or end-to-end joint grasp + motion pipelines |
+| Closed-loop VLA (`closed_loop_vla`, Track C2) | Dual RGB cameras (unobstructed front-left + calibrated eye-in-hand), 15 Hz control, exact-mesh audit | Closed-loop Vision-Language-Action (VLA) policies (`mode: closed-loop-rgb`, zero GT/depth) |
+| Agentic Robots (`agentic_rua`, Track D) | Dual calibrated RGB-D views, Python sandbox, zero GT leakage, exact-mesh audit | Multi-turn code-executing Robot-Use Agents (`mode: closed-loop-rgbd`, e.g., native IK vs. VAMP motion tool) |
 
-The three canonical scene inputs are **`exact-mesh`**, **`full-pc`**, and **`partial-pc`** (legacy v1.2 prefixes `GA-*` / `GraspGen-*` remain supported for historical records). Every submission declares its simulation backend (`mujoco` or `isaacgym`) via `sim_backend`; the leaderboard never cross-crowns SOTA across different backends or GPUs.
+The three open-loop scene inputs are **`exact-mesh`**, **`full-pc`**, and **`partial-pc`** (legacy v1.2 prefixes `GA-*` / `GraspGen-*` remain supported for historical records); closed-loop Tracks C2 and D use **`closed-loop-rgb`** and **`closed-loop-rgbd`**, respectively, so closed-loop paradigms are never mixed into open-loop rankings. Every submission declares its simulation backend (`mujoco` or `isaacgym`) via `sim_backend`; the leaderboard never cross-crowns SOTA across different backends or GPUs.
+
+> **Closed-loop exact-mesh audit rule (Tracks C2 & D)**: Because closed-loop policies must physically close their fingers onto the target object to grasp it, the approach phase audits all robot links against all static scene meshes, all non-target distractors, joint limits, and robot self-collision (excluding only the target mesh itself). Once grasped, the retrieval phase attaches the carried target mesh to the end effector and strictly audits carried-object collisions against the scene and distractors.
 
 ## Public task identity (52 fixed tasks)
 

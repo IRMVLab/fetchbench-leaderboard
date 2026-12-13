@@ -15,7 +15,9 @@
       "enum": [
         "motion_planning",
         "grasp_planning",
-        "joint_grasp_motion"
+        "joint_grasp_motion",
+        "closed_loop_vla",
+        "agentic_rua"
       ]
     },
     "mode": {
@@ -23,6 +25,8 @@
         "exact-mesh",
         "full-pc",
         "partial-pc",
+        "closed-loop-rgb",
+        "closed-loop-rgbd",
         "GA-Mesh",
         "GA-Full-PC",
         "GA-Partial-PC",
@@ -52,6 +56,7 @@
       "enum": [
         "in_process",
         "subprocess",
+        "external_tcp",
         "docker"
       ]
     },

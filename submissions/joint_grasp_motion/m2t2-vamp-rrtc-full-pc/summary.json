@@ -1,0 +1,109 @@
+{
+  "n": 52,
+  "metrics": {
+    "official_success": {
+      "count": 11,
+      "pct": 21.153846153846153
+    },
+    "strict_cf_success": {
+      "count": 6,
+      "pct": 11.538461538461538
+    },
+    "pure_approach_ok": {
+      "count": 29,
+      "pct": 55.76923076923077
+    },
+    "pure_retrieval_ok": {
+      "count": 13,
+      "pct": 25.0
+    },
+    "app_gt_mesh_col": {
+      "count": 4,
+      "pct": 7.6923076923076925
+    },
+    "ret_gt_mesh_col": {
+      "count": 6,
+      "pct": 11.538461538461538
+    },
+    "official_zxe": {
+      "count": 10,
+      "pct": 19.23076923076923
+    },
+    "grasp_contact_ok": {
+      "count": 24,
+      "pct": 46.15384615384615
+    },
+    "retract_contact_ok": {
+      "count": 24,
+      "pct": 46.15384615384615
+    }
+  },
+  "failure_buckets": {
+    "success": 6,
+    "physical_grasp_slip": 3,
+    "retrieval_plan_fail": 9,
+    "retrieval_collision": 7,
+    "approach_plan_fail": 23,
+    "approach_collision": 4,
+    "start_invalid": 0
+  },
+  "categories": {
+    "on_table": {
+      "n": 4,
+      "official": {
+        "count": 2,
+        "pct": 50.0
+      },
+      "strict_cf": {
+        "count": 2,
+        "pct": 50.0
+      }
+    },
+    "in_drawer": {
+      "n": 8,
+      "official": {
+        "count": 5,
+        "pct": 62.5
+      },
+      "strict_cf": {
+        "count": 4,
+        "pct": 50.0
+      }
+    },
+    "on_shelf": {
+      "n": 22,
+      "official": {
+        "count": 1,
+        "pct": 4.545454545454546
+      },
+      "strict_cf": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "in_basket": {
+      "n": 18,
+      "official": {
+        "count": 3,
+        "pct": 16.666666666666668
+      },
+      "strict_cf": {
+        "count": 0,
+        "pct": 0.0
+      }
+    }
+  },
+  "timing_breakdown_ms": {
+    "build_med_ms": 184.8129955,
+    "ik_med_ms": 114.0485,
+    "plan_med_ms": 547.3872395000001,
+    "total_wall_med_ms": 942.7301185
+  },
+  "settle_diagnostics": {
+    "n_checked": 52,
+    "n_dropped": 0,
+    "max_target_drop_z_m": 0.000314,
+    "max_target_disp_m": 0.00552,
+    "max_distractor_disp_m": 0.022393
+  }
+}

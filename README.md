@@ -3,23 +3,23 @@
 **English** | [简体中文](README_CN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Protocol v2.0](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.0.0-246744.svg)](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)
+[![Protocol v2.0.1](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.0.1-246744.svg)](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)
 
-A GitHub Pages leaderboard and evidence checker for three robotics manipulation planning tracks on the fixed **52-task** FetchBench evaluation suite, powered by **[fetchbench-protocol v2.0.0](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** and grounded in [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html).
+A GitHub Pages leaderboard and evidence checker spanning **five manipulation paradigms** on the fixed **52-task** FetchBench evaluation suite — **Joint Grasp-Motion (Main Track C1)**, **Motion Planning (Track A)**, **Grasp Planning (Track B)**, **Closed-Loop VLA (Track C2)**, and **Agentic Robots / RUA (Track D)** — powered by **[fetchbench-protocol v2.0.1](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** and grounded in [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html).
 
 <p align="center">
-  <img src="site/assets/showcase/showcase_4cat_strictcf.gif" alt="FetchBench++ Top StrictCF Zero-Collision Rollouts across On Table, In Drawer, On Shelf, and In Basket" width="88%">
+  <img src="site/assets/showcase/showcase_4cat_strictcf.gif" alt="FetchBench++ StrictCF Zero-Collision Rollouts across On Table, In Drawer, On Shelf, and In Basket" width="88%">
   <br>
-  <em>Current #1 overall <code>StrictCF</code> baseline (<code>GraspGen + curobo_v2_fast (1,451 sph)</code>, 22/52 = 42.3% StrictCF, 0/52 settling drops) across all four geometry categories.</em>
+  <em>Unified single-host RTX 4090 five-paradigm evaluation (60 validated 52-task runs, 0/52 settling drops): zero-collision <code>StrictCF</code> MuJoCo 35 N rollouts across all four geometry categories.</em>
 </p>
 
 ### Why FetchBench++?
 
-Original FetchBench relied on deprecated Python 3.8 Isaac Gym (serial runs taking 15–40 min, occasional PhysX settling drops), lacked exact triangle-mesh collision auditing (allowing shelf-clipping "dirty successes"), and mixed GT Mesh IK checks into PointCloud mode. **FetchBench++ (`v2.0`)** fixes these bottlenecks so methods can be compared rapidly, cleanly, and reproducibly:
+Original FetchBench relied on deprecated Python 3.8 Isaac Gym (serial runs taking 15–40 min, occasional PhysX settling drops), lacked exact triangle-mesh collision auditing (allowing shelf-clipping "dirty successes"), and mixed GT Mesh IK checks into PointCloud mode. **FetchBench++ (`v2.0`)** fixes these bottlenecks so classical, GPU, neural, grasp, VLA, and agentic methods can be compared rapidly, cleanly, and reproducibly:
 
-- **~99 s full 52-task evaluation**: 8-worker MuJoCo in `fetchbench-protocol v2.0.0` runs all 52 tasks in **`92.5–107.4 s`** (`curobo_v2_fast` / `GraspGen`), **`101.5–126.1 s`** (`VAMP`), or **`198.5 s`** (`OMPL RRT-Connect` Mesh) on a single RTX 4090, with **`< 1 s`** C++17 exact-mesh collision auditing.
-- **Zero settling drops & 52/52 primary denominator**: aligned 35 N MuJoCo gripper dynamics yield **0/52 settling drops** (max target Δz = `0.31 mm`), removing legacy PhysX masks from the main scoreboard.
-- **Zero-collision `StrictCF` + locked 3-track protocol**: Track A fixes GA grasps; Track B locks open-source C++ OMPL `RRT-Connect` (`ompl_rrtconnect`, cap 200 grasps); Track C evaluates joint grasp-motion pipelines & policies with 7-bucket failure attribution and bilingual EN/中文 interactive leaderboard.
+- **~99 s full 52-task evaluation**: 8-worker MuJoCo in `fetchbench-protocol v2.0.1` (with planner-pool concurrency) runs all 52 tasks in **`~99 s`** on a single RTX 4090, with **`< 1 s`** C++17 exact-mesh collision auditing.
+- **Zero settling drops & 52/52 primary denominator**: aligned 35 N MuJoCo gripper dynamics yield **0/52 settling drops** across all 60 runs (3,120 task rollouts, max target Δz = `0.31 mm`).
+- **Zero-collision `StrictCF` + five-paradigm track separation**: Track A fixes GT GA grasps (classical OMPL, SIMD VAMP, GPU cuRoboV2, neural Neural MP & MπNets); Track B locks open-source C++ OMPL `RRT-Connect` (`ompl_rrtconnect`, cap 200 grasps) to compare 6-DoF grasp generators (`EdgeGraspNet`, `VN-EdgeGraspNet`, `M2T2`, `Contact-GraspNet`, `GraspGen`); Track C1 evaluates modular joint pipelines; Track C2 evaluates zero-shot closed-loop RGB VLAs (`π0.5-DROID`, `π0-FAST-DROID`); Track D evaluates multi-turn RGB-D code-executing Robot-Use Agents (`Fast-RUA-4B/9B`, native IK vs. VAMP).
 
 ## Preview and build
 
@@ -44,9 +44,9 @@ python -m pip install '.[protocol]'
 
 ## Submit a result
 
-1. **Install the locked evaluation protocol** (`fetchbench-protocol v2.0.0`):
+1. **Install the locked evaluation protocol** (`fetchbench-protocol v2.0.1`):
    ```sh
-   pip install "git+https://github.com/ZhouYixuanRobtic/fetchbench-protocol.git@v2.0.0"
+   pip install "git+https://github.com/ZhouYixuanRobtic/fetchbench-protocol.git@v2.0.1"
    ```
 2. **Run all 52 public tasks** via `fb.evaluate(...)` (implementing a thin `fb.Planner` / `fb.GraspGenerator` adapter — see `examples/` in [fetchbench-protocol](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)) and save the output bundle with `output_dir=...`. Retain all 52 tasks including failures and timeouts.
 3. **Convert to a leaderboard submission folder** under `submissions/<track>/<submission_id>/`:

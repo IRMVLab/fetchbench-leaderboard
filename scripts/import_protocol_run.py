@@ -16,6 +16,10 @@ OBS_MAP = {
     "full-pc": "full-pc",
     "partial_pc": "partial-pc",
     "partial-pc": "partial-pc",
+    "closed_loop_rgb": "closed-loop-rgb",
+    "closed-loop-rgb": "closed-loop-rgb",
+    "closed_loop_rgbd": "closed-loop-rgbd",
+    "closed-loop-rgbd": "closed-loop-rgbd",
 }
 
 
@@ -46,10 +50,12 @@ def phase_audit_5(raw, solved):
     audited_pts = int(raw.get("audited_pts", 0))
     if col_steps == 0:
         return {"audited_pts": audited_pts, "col_steps": 0, "col_step": -1, "col_body": "", "max_pen_mm": 0.0}
+    col_step = max(0, min(int(raw.get("col_step", 0)), max(0, audited_pts - 1)))
+    col_steps = max(1, min(col_steps, max(1, audited_pts - col_step)))
     return {
         "audited_pts": audited_pts,
         "col_steps": col_steps,
-        "col_step": int(raw.get("col_step", 0)),
+        "col_step": col_step,
         "col_body": str(raw.get("col_body") or "unknown"),
         "max_pen_mm": round(max(0.0, float(raw.get("max_pen_mm", 0.0))), 3),
     }
@@ -160,6 +166,8 @@ def import_run(
     gpu_raw = str(hw.get("gpu", "unknown")).split(",")[0].strip()
     date_str = str(src_meta.get("timestamp_utc", ""))[:10] or datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
+    raw_iso = str(src_meta.get("isolation_effective", src_meta.get("isolation", "in_process")))
+    iso_val = "subprocess" if raw_iso == "os_subprocess" else raw_iso
     meta = {
         "submission_id": submission_id,
         "method_name": method_name,
@@ -168,7 +176,7 @@ def import_run(
         "protocol_version": "2.0",
         "sim_backend": sim_backend,
         "sim_backend_version": sim_backend_version,
-        "isolation": str(src_meta.get("isolation_effective", src_meta.get("isolation", "in_process"))),
+        "isolation": iso_val,
         "upstream_assets_commit": prod["upstream_assets_commit"],
         "authors": authors,
         "affiliation": affiliation,
@@ -189,7 +197,7 @@ def import_run(
         "fairness_declaration": {
             "online_ik_included": True,
             "zero_scene_cache": True,
-            "partial_pc_no_gt_access": obs == "partial-pc",
+            "partial_pc_no_gt_access": obs in ("partial-pc", "closed-loop-rgb", "closed-loop-rgbd"),
             "fixed_eval_client_version": prod["fixed_eval_client_version"],
         },
         "timing_breakdown_ms": summary["timing_breakdown_ms"],

@@ -1,0 +1,109 @@
+{
+  "n": 52,
+  "metrics": {
+    "official_success": {
+      "count": 24,
+      "pct": 46.15384615384615
+    },
+    "strict_cf_success": {
+      "count": 21,
+      "pct": 40.38461538461539
+    },
+    "pure_approach_ok": {
+      "count": 45,
+      "pct": 86.53846153846153
+    },
+    "pure_retrieval_ok": {
+      "count": 37,
+      "pct": 71.15384615384616
+    },
+    "app_gt_mesh_col": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "ret_gt_mesh_col": {
+      "count": 4,
+      "pct": 7.6923076923076925
+    },
+    "official_zxe": {
+      "count": 22,
+      "pct": 42.30769230769231
+    },
+    "grasp_contact_ok": {
+      "count": 32,
+      "pct": 61.53846153846154
+    },
+    "retract_contact_ok": {
+      "count": 33,
+      "pct": 63.46153846153846
+    }
+  },
+  "failure_buckets": {
+    "success": 21,
+    "physical_grasp_slip": 13,
+    "retrieval_plan_fail": 5,
+    "retrieval_collision": 6,
+    "approach_plan_fail": 7,
+    "approach_collision": 0,
+    "start_invalid": 0
+  },
+  "categories": {
+    "on_table": {
+      "n": 4,
+      "official": {
+        "count": 1,
+        "pct": 25.0
+      },
+      "strict_cf": {
+        "count": 1,
+        "pct": 25.0
+      }
+    },
+    "in_drawer": {
+      "n": 8,
+      "official": {
+        "count": 5,
+        "pct": 62.5
+      },
+      "strict_cf": {
+        "count": 5,
+        "pct": 62.5
+      }
+    },
+    "on_shelf": {
+      "n": 22,
+      "official": {
+        "count": 11,
+        "pct": 50.0
+      },
+      "strict_cf": {
+        "count": 11,
+        "pct": 50.0
+      }
+    },
+    "in_basket": {
+      "n": 18,
+      "official": {
+        "count": 7,
+        "pct": 38.888888888888886
+      },
+      "strict_cf": {
+        "count": 4,
+        "pct": 22.22222222222222
+      }
+    }
+  },
+  "timing_breakdown_ms": {
+    "build_med_ms": 415.08227150000005,
+    "ik_med_ms": 1141.395,
+    "plan_med_ms": 309.1900025,
+    "total_wall_med_ms": 2438.333235
+  },
+  "settle_diagnostics": {
+    "n_checked": 52,
+    "n_dropped": 0,
+    "max_target_drop_z_m": 0.000314,
+    "max_target_disp_m": 0.00552,
+    "max_distractor_disp_m": 0.022393
+  }
+}

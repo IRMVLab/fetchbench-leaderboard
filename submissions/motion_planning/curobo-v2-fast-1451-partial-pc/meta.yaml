@@ -20,7 +20,7 @@ authors:
 - Fabio Ramos
 - Nathan Ratliff
 - Dieter Fox
-affiliation: NVIDIA Research (1,451-sphere conservative FR3, fetchbench-protocol v2.0.0)
+affiliation: NVIDIA Research (1,451-sphere conservative FR3, fetchbench-protocol v2.0)
 paper_url: https://doi.org/10.1109/ICRA48891.2023.10160765
 repo_url: https://github.com/NVlabs/curobo
 commit_sha: 457b658dbb773bf0ea2215831a1946285563fd60
@@ -31,18 +31,18 @@ budget_tier: official_60s
 timeout_s: 60
 hardware:
   gpu: NVIDIA GeForce RTX 4090
-  cpu: AMD EPYC 7F72 24-Core Processor
+  cpu: AMD EPYC 7352 24-Core Processor
   num_threads: 48
-  ram_gb: 251.6
+  ram_gb: 251.5
 fairness_declaration:
   online_ik_included: true
   zero_scene_cache: true
   partial_pc_no_gt_access: true
   fixed_eval_client_version: fetchbench-protocol==2.0.0
 timing_breakdown_ms:
-  build_med_ms: 364.048833
+  build_med_ms: 265.929204
   ik_med_ms: 0.0
-  plan_med_ms: 290.8575415
-  total_wall_med_ms: 758.3063135
-notes: Reference MuJoCo 4.1.0 (35 N) Track A baseline using curobo_v2_fast with SHA-256-locked
-  1,451-sphere conservative FR3 model (examples/curobo_v2_fast_adapter.py).
+  plan_med_ms: 2293.5406505
+  total_wall_med_ms: 2560.0591305
+notes: 'Exclusive RTX 4090 Track A baseline: NVlabs cuRoboV2-Fast with 1,451-sphere
+  conservative FR3.'

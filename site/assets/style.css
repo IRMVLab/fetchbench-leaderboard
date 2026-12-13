@@ -70,7 +70,10 @@ h1 span { color: var(--accent); }
 .pill.pill-fullpc { background: #e0e7ff; color: #312e81; }
 
 .primary-selectors { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; gap: 10px 14px; }
-.track-tabs, .mode-tabs { display: flex; gap: 5px; padding: 4px; background: #e9eee9; border: 1px solid var(--rule); border-radius: 11px; width: fit-content; max-width: 100%; }
+.track-tabs, .mode-tabs { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px; background: #e9eee9; border: 1px solid var(--rule); border-radius: 11px; width: fit-content; max-width: 100%; }
+.closed-loop-pill { display: inline-flex; flex-direction: column; justify-content: center; gap: 1px; padding: 6px 14px; border-radius: 11px; background: #102621; color: #f7fbf4; border: 1px solid #1e4238; line-height: 1.2; }
+.closed-loop-pill strong { font-size: .82rem; font-weight: 740; }
+.closed-loop-pill small { font-size: .67rem; color: #b9d7c5; font-weight: 560; }
 .track-tabs button, .mode-tabs button, .toggle button { border: 1px solid transparent; background: transparent; border-radius: 8px; font-weight: 650; font-size: .85rem; padding: 8px 13px; transition: background-color .14s ease, color .14s ease; }
 .track-tabs button:hover:not([aria-selected="true"]), .mode-tabs button:hover:not([aria-pressed="true"]), .toggle button:hover:not([aria-pressed="true"]) { background: #dfe8e0; }
 .track-tabs button[aria-selected="true"], .mode-tabs button[aria-pressed="true"], .toggle button[aria-pressed="true"] { color: var(--white); background: var(--dark); box-shadow: 0 1px 3px #10262122; }
