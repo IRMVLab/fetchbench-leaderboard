@@ -78,6 +78,25 @@ python -m pip install '.[protocol]'
 
 Expand any row on the leaderboard to inspect 7-bucket failure attribution, per-category breakdowns (`on_table`, `in_drawer`, `on_shelf`, `in_basket`), timing shares, and hardware/backend provenance. See [protocols/evaluation_protocol.md](protocols/evaluation_protocol.md) and [protocols/anti_hacking.md](protocols/anti_hacking.md).
 
+### Paper figures & LaTeX tables (IEEE / AI venues)
+
+Generate vector `.pdf` (Type-42 embedded fonts for IEEE PDF eXpress), 300 DPI `.png` figures (Pareto frontier, 7-bucket failure attribution, geometry breakdown, 3-modality perception gap, and phase timing in `s`), and `booktabs` `.tex` tables directly from `site/data/leaderboard.json` — optionally overlaying your own local evaluation folder with `--add-run`:
+
+```sh
+python -m pip install '.[plot]'
+
+# IEEE two-column / single-column preset (ICRA, IROS, RA-L, T-RO)
+python3 scripts/plot_paper_figures.py --style ieee --layout double \
+  --track motion_planning --mode partial-pc --latex --out-dir paper_figures/ieee
+
+# AI-venue preset (CoRL, RSS, NeurIPS, ICLR, CVPR) + overlay your own run
+python3 scripts/plot_paper_figures.py --style ai --layout double \
+  --track joint_grasp_motion --mode partial-pc --compare-modes \
+  --add-run /path/to/my_protocol_run --add-label "Ours" --latex --out-dir paper_figures/ai
+```
+
+You can also click **Copy LaTeX** or **Export SVG ↓** directly on the live leaderboard page.
+
 ## Citation
 
 If you use the FetchBench++ protocol or leaderboard in your research, please cite **both** this project and the original **FetchBench** benchmark:

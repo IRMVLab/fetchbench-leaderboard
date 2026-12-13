@@ -94,7 +94,10 @@
         </div>
         <div class="table-meta">
           <span id="result-count" role="status">Loading rankings…</span>
-          <span id="hardware-notice" class="warning" hidden>⚠ Cross-hardware comparison · filter by GPU to compare timings cleanly.</span>
+          <div class="table-meta-actions">
+            <span id="hardware-notice" class="warning" hidden>⚠ Cross-hardware comparison · filter by GPU to compare timings cleanly.</span>
+            <button type="button" id="copy-latex-btn" class="inline-action" data-i18n="btn_copy_latex" hidden>Copy LaTeX</button>
+          </div>
         </div>
         <div class="table-scroll" role="region" aria-label="Sortable rankings" tabindex="0">
           <table class="leader-table">
@@ -154,7 +157,10 @@
         </div>
         <div class="plot-footer">
           <p class="caption" id="plot-note">Click any point to expand full 52-task diagnostics in the table above.</p>
-          <button type="button" id="compare-hint-btn" class="inline-action" hidden></button>
+          <div class="plot-footer-actions">
+            <button type="button" id="compare-hint-btn" class="inline-action" hidden></button>
+            <button type="button" id="export-svg-btn" class="inline-action" data-i18n="btn_export_svg" hidden>Export SVG ↓</button>
+          </div>
         </div>
       </div>
     </section>

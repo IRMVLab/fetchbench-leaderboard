@@ -125,6 +125,9 @@ const I18N = {
     scope_all: "Compare 3 inputs",
     compare_hint: "Compare Partial-PC / Full-PC / Exact-Mesh →",
     compare_back: "← Back to current input only",
+    btn_copy_latex: "Copy LaTeX",
+    btn_copied_latex: "Copied LaTeX ✓",
+    btn_export_svg: "Export SVG ↓",
     axis_strict: "StrictCF",
     axis_official: "Original Protocol (z&x&e)",
     axis_fetch: "Fetch (z&x)",
@@ -347,6 +350,9 @@ const I18N = {
     scope_all: "对比三模态",
     compare_hint: "一键对比三模态（Partial / Full / Mesh）→",
     compare_back: "← 仅看当前模态",
+    btn_copy_latex: "复制 LaTeX 表格",
+    btn_copied_latex: "已复制 LaTeX ✓",
+    btn_export_svg: "导出矢量 SVG ↓",
     axis_strict: "严格零碰 (StrictCF)",
     axis_official: "原论文协议 (z&x&e)",
     axis_fetch: "取出率 (z&x)",
@@ -1074,9 +1080,11 @@ function drawPlot(entries) {
   }
 
   if (!dots.length) {
+    $("export-svg-btn").hidden = true;
     add(host, "p", "empty", dict.plot_empty);
     return;
   }
+  $("export-svg-btn").hidden = false;
 
   let best = -1;
   const frontier = isAll ? [] : dots.filter(dot => {
@@ -1524,6 +1532,7 @@ function render() {
   const entries = currentEntries();
   const gpus = new Set(entries.map(entry => entry.meta.hardware.gpu));
   $("hardware-notice").hidden = gpus.size <= 1;
+  $("copy-latex-btn").hidden = entries.length === 0;
   $("result-count").textContent = dict.result_count(entries.length, dict.mode_names[activeMode()] || activeMode());
   document.querySelectorAll("th[data-sort]").forEach(th => {
     const arrow = th.querySelector(".sort-arrow");
@@ -1580,6 +1589,96 @@ function chooseMode(modeKey) {
   render();
 }
 
+function texEscape(text) {
+  return String(text).replaceAll("\\", "\\textbackslash{}").replaceAll("_", "\\_")
+    .replaceAll("&", "\\&").replaceAll("%", "\\%").replaceAll("#", "\\#");
+}
+
+function buildCurrentLatex(entries) {
+  const mode = activeMode();
+  const modeTitle = I18N.en.mode_names[mode] || mode;
+  const trackTitle = state.track === "joint_grasp_motion"
+    ? "Joint Grasp-Motion (Track C)"
+    : state.track === "motion_planning" ? "Motion Planning (Track A)" : "Grasp Planning (Track B)";
+  const cols = [
+    ["official_success", true], ["official_zxe", true], ["strict_cf_success", true],
+    ["pure_approach_ok", true], ["pure_retrieval_ok", true],
+    ["app_gt_mesh_col", false], ["ret_gt_mesh_col", false], ["wall", false],
+  ];
+  const ranks = new Map();
+  for (const [k, higher] of cols) {
+    const vals = [...new Set(entries.map(e => rowValue(e, k)).filter(v => v !== null).map(v => Number(v.toFixed(4))))]
+      .sort((a, b) => higher ? b - a : a - b);
+    ranks.set(k, [entries.length > 1 ? vals[0] : null, entries.length > 2 ? vals[1] : null]);
+  }
+  const fmt = (entry, k) => {
+    const v = rowValue(entry, k);
+    if (v === null) return "--";
+    const s = k === "wall" ? formatSec(v) : number.format(v);
+    const rv = Number(v.toFixed(4));
+    const [b1, b2] = ranks.get(k);
+    if (b1 !== null && rv === b1) return `\\textbf{${s}}`;
+    if (b2 !== null && rv === b2) return `\\underline{${s}}`;
+    return s;
+  };
+  const lines = [
+    "% FetchBench++ v2.0 booktabs table (requires \\usepackage{booktabs})",
+    "\\begin{table*}[t]",
+    "\\centering",
+    `\\caption{FetchBench++ v2.0 results on \\textbf{${texEscape(trackTitle)}} under \\textbf{${texEscape(modeTitle)}} (52 fixed tasks, MuJoCo 35\\,N, C++17 exact triangle-mesh audit).}`,
+    `\\label{tab:fetchbench_${state.track}_${mode.replaceAll("-", "_")}}`,
+    "\\resizebox{\\linewidth}{!}{%",
+    "\\begin{tabular}{lccccccc c}",
+    "\\toprule",
+    " & \\multicolumn{3}{c}{Task Success (\\% $\\uparrow$)} & \\multicolumn{2}{c}{Pure Plan (\\% $\\uparrow$)} & \\multicolumn{2}{c}{GT Col. (\\% $\\downarrow$)} & \\\\",
+    "\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}",
+    "Method & Fetch ($z\\&x$) & Orig. Proto ($z\\&x\\&e$) & StrictCF & App & Ret & App & Ret & Wall (s $\\downarrow$) \\\\",
+    "\\midrule",
+  ];
+  for (const e of entries) {
+    lines.push(`${texEscape(e.meta.method_name)} & ${cols.map(([k]) => fmt(e, k)).join(" & ")} \\\\`);
+  }
+  lines.push("\\bottomrule", "\\end{tabular}%", "}", "\\end{table*}");
+  return lines.join("\n") + "\n";
+}
+
+function exportPlotSvg() {
+  const src = $("plot")?.querySelector("svg");
+  if (!src) return;
+  const clone = src.cloneNode(true);
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  const styleEl = document.createElementNS("http://www.w3.org/2000/svg", "style");
+  styleEl.textContent = [
+    "text{font-family:Inter,'Segoe UI',system-ui,sans-serif;}",
+    ".grid-h{stroke:#e2e8f0;stroke-dasharray:3 4;stroke-width:1;}",
+    ".grid-v{stroke:#eef2f6;stroke-width:1;}",
+    ".axis-line{stroke:#cbd5e1;stroke-width:1.2;}",
+    ".pareto-line{fill:none;stroke:#0f766e;stroke-width:2.2;stroke-dasharray:6 4;stroke-linecap:round;stroke-linejoin:round;}",
+    ".gap-line{fill:none;stroke:#94a3b8;stroke-width:1.6;stroke-dasharray:3 3;opacity:.7;}",
+    ".leader-line{stroke:#94a3b8;stroke-width:1;stroke-dasharray:2 2;opacity:.75;}",
+    ".dot-label{font-size:12px;font-weight:700;fill:#0f172a;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;}",
+    ".dot-sublabel{font-size:10.5px;font-weight:600;fill:#64748b;font-family:ui-monospace,Menlo,monospace;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;}",
+    ".better-badge{font-size:11px;font-weight:700;fill:#0f766e;}",
+    ".axis-title{font-size:11.5px;font-weight:700;fill:#334155;}",
+    ".tick-label{font-size:11px;fill:#64748b;font-family:ui-monospace,Menlo,monospace;}",
+  ].join("");
+  clone.insertBefore(styleEl, clone.firstChild);
+  const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  bg.setAttribute("width", "100%");
+  bg.setAttribute("height", "100%");
+  bg.setAttribute("fill", "#ffffff");
+  clone.insertBefore(bg, styleEl.nextSibling);
+  const blob = new Blob([new XMLSerializer().serializeToString(clone)], {type: "image/svg+xml;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `fetchbench_${state.track}_${activeMode()}_${state.axis}.svg`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function connectControls() {
   document.querySelectorAll("[data-lang]").forEach(btn => btn.addEventListener("click", () => {
     const next = btn.dataset.lang;
@@ -1624,6 +1723,27 @@ function connectControls() {
     syncTabButtons();
     drawPlot(currentEntries());
   });
+  $("copy-latex-btn").addEventListener("click", async () => {
+    const entries = currentEntries();
+    if (!entries.length) return;
+    const tex = buildCurrentLatex(entries);
+    try {
+      await navigator.clipboard.writeText(tex);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = tex;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.append(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    const btn = $("copy-latex-btn");
+    btn.textContent = t().btn_copied_latex;
+    setTimeout(() => { btn.textContent = t().btn_copy_latex; }, 1800);
+  });
+  $("export-svg-btn").addEventListener("click", exportPlotSvg);
   const toggles = [...document.querySelectorAll("[data-axis]")];
   for (const button of toggles) button.addEventListener("click", () => {
     state.axis = button.dataset.axis;

@@ -84,6 +84,25 @@ python -m pip install '.[protocol]'
 
 点击排行榜任意一行即可展开查看：7 桶失败归因条形图、四类场景几何分布（`on_table` / `in_drawer` / `on_shelf` / `in_basket`）、阶段耗时分解与硬件/仿真后端溯源。详细规则请参阅 [protocols/evaluation_protocol.md](protocols/evaluation_protocol.md) 与 [protocols/anti_hacking.md](protocols/anti_hacking.md)。
 
+### 论文图表与 LaTeX 表格一键生成（IEEE / AI 顶会预设）
+
+使用 [scripts/plot_paper_figures.py](scripts/plot_paper_figures.py) 可直接基于 `site/data/leaderboard.json` 生成适合论文排版的矢量 `.pdf`（Type-42 字体嵌入，兼容 IEEE PDF eXpress）、300 DPI `.png`（速度–成功率 Pareto 图、7 桶失败归因、四类几何分布、三模态观测退化图、耗时分解图，耗时统一为 `s`）及 `booktabs` LaTeX 表格，并支持用 `--add-run` 将你自己的本地评测目录一键叠画对比：
+
+```sh
+python -m pip install '.[plot]'
+
+# IEEE 风格（ICRA / IROS / RA-L / T-RO，Times Serif，支持 single / double 栏宽）
+python3 scripts/plot_paper_figures.py --style ieee --layout double \
+  --track motion_planning --mode partial-pc --latex --out-dir paper_figures/ieee
+
+# AI 顶会风格（CoRL / RSS / NeurIPS / ICLR / CVPR，无衬线）+ 叠加自跑结果
+python3 scripts/plot_paper_figures.py --style ai --layout double \
+  --track joint_grasp_motion --mode partial-pc --compare-modes \
+  --add-run /path/to/my_protocol_run --add-label "Ours" --latex --out-dir paper_figures/ai
+```
+
+此外，网页端榜单与图表下方也已直接提供 **复制 LaTeX 表格** 与 **导出矢量 SVG ↓** 快捷按钮。
+
 ---
 
 ## 引用格式（Citation）
