@@ -33,14 +33,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA = ROOT / "site" / "data" / "leaderboard.json"
 
 # Editorial ink & chrome tokens (charcoal ink + soft slate chrome, never pure #000)
-INK_DARK = "#1E293B"
-INK_MUTED = "#475569"
-INK_SUBTLE = "#64748B"
-SPINE_COLOR = "#94A3B8"
-GRID_COLOR = "#EAEFF3"
-FRONTIER_COLOR = "#1D5B53"
-DOMINATED_COLOR = "#94A3B8"
-USER_COLOR = "#B83245"
+INK_DARK = "#243038"
+INK_MUTED = "#4B5964"
+INK_SUBTLE = "#6B7885"
+SPINE_COLOR = "#9EABB6"
+GRID_COLOR = "#EDF1F4"
+FRONTIER_COLOR = "#2F5E57"
+DOMINATED_COLOR = "#A5B2BD"
+USER_COLOR = "#943E4C"
 
 MODES = ("exact-mesh", "full-pc", "partial-pc")
 MODE_LABELS = {
@@ -64,32 +64,32 @@ CATEGORIES = (
     ("on_shelf", "On Shelf\n(n=22)"),
     ("in_basket", "In Basket\n(n=18)"),
 )
-# Semantically grouped 7-bucket progression:
+# Semantically grouped 7-bucket progression in low-chroma Nature/Morandi mineral tones (S <= 34%):
 # Success -> Physical slip -> Collisions (Approach + Retrieval) -> Plan failures (Approach + Retrieval) -> Invalid start
 BUCKETS = (
-    ("success", "Success (StrictCF)", "#2F6F55"),
-    ("physical_grasp_slip", "Physical slip", "#D69F58"),
-    ("approach_collision", "Approach col.", "#DF8B86"),
-    ("retrieval_collision", "Retrieval col.", "#B84349"),
-    ("approach_plan_fail", "Approach fail", "#9FB2CC"),
-    ("retrieval_plan_fail", "Retrieval fail", "#5B769E"),
-    ("start_invalid", "Invalid start", "#D6DCE2"),
+    ("success", "Success (StrictCF)", "#4A7865"),
+    ("physical_grasp_slip", "Physical slip", "#C9B38C"),
+    ("approach_collision", "Approach col.", "#CFA3A0"),
+    ("retrieval_collision", "Retrieval col.", "#A66265"),
+    ("approach_plan_fail", "Approach fail", "#B6C3D0"),
+    ("retrieval_plan_fail", "Retrieval fail", "#6D829B"),
+    ("start_invalid", "Invalid start", "#E2E6EA"),
 )
-LIGHT_BUCKETS = {"start_invalid", "approach_plan_fail"}
+LIGHT_BUCKETS = {"physical_grasp_slip", "approach_collision", "approach_plan_fail", "start_invalid"}
 TIMING_PHASES = (
-    ("build", "Scene build", "#3F7D69"),
-    ("ik", "Online IK", "#C9A255"),
-    ("plan", "Motion plan", "#3D5E82"),
+    ("build", "Scene build", "#578073"),
+    ("ik", "Online IK", "#C7B084"),
+    ("plan", "Motion plan", "#4E6B87"),
 )
 
-# Restrained, low-glare editorial academic palette (colorblind-safe & grayscale-distinct)
-METHOD_PALETTE_IEEE = ["#2B5B84", "#2E7D6F", "#C86D3B", "#7B618C", "#B88A2E", "#4E7FA8", "#5E7C6B"]
-METHOD_PALETTE_AI = ["#2B5B84", "#2E7D6F", "#C86D3B", "#7B618C", "#B88A2E", "#4E7FA8", "#5E7C6B"]
-# Coherent semantic modality ramp: privileged GT (deep pine) -> complete PC (steel blue) -> occluded realistic (terracotta)
+# Serene low-chroma mineral editorial palette (S ~ 20-34%, colorblind-safe & grayscale-distinct)
+METHOD_PALETTE_IEEE = ["#4A6680", "#46736C", "#B07B66", "#7B6D86", "#B69C6E", "#6F8EA3", "#778A74"]
+METHOD_PALETTE_AI = ["#4A6680", "#46736C", "#B07B66", "#7B6D86", "#B69C6E", "#6F8EA3", "#778A74"]
+# Coherent low-chroma modality ramp: privileged GT (deep slate-teal) -> complete PC (mist steel) -> occluded (warm clay-sand)
 MODE_STYLE = {
-    "exact-mesh": ("#1D5B53", "o"),
-    "full-pc": ("#4E7FA8", "s"),
-    "partial-pc": ("#C86D3B", "^"),
+    "exact-mesh": ("#315A5C", "o"),
+    "full-pc": ("#6E8FA2", "s"),
+    "partial-pc": ("#B88B72", "^"),
 }
 
 STYLE_PRESETS: dict[str, dict[str, Any]] = {
@@ -451,10 +451,11 @@ def plot_pareto(
         if len(frontier) > 1:
             fx = [f["sec"] for f in frontier]
             fy = [f["pct"] for f in frontier]
-            ax.fill_between(fx, [y_lo] * len(fx), fy, color=FRONTIER_COLOR, alpha=0.055, linewidth=0, zorder=1)
+            if len(frontier) >= 3 or (math.log10(fx[-1]) - math.log10(fx[0]) >= 0.25):
+                ax.fill_between(fx, [y_lo] * len(fx), fy, color=FRONTIER_COLOR, alpha=0.045, linewidth=0, zorder=1)
             ax.plot(
                 fx, fy,
-                linestyle="-", color=FRONTIER_COLOR, linewidth=1.55, alpha=0.88,
+                linestyle="-", color=FRONTIER_COLOR, linewidth=1.45, alpha=0.86,
                 solid_capstyle="round", solid_joinstyle="round",
                 label="Pareto frontier", zorder=3,
             )
@@ -957,7 +958,7 @@ def plot_timing(
                 linewidths=0.8, zorder=4, label="Mean" if i == 0 else None,
             )
             ax_tm.scatter(
-                [med_s[i]], [y_pos[i]], s=24, color="#C86D3B", marker="D", edgecolors="white",
+                [med_s[i]], [y_pos[i]], s=24, color="#B07B66", marker="D", edgecolors="white",
                 linewidths=0.6, zorder=5, label="Median" if i == 0 else None,
             )
             txt = f"{fmt_sec(mean_s[i]*1000)} s (med {fmt_sec(med_s[i]*1000)} s)"

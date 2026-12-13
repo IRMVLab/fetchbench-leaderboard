@@ -163,15 +163,15 @@ const I18N = {
     footer_title: "FetchBench++ Public Leaderboard · MIT License",
     categories: {on_table: "On table", in_drawer: "In drawer", on_shelf: "On shelf", in_basket: "In basket"},
     failure: {
-      success: ["Success", "#2F6F55"],
-      physical_grasp_slip: ["Physical slip", "#D69F58"],
-      approach_collision: ["Approach collision", "#DF8B86"],
-      retrieval_collision: ["Retrieval collision", "#B84349"],
-      approach_plan_fail: ["Approach plan fail", "#9FB2CC"],
-      retrieval_plan_fail: ["Retrieval plan fail", "#5B769E"],
-      start_invalid: ["Invalid start", "#D6DCE2"],
+      success: ["Success", "#4A7865"],
+      physical_grasp_slip: ["Physical slip", "#C9B38C"],
+      approach_collision: ["Approach collision", "#CFA3A0"],
+      retrieval_collision: ["Retrieval collision", "#A66265"],
+      approach_plan_fail: ["Approach plan fail", "#B6C3D0"],
+      retrieval_plan_fail: ["Retrieval plan fail", "#6D829B"],
+      start_invalid: ["Invalid start", "#E2E6EA"],
     },
-    timing: {build: ["Build", "#3F7D69"], ik: ["Online IK", "#C9A255"], plan: ["Plan", "#3D5E82"]},
+    timing: {build: ["Build", "#578073"], ik: ["Online IK", "#C7B084"], plan: ["Plan", "#4E6B87"]},
     drawer_failure: "Failure attribution",
     drawer_geom: "Geometry breakdown",
     drawer_cat: "Category",
@@ -396,15 +396,15 @@ const I18N = {
     footer_title: "FetchBench++ 公开排行榜 · MIT 开源协议",
     categories: {on_table: "桌面 (On table)", in_drawer: "抽屉 (In drawer)", on_shelf: "书架 (On shelf)", in_basket: "篮筐 (In basket)"},
     failure: {
-      success: ["成功", "#2F6F55"],
-      physical_grasp_slip: ["物理滑脱", "#D69F58"],
-      approach_collision: ["接近碰撞", "#DF8B86"],
-      retrieval_collision: ["回撤碰撞", "#B84349"],
-      approach_plan_fail: ["接近规划失败", "#9FB2CC"],
-      retrieval_plan_fail: ["回撤规划失败", "#5B769E"],
-      start_invalid: ["起点无效", "#D6DCE2"],
+      success: ["成功", "#4A7865"],
+      physical_grasp_slip: ["物理滑脱", "#C9B38C"],
+      approach_collision: ["接近碰撞", "#CFA3A0"],
+      retrieval_collision: ["回撤碰撞", "#A66265"],
+      approach_plan_fail: ["接近规划失败", "#B6C3D0"],
+      retrieval_plan_fail: ["回撤规划失败", "#6D829B"],
+      start_invalid: ["起点无效", "#E2E6EA"],
     },
-    timing: {build: ["构图", "#3F7D69"], ik: ["在线 IK", "#C9A255"], plan: ["规划", "#3D5E82"]},
+    timing: {build: ["构图", "#578073"], ik: ["在线 IK", "#C7B084"], plan: ["规划", "#4E6B87"]},
     drawer_failure: "失败归因（7 桶）",
     drawer_geom: "场景几何分布",
     drawer_cat: "场景类别",
@@ -556,18 +556,18 @@ function syncUrl() {
   } catch {}
 }
 
-const PALETTE = ["#2B5B84", "#2E7D6F", "#C86D3B", "#7B618C", "#B88A2E", "#4E7FA8", "#5E7C6B", "#A85460"];
-const FRONTIER_COLOR = "#1D5B53";
-const MODE_COLORS = { "exact-mesh": "#1D5B53", "full-pc": "#4E7FA8", "partial-pc": "#C86D3B" };
+const PALETTE = ["#4A6680", "#46736C", "#B07B66", "#7B6D86", "#B69C6E", "#6F8EA3", "#778A74", "#9E6A72"];
+const FRONTIER_COLOR = "#2F5E57";
+const MODE_COLORS = { "exact-mesh": "#315A5C", "full-pc": "#6E8FA2", "partial-pc": "#B88B72" };
 
 function methodColor(name) {
   const n = name.toLowerCase();
-  if (n.includes("ompl")) return "#2B5B84";
-  if (n.includes("graspgen")) return "#7B618C";
-  if (n.includes("1451")) return "#2E7D6F";
-  if (n.includes("61-sph") || n.includes("61 sph")) return "#C86D3B";
-  if (n.includes("curobo")) return "#2E7D6F";
-  if (n.includes("vamp")) return "#B88A2E";
+  if (n.includes("ompl")) return "#4A6680";
+  if (n.includes("graspgen")) return "#7B6D86";
+  if (n.includes("1451")) return "#46736C";
+  if (n.includes("61-sph") || n.includes("61 sph")) return "#B07B66";
+  if (n.includes("curobo")) return "#46736C";
+  if (n.includes("vamp")) return "#B69C6E";
   let hash = 0;
   for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
   return PALETTE[hash % PALETTE.length];
@@ -1391,12 +1391,14 @@ function drawPlot(entries) {
   const clippedLayer = svgNode("g", {"clip-path": "url(#plot-area-clip)"});
   if (frontier.length > 1) {
     const pts = frontier.map(d => `${x(d.time).toFixed(1)},${y(d.pct).toFixed(1)}`);
-    const polyPts = [
-      `${x(frontier[0].time).toFixed(1)},${box.bottom.toFixed(1)}`,
-      ...pts,
-      `${x(frontier.at(-1).time).toFixed(1)},${box.bottom.toFixed(1)}`,
-    ].join(" ");
-    clippedLayer.append(svgNode("polygon", {points: polyPts, fill: "url(#pareto-area-grad)"}));
+    if (frontier.length >= 3 || Math.log10(frontier.at(-1).time) - Math.log10(frontier[0].time) >= 0.25) {
+      const polyPts = [
+        `${x(frontier[0].time).toFixed(1)},${box.bottom.toFixed(1)}`,
+        ...pts,
+        `${x(frontier.at(-1).time).toFixed(1)},${box.bottom.toFixed(1)}`,
+      ].join(" ");
+      clippedLayer.append(svgNode("polygon", {points: polyPts, fill: "url(#pareto-area-grad)"}));
+    }
     clippedLayer.append(svgNode("polyline", {points: pts.join(" "), class: "pareto-line"}));
   }
 
@@ -2102,11 +2104,11 @@ function exportPlotSvg() {
     ".grid-h{stroke:#edf2ee;stroke-width:1;}",
     ".grid-v{stroke:#f3f6f4;stroke-width:1;}",
     ".axis-line{stroke:#c7d3cb;stroke-width:1.2;}",
-    ".pareto-line{fill:none;stroke:#1d5b53;stroke-width:2.15;stroke-opacity:.88;stroke-linecap:round;stroke-linejoin:round;}",
+    ".pareto-line{fill:none;stroke:#2f5e57;stroke-width:2.05;stroke-opacity:.86;stroke-linecap:round;stroke-linejoin:round;}",
     ".gap-line{fill:none;stroke:#cbd5e1;stroke-width:1.45;opacity:.82;}",
     ".gap-line.dense{opacity:.40;stroke-width:1.05;}",
     ".leader-line{stroke:#cbd5e1;stroke-width:.95;opacity:.92;}",
-    ".dot-group.is-dominated .dot-node{fill:#94a3b8;opacity:.76;}",
+    ".dot-group.is-dominated .dot-node{fill:#a5b2bd;opacity:.72;}",
     ".dot-label{font-size:11.8px;font-weight:660;fill:#152d27;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;}",
     ".dot-sublabel{font-size:10.2px;font-weight:560;fill:#536660;font-family:ui-monospace,Menlo,monospace;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round;}",
     ".label-item.is-compact .dot-label{font-size:10.8px;stroke-width:2.8px;}",
