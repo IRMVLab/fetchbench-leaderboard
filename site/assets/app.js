@@ -1,16 +1,38 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const MODES = ["exact-mesh", "full-pc", "partial-pc"];
+const MODES = ["partial-pc", "full-pc", "exact-mesh"];
+const TRACKS = ["joint_grasp_motion", "motion_planning", "grasp_planning"];
 const observation = mode => {
   if (MODES.includes(mode)) return mode;
   return mode.endsWith("-Mesh") ? "exact-mesh" : mode.endsWith("-Full-PC") ? "full-pc" : "partial-pc";
 };
-const backendOf = meta => meta.sim_backend || "isaacgym";
-const BACKEND_LABELS = { mujoco: "MuJoCo", isaacgym: "Isaac Gym" };
-const TRACK_MODE = { motion_planning: "exact-mesh", grasp_planning: "exact-mesh", joint_grasp_motion: "exact-mesh" };
+const backendOf = meta => meta.sim_backend || "mujoco";
+const BACKEND_LABELS = { mujoco: "MuJoCo" };
+const TRACK_MODE = { joint_grasp_motion: "partial-pc", motion_planning: "partial-pc", grasp_planning: "partial-pc" };
 const TIER1 = "tier1_docker_reproduced";
 const TIER4 = "tier4_paper_reported";
+
+const SHOWCASE_CARDS = {
+  "partial-pc": [
+    { cat: "on_table",  task: "RigidObjDesk_0__t1",          labelKey: "sc_table_t1",  jointVerdict: "pass" },
+    { cat: "in_drawer", task: "RigidObjDrawerShelf_0__t3",   labelKey: "sc_drawer_t3", jointVerdict: "pass" },
+    { cat: "on_shelf",  task: "RigidObjLargeShelf_0__t1",    labelKey: "sc_shelf_t1",  jointVerdict: "pass" },
+    { cat: "in_basket", task: "RigidObjLargeShelfDesk_0__t1",labelKey: "sc_basket_t1", jointVerdict: "ret_col" },
+  ],
+  "full-pc": [
+    { cat: "on_table",  task: "RigidObjDesk_0__t1",          labelKey: "sc_table_t1",  jointVerdict: "pass" },
+    { cat: "in_drawer", task: "RigidObjDrawerShelf_0__t0",   labelKey: "sc_drawer_t0", jointVerdict: "pass" },
+    { cat: "on_shelf",  task: "RigidObjLargeShelf_0__t1",    labelKey: "sc_shelf_t1",  jointVerdict: "pass" },
+    { cat: "in_basket", task: "RigidObjLargeShelfDesk_0__t0",labelKey: "sc_basket_t0", jointVerdict: "pass" },
+  ],
+  "exact-mesh": [
+    { cat: "on_table",  task: "RigidObjDesk_0__t1",          labelKey: "sc_table_t1",  jointVerdict: "pass" },
+    { cat: "in_drawer", task: "RigidObjDrawerShelf_0__t0",   labelKey: "sc_drawer_t0", jointVerdict: "pass" },
+    { cat: "on_shelf",  task: "RigidObjLargeShelf_0__t1",    labelKey: "sc_shelf_t1",  jointVerdict: "pass" },
+    { cat: "in_basket", task: "RigidObjLargeShelfDesk_0__t0",labelKey: "sc_basket_t0", jointVerdict: "pass" },
+  ],
+};
 
 const I18N = {
   en: {
@@ -21,7 +43,7 @@ const I18N = {
     hero_eyebrow: "FETCHBENCH++ / PROTOCOL V2.0 · 52 TASKS · ~99s FULL RUN",
     hero_h1_top: "FetchBench++",
     hero_h1_bot: "Leaderboard",
-    hero_desc: "Standardized 52-task evaluation in ~99 s (8-worker MuJoCo) with <1 s C++17 exact triangle-mesh collision auditing. Track A fixes ground-truth grasps; Track B fixes open-source OMPL RRT-Connect; Track C evaluates joint grasp-motion pipelines & policies.",
+    hero_desc: "Standardized 52-task evaluation in ~99 s (8-worker MuJoCo) with <1 s C++17 exact triangle-mesh collision auditing. Main Track (Track C) evaluates end-to-end joint grasp-motion pipelines & policies (default: Partial-PC); Track A isolates motion planning with fixed GT grasps; Track B isolates grasp planning with fixed OMPL RRT-Connect.",
     stat_tasks: "Fixed tasks",
     stat_speed: "52-task eval",
     stat_inputs: "Scene inputs",
@@ -29,22 +51,32 @@ const I18N = {
     rankings: "Rankings",
     release_ready: v => `Protocol v${v} · 52 tasks`,
     release_preview: "Preview · production locks pending",
+    badge_main: "MAIN",
+    track_c: "Joint Grasp-Motion",
     track_a: "Motion Planning",
     track_b: "Grasp Planning",
-    track_c: "Joint Grasp-Motion",
-    filter_mode: "Scene input",
-    filter_backend: "Backend",
+    mode_names: { "partial-pc": "Partial-PC", "full-pc": "Full-PC", "exact-mesh": "Exact-Mesh" },
+    mode_partial_sub: "2-cam depth",
+    mode_full_sub: "360° surface",
+    mode_mesh_sub: "GT meshes",
+    slice_track: {
+      joint_grasp_motion: ["Main Track (Track C · Joint Grasp-Motion)", "End-to-end grasp + motion jointly · No GT grasps"],
+      motion_planning:    ["Diagnostic Track A (Motion Planning)", "Evaluator supplies fixed GT grasps (GA) · Compares motion planners"],
+      grasp_planning:     ["Diagnostic Track B (Grasp Planning)", "Locked open-source OMPL RRT-Connect (cap 200) · Compares SO(3) grasp generators"],
+    },
+    slice_mode: {
+      "partial-pc": "Input: Dual-camera EGL depth + seg partial point clouds (scene_xyz, goal_xyz) — realistic occlusion, no GT meshes",
+      "full-pc":    "Input: Complete 360° surface-sampled point clouds (scene_xyz, goal_xyz) — no occlusion, no GT meshes",
+      "exact-mesh": "Input: Privileged watertight GT triangle meshes & exact object poses",
+    },
     filter_budget: "Budget",
     filter_tier: "Verification",
     filter_gpu: "GPU",
     filter_search: "Search",
     search_placeholder: "Method or author",
-    all_backends: "All backends",
     all_budgets: "All budgets",
     all_tiers: "All tiers",
     all_gpus: "All GPUs",
-    backend_mujoco: "MuJoCo (v2.0)",
-    backend_isaacgym: "Isaac Gym",
     budget_official_60s: "Official 60s",
     budget_fast_5s: "Fast ≤5s",
     budget_custom: "Custom",
@@ -60,8 +92,8 @@ const I18N = {
       tier3_log_verified: ["tier3", "🥉", "Tier 3", "Log verified"],
       tier4_paper_reported: ["tier4", "⚪", "Tier 4", "Paper reported"],
     },
-    hw_warning: "⚠ Cross-hardware or cross-backend comparison · filter by backend and GPU to compare timings cleanly.",
-    result_count: n => `${n} ${n === 1 ? "result" : "results"} · 52 tasks per result`,
+    hw_warning: "⚠ Cross-hardware comparison · filter by GPU to compare timings cleanly.",
+    result_count: (n, modeLabel) => `${n} ${n === 1 ? "result" : "results"} in ${modeLabel} · 52 tasks per result`,
     col_method: "Method / evidence",
     col_fetch: "Fetch",
     col_official: "Official",
@@ -70,26 +102,37 @@ const I18N = {
     col_pure: "Pure planning",
     col_mesh_col: "GT mesh col.",
     col_wall: "Wall med.",
+    col_wall_sub: "ms · B / IK / P",
     col_hw: "Budget / GPU",
     col_app: "App",
     col_ret: "Ret",
     badge_in_process: "In-process",
     badge_in_process_tip: "Maintainer reference run executed in-process (not container-isolated)",
     badge_synthetic: "Synthetic",
-    badge_sota_tip: "Top signed StrictCF result for this mode, backend, budget and hardware",
+    badge_sota_tip: "Top signed StrictCF result for this mode, budget and hardware",
     link_code: "Code ↗",
     link_upstream: "Upstream ↗",
     link_paper: "Paper ↗",
     empty_table: "No results match these filters yet.",
+    empty_trackb_title: "Track B · Grasp Planning is open for submissions",
+    empty_trackb_body: "Track B fixes the open-source C++ OMPL RRT-Connect motion planner (FCL exact mesh / 5 mm voxel, cap 200 ranked grasps) so 6-DoF grasp generators are compared strictly apples-to-apples under MuJoCo 35 N physics and C++17 exact-mesh auditing.",
+    empty_trackb_cta: "Submit a Track B Grasp Generator ↗",
     table_caption: "All primary rates use the full 52-task denominator (0/52 settling drops on MuJoCo via fetchbench-protocol v2.0.0; ~99 s full 52-task run with 8 workers). Fetch (z&x) measures target lift and pull; Official (z&x&e) adds non-target disturbance < 0.10 m; StrictCF additionally enforces zero exact triangle-mesh collision on both planned phases. Expand any row for 7-bucket failure attribution, category breakdown, timing shares, and provenance.",
     pareto_title: "Speed vs. Success Trade-off",
     pareto_sub: "Pareto frontier of median planning latency against 52-task success rate (higher & further left is better).",
+    pareto_sub_all: "Comparing all 3 observation inputs (Exact-Mesh → Full-PC → Partial-PC) for the active track to highlight the sim-to-perception gap.",
+    scope_current: "Current input",
+    scope_all: "Compare 3 inputs",
+    compare_hint: "Compare Partial-PC / Full-PC / Exact-Mesh →",
+    compare_back: "← Back to current input only",
     axis_strict: "StrictCF",
     axis_official: "Official (z&x&e)",
     axis_fetch: "Fetch (z&x)",
     scale_zoom: "Auto-zoom",
     pareto_frontier: "Pareto frontier",
+    gap_arrow_legend: "Exact-Mesh → Full-PC → Partial-PC",
     plot_note: "Click any point to expand full 52-task diagnostics in the table above.",
+    plot_note_all: "Click any point to switch to its scene input and expand its 52-task diagnostics above.",
     plot_missing: n => ` ${n} result(s) lack plottable diagnostics or positive wall time.`,
     plot_empty: "No results with timing and success diagnostics for this selection yet.",
     plot_better: "↖ Higher success · Faster",
@@ -100,17 +143,11 @@ const I18N = {
       official_success: "Fetch Success (z&x)",
     },
     tt_wall: "Wall median",
+    tt_mode: "Scene input",
     tt_breakdown: "Build / IK / Plan",
     tt_col: "GT Col (App / Ret)",
     tt_click: "Click to inspect",
-    notes_title: "Dataset & Backend Physics Notes",
-    showcase_title: "Top StrictCF Rollout Showcase",
-    showcase_sub: "Zero-collision MuJoCo 35 N rollouts from the current #1 overall baseline (GraspGen + curobo_v2_fast (1451-sph), 22/52 = 42.3% StrictCF) across all four geometry categories.",
-    showcase_pill: "0.0 mm GT mesh col.",
-    sc_table: "On Table · Desk_0 t1",
-    sc_drawer: "In Drawer · DrawerShelf t0",
-    sc_shelf: "On Shelf · LargeShelf t1",
-    sc_basket: "In Basket · ShelfDesk t0",
+    notes_title: "Dataset & MuJoCo Physics Notes",
     notes_p1: "Under Protocol v2.0 (MuJoCo 35 N aligned gripper, 8-worker parallel CPU execution), all 52 public tasks settle with 0/52 drops (max target Δz = 0.31 mm) and evaluate end-to-end in ~99 s (92.5–107.4 s for curobo_v2_fast / GraspGen; 101.5–126.1 s for VAMP; 198.5 s for OMPL RRT-Connect Mesh) with <1 s C++17 exact-mesh collision auditing. All primary leaderboard metrics use the full 52-task denominator.",
     footer_title: "FetchBench++ Public Leaderboard · MIT License",
     categories: {on_table: "On table", in_drawer: "In drawer", on_shelf: "On shelf", in_basket: "In basket"},
@@ -155,6 +192,18 @@ const I18N = {
     drawer_full52: "Full 52-task",
     drawer_contact: "Grasp/Retract contact",
     drawer_drops: "Settling drops",
+    drawer_repro: "Maintainer reproduction ↗",
+    drawer_contact_sheet: "Open contact sheet ↗",
+    drawer_failure_video: "Watch failure video ↗",
+    drawer_failure_cases: "Failure cases",
+    drawer_contact_preview: "Contact sheet preview",
+    fairness_keys: {
+      no_gt_mesh_in_pc: "No GT mesh in PC",
+      no_oracle_pose_in_partial_pc: "No oracle pose in Partial-PC",
+      no_task_specific_tuning: "No per-task tuning",
+      public_code_available: "Public code available",
+      same_timeout_all_tasks: "Uniform timeout across 52 tasks",
+    },
     audit_text: {
       paper: "Published paper",
       log: "52-task log + C++17 exact-mesh diagnostics",
@@ -162,6 +211,50 @@ const I18N = {
       trajectory_cpu: "Evaluator command digest, endpoints and CPU kinematics",
       exact_gt_mesh: "Exact GT mesh replay",
     },
+    // Dynamic 3x3 Showcase strings
+    sc_expand: "⤢ Inspect",
+    sc_table_t1:  "On Table · Desk_0 t1",
+    sc_drawer_t0: "In Drawer · DrawerShelf t0",
+    sc_drawer_t3: "In Drawer · DrawerShelf t3",
+    sc_shelf_t1:  "On Shelf · LargeShelf t1",
+    sc_basket_t0: "In Basket · ShelfDesk t0",
+    sc_basket_t1: "In Basket · ShelfDesk t1",
+    sc_badge_pass: "StrictCF PASS",
+    sc_badge_retcol: "Official · Ret. Col.",
+    sc_badge_ga_ref: "GA Fixed · Ref.",
+    sc_badge_grasp_prev: "SO(3) Proposals",
+    sc_title: (trackLabel, modeLabel) => `${trackLabel} · ${modeLabel} Simulation Showcase`,
+    sc_sub_joint: (modeLabel, top) => top
+      ? `MuJoCo 35 N rollouts synced to Joint Grasp-Motion (${modeLabel}). Current #1: ${top.name} (${top.count}/${top.n} = ${top.pct}% StrictCF). Click any rollout to inspect frame-by-frame.`
+      : `MuJoCo 35 N rollouts showing the ${modeLabel} observation input for Joint Grasp-Motion.`,
+    sc_sub_motion: (modeLabel, top) => top
+      ? `Track A fixed-GA task setup & ${modeLabel} observation input (green forks = evaluator-supplied GT grasps). Current Track A #1 in ${modeLabel}: ${top.name} (${top.count}/${top.n} = ${top.pct}% StrictCF).`
+      : `Track A fixed-GA task setup & ${modeLabel} observation input (green forks = evaluator-supplied GT grasps).`,
+    sc_sub_grasp: (modeLabel, top) => top
+      ? `Track B 6-DoF grasp evaluation under ${modeLabel} (locked OMPL RRT-Connect). Current #1: ${top.name} (${top.count}/${top.n} = ${top.pct}% StrictCF).`
+      : `Track B protocol preview under ${modeLabel}: 6-DoF SE(3) grasp proposals evaluated on the active observation input before locked OMPL RRT-Connect execution (awaiting verified Track B submissions).`,
+    sc_pill_mode: {
+      "partial-pc": "2-cam Partial-PC input",
+      "full-pc":    "360° Surface Full-PC input",
+      "exact-mesh": "Exact GT Mesh · 0.0 mm audit",
+    },
+    sc_pill_trackb: "Protocol Preview · OMPL locked",
+    sc_note_partial_joint: "Note: Under Partial-PC, In Basket (ShelfDesk t1) illustrates a classic 'dirty success' — Official (z&x&e) passes, yet C++17 exact-mesh auditing catches a retrieval collision against the occluded basket rim.",
+    sc_note_motion: "Visualizing Track A's exact protocol inputs (authorized GT grasp annotations + active scene observation) with reference zero-collision FR3 execution across all 4 scene geometries.",
+    sc_note_grasp: "Visualizing Track B's ranked SE(3) grasp candidate space (lime = top-ranked force-valid, emerald = valid, amber = rejected) over the active observation input prior to locked OMPL RRT-Connect planning.",
+    sc_note_default: "Click any card to open full-size video inspection with playback controls and scrubbing.",
+    leg_partial_scene: "Partial Scene PC (2-cam depth)",
+    leg_full_scene: "Full 360° Scene PC (surface)",
+    leg_target_pc: "Target Object PC (goal_xyz)",
+    leg_cams: "Calibrated RGB-D Cameras",
+    leg_ghost: "GT Scene Ghost (unobserved context)",
+    leg_gt_scene: "GT Scene & Distractor Meshes",
+    leg_gt_target: "Target Object Mesh",
+    leg_joint_grasp: "Predicted Grasp & Joint EE Trail",
+    leg_ga_grasps: "Fixed GT Grasps (GA) & Selected",
+    leg_motion_trail: "Motion Planner EE Trail",
+    leg_grasp_top: "Top-Ranked Valid SO(3) Grasps",
+    leg_grasp_rej: "Rejected / Colliding Proposals",
     data_error: "Leaderboard data unavailable. Rebuild the site data and reload.",
   },
   zh: {
@@ -172,7 +265,7 @@ const I18N = {
     hero_eyebrow: "FETCHBENCH++ / 协议 V2.0 · 全量 52 题 · 约 99 秒跑完",
     hero_h1_top: "FetchBench++",
     hero_h1_bot: "公开排行榜",
-    hero_desc: "8 路并行 MuJoCo 引擎仅需约 99 秒跑完全量 52 题，并附带 <1 秒 C++17 精确三角网格碰撞审计。赛道 A 固定真值抓取；赛道 B 固定开源 OMPL RRT-Connect；赛道 C 评测联合抓取-运动流水线与端到端策略。",
+    hero_desc: "8 路并行 MuJoCo 引擎仅需约 99 秒跑完全量 52 题，并附带 <1 秒 C++17 精确三角网格碰撞审计。主榜（赛道 C）评测端到端联合抓取-运动流水线与策略（默认 Partial-PC 局部点云）；赛道 A 固定真值抓取单独评测运动规划；赛道 B 锁定 OMPL RRT-Connect 单独评测抓取规划。",
     stat_tasks: "固定任务",
     stat_speed: "52 题全量耗时",
     stat_inputs: "观测模态",
@@ -180,22 +273,32 @@ const I18N = {
     rankings: "榜单排名",
     release_ready: v => `协议 v${v} · 全量 52 题`,
     release_preview: "预览状态 · 生产锁待定",
+    badge_main: "主榜",
+    track_c: "联合抓取-运动",
     track_a: "运动规划",
     track_b: "抓取规划",
-    track_c: "联合抓取-运动",
-    filter_mode: "观测模态",
-    filter_backend: "仿真后端",
+    mode_names: { "partial-pc": "局部点云 Partial-PC", "full-pc": "完整点云 Full-PC", "exact-mesh": "精确网格 Exact-Mesh" },
+    mode_partial_sub: "双目深度点云",
+    mode_full_sub: "360° 表面点云",
+    mode_mesh_sub: "精确真值网格",
+    slice_track: {
+      joint_grasp_motion: ["主榜 · 联合抓取-运动（赛道 C）", "端到端联合生成抓取与运动规划 · 无真值抓取"],
+      motion_planning:    ["诊断赛道 A · 运动规划", "评测器提供固定真值抓取 (GA) · 横向对比运动规划器"],
+      grasp_planning:     ["诊断赛道 B · 抓取规划", "锁定开源 OMPL RRT-Connect（上限 200 抓取）· 横向对比 6-DoF 抓取生成器"],
+    },
+    slice_mode: {
+      "partial-pc": "输入：双目 EGL 深度+分割局部点云（scene_xyz, goal_xyz），存在真实相机遮挡，无真值网格",
+      "full-pc":    "输入：完整 360° 表面采样点云（scene_xyz, goal_xyz），无相机遮挡，无真值网格",
+      "exact-mesh": "输入：特权精确三角网格（Exact GT Mesh）与真值位姿",
+    },
     filter_budget: "时间预算",
     filter_tier: "验证等级",
     filter_gpu: "GPU 硬件",
     filter_search: "搜索",
     search_placeholder: "方法名或作者",
-    all_backends: "全部后端",
     all_budgets: "全部预算",
     all_tiers: "全部等级",
     all_gpus: "全部 GPU",
-    backend_mujoco: "MuJoCo (v2.0)",
-    backend_isaacgym: "Isaac Gym",
     budget_official_60s: "官方 60s",
     budget_fast_5s: "快速 ≤5s",
     budget_custom: "自定义",
@@ -211,8 +314,8 @@ const I18N = {
       tier3_log_verified: ["tier3", "🥉", "Tier 3", "全量日志校验"],
       tier4_paper_reported: ["tier4", "⚪", "Tier 4", "论文报告值"],
     },
-    hw_warning: "⚠ 当前混合了不同硬件或仿真后端 · 请筛选后端与 GPU 后再横向比较耗时。",
-    result_count: n => `共 ${n} 条记录 · 每条包含完整 52 题`,
+    hw_warning: "⚠ 当前混合了不同 GPU 硬件 · 请筛选 GPU 后再横向比较耗时。",
+    result_count: (n, modeLabel) => `${modeLabel} 共 ${n} 条记录 · 每条包含完整 52 题`,
     col_method: "方法 / 验证凭证",
     col_fetch: "取出率",
     col_official: "官方成功",
@@ -221,26 +324,37 @@ const I18N = {
     col_pure: "纯规划成功率",
     col_mesh_col: "精确网格碰撞",
     col_wall: "中位耗时",
+    col_wall_sub: "ms · 构图/IK/规划",
     col_hw: "预算 / GPU",
     col_app: "接近",
     col_ret: "回撤",
     badge_in_process: "进程内基线",
     badge_in_process_tip: "维护者在同进程中运行的参考基线（非容器隔离）",
     badge_synthetic: "合成示例",
-    badge_sota_tip: "同模态、后端、预算与硬件组内签名复现 StrictCF 第一名",
+    badge_sota_tip: "同模态、预算与硬件组内签名复现 StrictCF 第一名",
     link_code: "代码 ↗",
     link_upstream: "上游 ↗",
     link_paper: "论文 ↗",
     empty_table: "当前筛选条件下暂无已验证记录。",
+    empty_trackb_title: "赛道 B · 抓取规划榜单开放提交中",
+    empty_trackb_body: "赛道 B 锁定开源 C++ OMPL RRT-Connect 运动规划器（FCL 精确网格 / 5 mm 体素，最多 200 个排序候选抓取），在 MuJoCo 35 N 物理引擎与 C++17 精确网格审计下严格公平对比各类 6-DoF 抓取生成算法。",
+    empty_trackb_cta: "提交赛道 B 抓取规划成绩 ↗",
     table_caption: "所有主榜指标均以完整 52 题为分母（fetchbench-protocol v2.0.0 MuJoCo 后端 0/52 开局掉落，8 路并行全量评测约 99 秒）。取出率 (z&x) 考核目标抬升与取出；官方成功 (z&x&e) 增加非目标物位移 < 0.10 m；StrictCF 进一步要求接近与回撤两阶段零精确三角网格碰撞。点击任意行可展开查看 7 桶失败归因、场景几何分布、阶段耗时与溯源信息。",
     pareto_title: "速度–成功率权衡曲线",
     pareto_sub: "中位规划耗时与 52 题成功率的帕累托前沿（越靠左上角代表成功率越高且速度越快）。",
+    pareto_sub_all: "同屏对比当前赛道在 Exact-Mesh → Full-PC → Partial-PC 三种观测输入下的成功率与耗时变化。",
+    scope_current: "当前模态",
+    scope_all: "对比三模态",
+    compare_hint: "一键对比三模态（Partial / Full / Mesh）→",
+    compare_back: "← 仅看当前模态",
     axis_strict: "严格零碰 (StrictCF)",
     axis_official: "官方成功 (z&x&e)",
     axis_fetch: "取出率 (z&x)",
     scale_zoom: "自适应缩放",
     pareto_frontier: "帕累托前沿",
+    gap_arrow_legend: "Exact-Mesh → Full-PC → Partial-PC 退化轨迹",
     plot_note: "点击任意节点即可自动展开上方表格中对应的 52 题完整诊断详情。",
+    plot_note_all: "点击任意节点可自动切换至对应观测模态并展开其 52 题诊断详情。",
     plot_missing: n => ` 另有 ${n} 条记录缺少可绘制耗时或诊断字段。`,
     plot_empty: "当前筛选条件下暂无可绘制的耗时与成功率数据。",
     plot_better: "↖ 成功率更高 · 速度更快",
@@ -251,17 +365,11 @@ const I18N = {
       official_success: "目标取出率 (z&x)",
     },
     tt_wall: "中位总耗时",
+    tt_mode: "观测模态",
     tt_breakdown: "构图 / IK / 规划",
     tt_col: "精确碰撞 (近/回)",
     tt_click: "点击展开行详情",
-    notes_title: "数据集与物理后端说明",
-    showcase_title: "精选 StrictCF 零碰撞成功回放",
-    showcase_sub: "当前 StrictCF 总榜第一基线（GraspGen + curobo_v2_fast (1451-sph)，22/52 = 42.3%）在 MuJoCo 35 N 后端下覆盖四类场景几何的真实零穿模回放。",
-    showcase_pill: "0.0 mm 精确网格零碰撞",
-    sc_table: "桌面 · Desk_0 t1",
-    sc_drawer: "抽屉 · DrawerShelf t0",
-    sc_shelf: "多层书架 · LargeShelf t1",
-    sc_basket: "篮筐 · ShelfDesk t0",
+    notes_title: "数据集与 MuJoCo 物理说明",
     notes_p1: "在 Protocol v2.0（MuJoCo 35 N 对齐夹爪，CPU 8 路并行）下，全部 52 题开局静置实现 0/52 掉落（最大目标 Δz = 0.31 mm），单卡 RTX 4090 跑完完整 52 题仅需约 99 秒（curobo_v2_fast / GraspGen 92.5–107.4 s，VAMP 101.5–126.1 s，OMPL RRT-Connect Mesh 198.5 s），全量 52 题 C++17 精确网格碰撞审计耗时 <1 秒。主榜全部指标均以完整 52/52 题为分母。",
     footer_title: "FetchBench++ 公开排行榜 · MIT 开源协议",
     categories: {on_table: "桌面 (On table)", in_drawer: "抽屉 (In drawer)", on_shelf: "书架 (On shelf)", in_basket: "篮筐 (In basket)"},
@@ -306,6 +414,18 @@ const I18N = {
     drawer_full52: "全量 52 题",
     drawer_contact: "抓取/抬升接触率",
     drawer_drops: "开局掉落",
+    drawer_repro: "维护者复现记录 ↗",
+    drawer_contact_sheet: "查看拼接图 ↗",
+    drawer_failure_video: "观看失败回放 ↗",
+    drawer_failure_cases: "失败案例",
+    drawer_contact_preview: "拼接图预览",
+    fairness_keys: {
+      no_gt_mesh_in_pc: "点云模式禁用真值网格",
+      no_oracle_pose_in_partial_pc: "局部点云禁用真值位姿",
+      no_task_specific_tuning: "无单题调参",
+      public_code_available: "公开代码仓库",
+      same_timeout_all_tasks: "52 题统一超时预算",
+    },
     audit_text: {
       paper: "已发表论文",
       log: "52 题完整日志 + C++17 精确网格诊断",
@@ -313,27 +433,105 @@ const I18N = {
       trajectory_cpu: "评测器指令摘要、端点与 CPU 运动学核验",
       exact_gt_mesh: "精确 GT 三角网格重放核验",
     },
+    // Dynamic 3x3 Showcase strings
+    sc_expand: "⤢ 放大检视",
+    sc_table_t1:  "桌面 · Desk_0 t1",
+    sc_drawer_t0: "抽屉 · DrawerShelf t0",
+    sc_drawer_t3: "抽屉 · DrawerShelf t3",
+    sc_shelf_t1:  "多层书架 · LargeShelf t1",
+    sc_basket_t0: "篮筐 · ShelfDesk t0",
+    sc_basket_t1: "篮筐 · ShelfDesk t1",
+    sc_badge_pass: "StrictCF 零碰通过",
+    sc_badge_retcol: "官方通过 · 回撤穿模",
+    sc_badge_ga_ref: "固定 GA · 参考回放",
+    sc_badge_grasp_prev: "SO(3) 抓取候选",
+    sc_title: (trackLabel, modeLabel) => `${trackLabel} · ${modeLabel} 仿真回放`,
+    sc_sub_joint: (modeLabel, top) => top
+      ? `与当前「联合抓取-运动 · ${modeLabel}」同步的 MuJoCo 35 N 仿真与观测输入呈现。当前第一：${top.name}（StrictCF ${top.count}/${top.n} = ${top.pct}%）。点击任意卡片可放大逐帧检视。`
+      : `与当前「联合抓取-运动 · ${modeLabel}」同步的 MuJoCo 35 N 仿真与观测输入呈现。`,
+    sc_sub_motion: (modeLabel, top) => top
+      ? `赛道 A（运动规划）固定真值抓取 (GA) 与「${modeLabel}」输入呈现（绿色夹爪为评测器提供的授权真值抓取）。当前赛道 A 第一：${top.name}（StrictCF ${top.count}/${top.n} = ${top.pct}%）。`
+      : `赛道 A（运动规划）固定真值抓取 (GA) 与「${modeLabel}」观测输入呈现。`,
+    sc_sub_grasp: (modeLabel, top) => top
+      ? `赛道 B（抓取规划 · 锁定 OMPL RRT-Connect）在「${modeLabel}」输入下的 6-DoF 抓取评测。当前第一：${top.name}（StrictCF ${top.count}/${top.n} = ${top.pct}%）。`
+      : `赛道 B（抓取规划）协议示意：呈现「${modeLabel}」观测输入及目标物体上的 6-DoF SE(3) 候选抓取分布，随后交由锁定的 OMPL RRT-Connect 执行验证（等待首批赛道 B 提交）。`,
+    sc_pill_mode: {
+      "partial-pc": "双目局部点云输入",
+      "full-pc":    "360° 完整点云输入",
+      "exact-mesh": "精确真值网格 · 0.0 mm 审计",
+    },
+    sc_pill_trackb: "协议示意 · 锁定 OMPL",
+    sc_note_partial_joint: "注：在局部点云 (Partial-PC) 下，篮筐（ShelfDesk t1）展示了 FetchBench++ 捕获的典型“伪成功”——传统 Official (z&x&e) 判为成功，但 C++17 精确三角网格审计检出回撤阶段擦碰了被相机遮挡的篮筐边缘。",
+    sc_note_motion: "呈现赛道 A 的真实协议输入（绿色固定真值抓取 GA + 当前观测点云/网格）与四类场景几何下的 FR3 零碰撞参考执行；点击任意卡片可放大暂停查看。",
+    sc_note_grasp: "呈现赛道 B 在当前观测模态下的 6-DoF 候选抓取空间（黄绿=高分有效抓取，青绿=有效抓取，橙黄=无效/碰撞候选），点击任意卡片可放大检视。",
+    sc_note_default: "点击任意卡片即可打开大图检视窗口，支持暂停与拖拽时间轴逐帧观察点云与机械臂间隙。",
+    leg_partial_scene: "局部场景点云 (双目深度)",
+    leg_full_scene: "完整 360° 场景点云 (表面采样)",
+    leg_target_pc: "目标物体点云 (goal_xyz)",
+    leg_cams: "标定双目 RGB-D 相机",
+    leg_ghost: "GT 真值轮廓（遮挡对照）",
+    leg_gt_scene: "真值场景与干扰物网格",
+    leg_gt_target: "目标物体网格",
+    leg_joint_grasp: "联合预测抓取与末端轨迹",
+    leg_ga_grasps: "固定真值抓取 (GA) 与选中抓取",
+    leg_motion_trail: "运动规划末端轨迹",
+    leg_grasp_top: "高分有效 SO(3) 候选抓取",
+    leg_grasp_rej: "无效 / 碰撞抓取候选",
     data_error: "排行榜数据加载失败，请重建站点数据后刷新页面。",
   },
 };
 
-function detectInitialLang() {
+function readInitialParams() {
+  let lang = "en", track = "joint_grasp_motion", mode = null, scope = "current";
   try {
-    const q = new URLSearchParams(location.search).get("lang");
-    if (q === "zh" || q === "en") return q;
-    const saved = localStorage.getItem("fetchbench_lang");
-    if (saved === "zh" || saved === "en") return saved;
+    const q = new URLSearchParams(location.search);
+    const ql = q.get("lang");
+    if (ql === "zh" || ql === "en") lang = ql;
+    else {
+      const saved = localStorage.getItem("fetchbench_lang");
+      if (saved === "zh" || saved === "en") lang = saved;
+    }
+    const qt = q.get("track");
+    if (TRACKS.includes(qt)) track = qt;
+    const qm = q.get("mode");
+    if (MODES.includes(qm)) mode = qm;
+    const qs = q.get("scope");
+    if (qs === "all" || qs === "current") scope = qs;
   } catch {}
-  return "en";
+  return { lang, track, mode, scope };
 }
 
+const initP = readInitialParams();
 const state = {
-  data: null, lang: detectInitialLang(), track: "motion_planning", sort: "strict_cf_success", direction: -1,
-  axis: "strict_cf_success", scale: "zoom", expanded: null, modes: {...TRACK_MODE},
+  data: null,
+  lang: initP.lang,
+  track: initP.track,
+  sort: "strict_cf_success",
+  direction: -1,
+  axis: "strict_cf_success",
+  scale: "zoom",
+  scope: initP.scope,
+  expanded: null,
+  modes: { ...TRACK_MODE, ...(initP.mode ? { [initP.track]: initP.mode } : {}) },
+  showcaseKey: "",
 };
 const t = () => I18N[state.lang] || I18N.en;
+const activeMode = () => state.modes[state.track] || "partial-pc";
+
+function syncUrl() {
+  try {
+    if (location.protocol === "file:") return;
+    const params = new URLSearchParams();
+    if (state.track !== "joint_grasp_motion") params.set("track", state.track);
+    if (activeMode() !== "partial-pc") params.set("mode", activeMode());
+    if (state.lang !== "en") params.set("lang", state.lang);
+    const qs = params.toString();
+    history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+  } catch {}
+}
 
 const PALETTE = ["#4f46e5", "#0d9488", "#2563eb", "#d97706", "#7c3aed", "#0891b2", "#db2777", "#65a30d", "#ea580c"];
+const MODE_COLORS = { "partial-pc": "#0284c7", "full-pc": "#4f46e5", "exact-mesh": "#0f766e" };
 
 function methodColor(name) {
   const n = name.toLowerCase();
@@ -346,6 +544,10 @@ function methodColor(name) {
   let hash = 0;
   for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
   return PALETTE[hash % PALETTE.length];
+}
+
+function shortGpu(gpu) {
+  return (gpu || "").replace(/^NVIDIA\s+GeForce\s+/i, "").replace(/^NVIDIA\s+/i, "");
 }
 
 function formatLatency(ms) {
@@ -395,6 +597,35 @@ function external(label, url) {
   }
 }
 
+function syncTabButtons() {
+  for (const button of document.querySelectorAll("[data-track]")) {
+    const active = button.dataset.track === state.track;
+    button.setAttribute("aria-selected", String(active));
+    button.tabIndex = active ? 0 : -1;
+    if (active) $("rank-panel").setAttribute("aria-labelledby", button.id);
+  }
+  const mode = activeMode();
+  for (const button of document.querySelectorAll("[data-mode]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+  }
+  for (const button of document.querySelectorAll("[data-scope]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.scope === state.scope));
+  }
+}
+
+function renderSliceSpec() {
+  const dict = t();
+  const host = $("slice-spec");
+  if (!host) return;
+  const [trName, trDesc] = dict.slice_track[state.track];
+  const modeDesc = dict.slice_mode[activeMode()];
+  host.replaceChildren();
+  add(host, "strong", "", trName);
+  add(host, "span", "", trDesc);
+  add(host, "span", "spec-sep", "·");
+  add(host, "span", "", modeDesc);
+}
+
 function applyLanguage() {
   const dict = t();
   document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
@@ -415,9 +646,6 @@ function applyLanguage() {
   $("hardware-notice").textContent = dict.hw_warning;
   $("table-caption").textContent = dict.table_caption;
   $("pareto-title").textContent = dict.pareto_title;
-  $("pareto-sub").textContent = dict.pareto_sub;
-  $("showcase-title").textContent = dict.showcase_title;
-  $("showcase-sub").textContent = dict.showcase_sub;
   $("notes-title").textContent = dict.notes_title;
   $("notes-p1").textContent = dict.notes_p1;
   $("footer-title").textContent = dict.footer_title;
@@ -430,15 +658,6 @@ function applyLanguage() {
   document.querySelectorAll("[data-lang]").forEach(btn => {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));
   });
-
-  // Refresh select option labels preserving selected values
-  const bSel = $("backend").value;
-  $("backend").replaceChildren(
-    new Option(dict.all_backends, ""),
-    new Option(dict.backend_mujoco, "mujoco"),
-    new Option(dict.backend_isaacgym, "isaacgym"),
-  );
-  $("backend").value = bSel;
 
   const budSel = $("budget").value;
   $("budget").replaceChildren(
@@ -456,6 +675,7 @@ function applyLanguage() {
   );
   $("tier").value = tSel;
 
+  state.showcaseKey = "";
   if (state.data) {
     const release = $("release-state");
     release.textContent = state.data.production_ready
@@ -494,11 +714,12 @@ function crownWinners(entries) {
   return new Set(winners.values());
 }
 
-function currentEntries() {
+function filterEntries({ allModes = false } = {}) {
   const query = $("search").value.trim().toLowerCase();
+  const curMode = activeMode();
   return state.data.entries.filter(({meta: m}) =>
-    m.track === state.track && observation(m.mode) === $("mode").value
-    && (!$("backend").value || backendOf(m) === $("backend").value)
+    m.track === state.track
+    && (allModes || observation(m.mode) === curMode)
     && (!$("budget").value || m.budget_tier === $("budget").value)
     && (!$("tier").value || m.verification_tier === $("tier").value)
     && (!$("gpu").value || m.hardware.gpu === $("gpu").value)
@@ -512,10 +733,14 @@ function currentEntries() {
   });
 }
 
+function currentEntries() {
+  return filterEntries({ allModes: false });
+}
+
 function visibleGpus() {
+  const curMode = activeMode();
   return [...new Set(state.data.entries.filter(({meta}) =>
-    meta.track === state.track && observation(meta.mode) === $("mode").value
-    && (!$("backend").value || backendOf(meta) === $("backend").value))
+    meta.track === state.track && observation(meta.mode) === curMode)
     .map(({meta}) => meta.hardware.gpu))].sort();
 }
 
@@ -528,7 +753,9 @@ function fillGpu() {
 
 function metricCell(row, value, {count = false, denominator = 52, collision = false} = {}) {
   const cell = add(row, "td", "numeric");
-  const style = collision && value ? (value.pct === 0 ? "col-zero" : value.pct > 5 ? "col-high" : "") : "";
+  const style = collision && value
+    ? (value.pct === 0 ? "col-zero" : value.pct > 5 ? "col-high" : "col-warn")
+    : "";
   add(cell, "b", style, score(value));
   if (count && value) add(cell, "small", "", `${value.count}/${value.denominator ?? denominator}`);
 }
@@ -538,11 +765,15 @@ function budgetLabel(tier) {
   return dict[`budget_${tier}`] || tier;
 }
 
-function renderRow(entry, winners) {
+function renderRow(entry, winners, rank) {
   const dict = t();
   const {meta: m, summary, audit} = entry;
   const isOpen = state.expanded === m.submission_id;
   const row = el("tr", `entry${isOpen ? " open" : ""}${m.verification_tier === TIER4 ? " historical" : ""}`);
+
+  const rankCell = add(row, "td", "rank-col");
+  add(rankCell, "span", `rank-badge${rank <= 3 ? ` rank-${rank}` : ""}`, String(rank));
+
   const methodCell = add(row, "td");
   const button = add(methodCell, "button", "method");
   button.setAttribute("aria-expanded", String(isOpen));
@@ -590,7 +821,8 @@ function renderRow(entry, winners) {
     milliseconds.format(summary.timing_breakdown_ms[`${key}_med_ms`])).join(" / "));
   const hardware = add(row, "td", "hardware");
   add(hardware, "span", "", budgetLabel(m.budget_tier));
-  add(hardware, "small", "", m.hardware.gpu);
+  const gpuEl = add(hardware, "small", "", shortGpu(m.hardware.gpu));
+  gpuEl.title = `${m.hardware.gpu} · ${m.hardware.cpu}`;
   return row;
 }
 
@@ -634,9 +866,10 @@ function renderDetails({meta: m, summary, phase_totals_ms: phaseTotals, audit, p
   const row = el("tr", "drawer");
   row.id = `details-${m.submission_id}`;
   const cell = add(row, "td");
-  cell.colSpan = 10;
+  cell.colSpan = 11;
   const raw = summary.metrics;
-  const fraction = (v, d = 52) => v ? `${v.count}/${v.denominator ?? d} (${percent(v.pct)})` : "—";
+  const denom = summary.n || 52;
+  const fraction = (v, d = denom) => v ? `${v.count}/${v.denominator ?? d} (${percent(v.pct)})` : "—";
   const headline = [
     `${dict.drawer_full52} · ${dict.col_fetch}(z&x) ${fraction(raw.official_success)}`,
     raw.official_zxe ? `${dict.col_official}(z&x&e) ${fraction(raw.official_zxe)}` : null,
@@ -700,7 +933,8 @@ function renderDetails({meta: m, summary, phase_totals_ms: phaseTotals, audit, p
   }
   if (m.verification_tier !== TIER4) {
     for (const [key, value] of Object.entries(m.fairness_declaration)) {
-      detailTerm(info, key.replaceAll("_", " "), value === true ? dict.drawer_declared : value === false ? dict.drawer_na : value);
+      const label = dict.fairness_keys[key] || key.replaceAll("_", " ");
+      detailTerm(info, label, value === true ? dict.drawer_declared : value === false ? dict.drawer_na : value);
     }
   }
   detailTerm(info, dict.drawer_evidence, dict.audit_text[audit] || audit);
@@ -708,24 +942,24 @@ function renderDetails({meta: m, summary, phase_totals_ms: phaseTotals, audit, p
   detailTerm(info, dict.drawer_hw, `${m.hardware.gpu} · ${m.hardware.cpu} · ${m.hardware.num_threads} threads · ${m.hardware.ram_gb} GB`);
   if (m.notes) detailTerm(info, dict.drawer_notes, m.notes);
   if (attestation) {
-    const link = external("Maintainer reproduction ↗", attestation.reproduction_url);
+    const link = external(dict.drawer_repro, attestation.reproduction_url);
     detailTerm(info, dict.drawer_signed, `${attestation.signed_on} · ${attestation.key_id}`);
     detailTerm(info, dict.drawer_hidden, attestation.hidden_tier2 ? dict.drawer_included : dict.drawer_public_only);
     if (link) compliance.append(link);
   }
-  const image = external("Open contact sheet ↗", m.media_urls?.contact_sheet_url);
-  const video = external("Watch failure video ↗", m.media_urls?.failure_video_url);
+  const image = external(dict.drawer_contact_sheet, m.media_urls?.contact_sheet_url);
+  const video = external(dict.drawer_failure_video, m.media_urls?.failure_video_url);
   if (image || video) {
     const media = add(grid, "div", "details-card");
-    add(media, "h3", "", "Failure cases");
+    add(media, "h3", "", dict.drawer_failure_cases);
     if (image) {
       const disclosure = add(media, "details");
-      add(disclosure, "summary", "", "Contact sheet preview");
+      add(disclosure, "summary", "", dict.drawer_contact_preview);
       disclosure.append(image);
       disclosure.addEventListener("toggle", () => {
         if (!disclosure.open || disclosure.querySelector("img")) return;
         const preview = add(disclosure, "img", "media-image");
-        preview.alt = `Failure case contact sheet for ${m.method_name}`;
+        preview.alt = `${dict.drawer_contact_preview} · ${m.method_name}`;
         preview.referrerPolicy = "no-referrer";
         preview.src = image.href;
       });
@@ -760,25 +994,28 @@ function showTooltip(dot, cx, cy, svgW, svgH, color) {
   const {meta: m, summary} = dot.entry;
   const metrics = summary.metrics;
   const tm = summary.timing_breakdown_ms;
+  const n = summary.n || 52;
+  const obsKey = observation(m.mode);
   tt.replaceChildren();
   const head = add(tt, "div", "tt-head");
   add(head, "span", "tt-dot").style.backgroundColor = color;
   head.append(document.createTextNode(m.method_name));
   const grid = add(tt, "div", "tt-grid");
   const pair = (k, v) => { add(grid, "span", "tt-k", k); add(grid, "span", "tt-v", v); };
-  pair("StrictCF", `${percent(metrics.strict_cf_success.pct)} (${metrics.strict_cf_success.count}/52)`);
-  if (metrics.official_zxe) pair(`${dict.col_official} (z&x&e)`, `${percent(metrics.official_zxe.pct)} (${metrics.official_zxe.count}/52)`);
-  pair(`${dict.col_fetch} (z&x)`, `${percent(metrics.official_success.pct)} (${metrics.official_success.count}/52)`);
+  pair(dict.tt_mode, dict.mode_names[obsKey] || obsKey);
+  pair("StrictCF", `${percent(metrics.strict_cf_success.pct)} (${metrics.strict_cf_success.count}/${metrics.strict_cf_success.denominator ?? n})`);
+  if (metrics.official_zxe) pair(`${dict.col_official} (z&x&e)`, `${percent(metrics.official_zxe.pct)} (${metrics.official_zxe.count}/${metrics.official_zxe.denominator ?? n})`);
+  pair(`${dict.col_fetch} (z&x)`, `${percent(metrics.official_success.pct)} (${metrics.official_success.count}/${metrics.official_success.denominator ?? n})`);
   pair(dict.tt_wall, `${milliseconds.format(tm.total_wall_med_ms)} ms`);
   pair(dict.tt_breakdown, `${Math.round(tm.build_med_ms)} / ${Math.round(tm.ik_med_ms)} / ${Math.round(tm.plan_med_ms)} ms`);
   pair(dict.tt_col, `${percent(metrics.app_gt_mesh_col.pct)} / ${percent(metrics.ret_gt_mesh_col.pct)}`);
-  add(tt, "div", "tt-foot", `${BACKEND_LABELS[backendOf(m)] || backendOf(m)} · ${m.hardware.gpu} · ${dict.tt_click}`);
+  add(tt, "div", "tt-foot", `${BACKEND_LABELS[backendOf(m)] || backendOf(m)} · ${shortGpu(m.hardware.gpu)} · ${dict.tt_click}`);
   tt.hidden = false;
   const stage = tt.parentElement;
   const px = (cx / svgW) * stage.clientWidth;
   const py = (cy / svgH) * stage.clientHeight;
   const tw = tt.offsetWidth || 240;
-  const th = tt.offsetHeight || 160;
+  const th = tt.offsetHeight || 175;
   let left = px + 16;
   if (left + tw > stage.clientWidth - 8) left = px - tw - 16;
   left = Math.max(8, left);
@@ -792,53 +1029,97 @@ function drawPlot(entries) {
   const dict = t();
   const host = $("plot");
   const legend = $("chart-legend");
+  const hintBtn = $("compare-hint-btn");
   host.replaceChildren();
   legend.replaceChildren();
   hideTooltip();
 
-  const dots = entries.filter(entry => entry.meta.verification_tier !== TIER4 && rowValue(entry, "wall") > 0 &&
+  const isAll = state.scope === "all";
+  $("pareto-sub").textContent = isAll ? dict.pareto_sub_all : dict.pareto_sub;
+  const plotEntries = isAll ? filterEntries({ allModes: true }) : entries;
+
+  const dots = plotEntries.filter(entry => entry.meta.verification_tier !== TIER4 && rowValue(entry, "wall") > 0 &&
       rowValue(entry, state.axis) !== null)
-    .map(entry => ({
-      entry,
-      time: rowValue(entry, "wall"),
-      pct: rowValue(entry, state.axis),
-      collision: meshRate(entry) ?? 0,
-      color: methodColor(entry.meta.method_name),
-    }))
+    .map(entry => {
+      const obsKey = observation(entry.meta.mode);
+      return {
+        entry,
+        obs: obsKey,
+        time: rowValue(entry, "wall"),
+        pct: rowValue(entry, state.axis),
+        collision: meshRate(entry) ?? 0,
+        color: isAll ? (MODE_COLORS[obsKey] || methodColor(entry.meta.method_name)) : methodColor(entry.meta.method_name),
+      };
+    })
     .sort((a, b) => a.time - b.time || b.pct - a.pct);
 
-  const missing = entries.filter(entry => entry.meta.verification_tier !== TIER4).length - dots.length;
-  $("plot-note").textContent = dict.plot_note + (missing ? dict.plot_missing(missing) : "");
+  const missing = plotEntries.filter(entry => entry.meta.verification_tier !== TIER4).length - dots.length;
+  $("plot-note").textContent = dots.length
+    ? (isAll ? dict.plot_note_all : dict.plot_note) + (missing ? dict.plot_missing(missing) : "")
+    : "";
+  $("plot-note").hidden = !dots.length;
+
+  // Offer quick one-click "Compare 3 inputs" hint when current slice has only 1 baseline
+  const allCount = filterEntries({ allModes: true }).length;
+  if (!isAll && dots.length === 1 && allCount > 1) {
+    hintBtn.textContent = dict.compare_hint;
+    hintBtn.hidden = false;
+  } else if (isAll) {
+    hintBtn.textContent = dict.compare_back;
+    hintBtn.hidden = false;
+  } else {
+    hintBtn.hidden = true;
+  }
 
   if (!dots.length) {
     add(host, "p", "empty", dict.plot_empty);
     return;
   }
 
-  for (const dot of dots) {
-    const item = add(legend, "span");
-    add(item, "i", "legend-swatch").style.backgroundColor = dot.color;
-    item.append(document.createTextNode(dot.entry.meta.method_name));
-  }
-  const fKey = add(legend, "span", "legend-muted");
-  add(fKey, "i", "line-key");
-  fKey.append(document.createTextNode(dict.pareto_frontier));
+  let best = -1;
+  const frontier = isAll ? [] : dots.filter(dot => {
+    if (dot.pct <= best) return false;
+    best = dot.pct;
+    return true;
+  });
 
-  const compact = window.matchMedia("(max-width: 570px)").matches;
+  if (isAll) {
+    for (const mKey of MODES) {
+      const item = add(legend, "span");
+      add(item, "i", "legend-swatch").style.backgroundColor = MODE_COLORS[mKey];
+      item.append(document.createTextNode(dict.mode_names[mKey]));
+    }
+    const gKey = add(legend, "span", "legend-muted");
+    add(gKey, "i", "line-key");
+    gKey.append(document.createTextNode(dict.gap_arrow_legend));
+  } else {
+    for (const dot of dots) {
+      const item = add(legend, "span");
+      add(item, "i", "legend-swatch").style.backgroundColor = dot.color;
+      item.append(document.createTextNode(dot.entry.meta.method_name));
+    }
+    if (frontier.length > 1) {
+      const fKey = add(legend, "span", "legend-muted");
+      add(fKey, "i", "line-key");
+      fKey.append(document.createTextNode(dict.pareto_frontier));
+    }
+  }
+
+  const compact = window.matchMedia("(max-width: 620px)").matches;
   const width = compact ? 360 : 1040;
-  const height = compact ? 280 : 390;
-  const box = {left: compact ? 44 : 68, right: width - (compact ? 22 : 34), top: 30, bottom: height - 54};
+  const height = compact ? 270 : (dots.length === 1 ? 290 : 375);
+  const box = {left: compact ? 44 : 68, right: width - (compact ? 22 : 34), top: 28, bottom: height - 52};
 
   const minT = dots[0].time;
   const maxT = dots.at(-1).time;
   let logLo, logHi;
   if (Math.abs(Math.log10(maxT) - Math.log10(minT)) < 0.05) {
-    logLo = Math.log10(minT) - 0.38;
-    logHi = Math.log10(maxT) + 0.42;
+    logLo = Math.log10(minT) - 0.36;
+    logHi = Math.log10(maxT) + 0.44;
   } else {
     const span = Math.log10(maxT) - Math.log10(minT);
     logLo = Math.log10(minT) - Math.max(0.14, span * 0.22);
-    logHi = Math.log10(maxT) + Math.max(0.22, span * 0.30);
+    logHi = Math.log10(maxT) + Math.max(0.24, span * 0.32);
   }
   const ALL_TICKS = [10, 20, 30, 50, 100, 150, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 5000, 7500, 10000, 20000, 30000, 60000];
   let xTicks = ALL_TICKS.filter(tick => Math.log10(tick) >= logLo - 0.01 && Math.log10(tick) <= logHi + 0.01);
@@ -908,21 +1189,12 @@ function drawPlot(entries) {
   }
 
   svg.append(svgNode("line", {x1: box.left, x2: box.right, y1: box.bottom, y2: box.bottom, class: "axis-line"}));
-  svg.append(svgNode("text", {x: box.left, y: 15, class: "axis-title"}, `${yAxis} (%)`));
+  svg.append(svgNode("text", {x: box.left, y: 14, class: "axis-title"}, `${yAxis} (%)`));
   svg.append(svgNode("text", {
-    x: (box.left + box.right) / 2, y: height - 10, "text-anchor": "middle", class: "axis-title",
+    x: (box.left + box.right) / 2, y: height - 9, "text-anchor": "middle", class: "axis-title",
   }, dict.plot_x_axis));
+  svg.append(svgNode("text", {x: box.left + 12, y: box.top + 18, class: "better-badge"}, dict.plot_better));
 
-  svg.append(svgNode("text", {
-    x: box.left + 12, y: box.top + 18, class: "better-badge",
-  }, dict.plot_better));
-
-  let best = -1;
-  const frontier = dots.filter(dot => {
-    if (dot.pct <= best) return false;
-    best = dot.pct;
-    return true;
-  });
   if (frontier.length > 1) {
     const pts = frontier.map(d => `${x(d.time).toFixed(1)},${y(d.pct).toFixed(1)}`);
     const polyPts = [
@@ -932,6 +1204,23 @@ function drawPlot(entries) {
     ].join(" ");
     svg.append(svgNode("polygon", {points: polyPts, fill: "url(#pareto-area-grad)"}));
     svg.append(svgNode("polyline", {points: pts.join(" "), class: "pareto-line"}));
+  }
+
+  // In Compare-3-inputs mode, connect exact-mesh -> full-pc -> partial-pc per method
+  if (isAll) {
+    const byMethod = new Map();
+    for (const d of dots) {
+      const key = `${d.entry.meta.method_name}|${backendOf(d.entry.meta)}|${d.entry.meta.hardware.gpu}`;
+      if (!byMethod.has(key)) byMethod.set(key, []);
+      byMethod.get(key).push(d);
+    }
+    const order = { "exact-mesh": 0, "full-pc": 1, "partial-pc": 2 };
+    for (const grp of byMethod.values()) {
+      if (grp.length < 2) continue;
+      grp.sort((a, b) => (order[a.obs] ?? 9) - (order[b.obs] ?? 9));
+      const pts = grp.map(d => `${x(d.time).toFixed(1)},${y(d.pct).toFixed(1)}`).join(" ");
+      svg.append(svgNode("polyline", {points: pts, class: "gap-line"}));
+    }
   }
 
   const placed = dots.map(d => ({x1: x(d.time) - 12, y1: y(d.pct) - 12, x2: x(d.time) + 12, y2: y(d.pct) + 12}));
@@ -947,13 +1236,16 @@ function drawPlot(entries) {
   }
   const overlaps = (a, b) => !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
   const labelPlans = [];
+  const curMode = activeMode();
 
   for (const dot of dots) {
     const cx = x(dot.time);
     const cy = y(dot.pct);
-    const name = dot.entry.meta.method_name;
+    const baseName = dot.entry.meta.method_name;
+    const modeTag = dot.obs === "partial-pc" ? "Partial-PC" : dot.obs === "full-pc" ? "Full-PC" : "Exact-Mesh";
+    const name = isAll ? `${baseName} [${modeTag}]` : baseName;
     const sub = `${percent(dot.pct)} · ${formatLatency(dot.time)}`;
-    const estW = Math.max(name.length * 7.2, sub.length * 6.5) + 8;
+    const estW = Math.max(name.length * 6.9, sub.length * 6.4) + 10;
     const estH = 30;
     const fIdx = frontier.indexOf(dot);
     const hasOutgoingFrontier = fIdx >= 0 && fIdx < frontier.length - 1;
@@ -1014,10 +1306,10 @@ function drawPlot(entries) {
       class: "dot-group", tabindex: "0", role: "button",
       "aria-label": `${name} · ${percent(dot.pct)} · ${milliseconds.format(dot.time)} ms`,
     });
-    const isFrontier = frontier.includes(dot);
-    if (isFrontier) {
+    const highlight = frontier.includes(dot) || (isAll && dot.obs === curMode);
+    if (highlight) {
       group.append(svgNode("circle", {
-        cx, cy, r: 12.5, fill: dot.color, "fill-opacity": "0.14", stroke: "none",
+        cx, cy, r: 12.5, fill: dot.color, "fill-opacity": "0.16", stroke: "none",
       }));
     }
     group.append(svgNode("circle", {
@@ -1026,6 +1318,12 @@ function drawPlot(entries) {
     }));
     const open = () => showTooltip(dot, cx, cy, width, height, dot.color);
     const inspect = () => {
+      if (isAll && dot.obs !== activeMode()) {
+        state.modes[state.track] = dot.obs;
+        syncTabButtons();
+        syncUrl();
+        fillGpu();
+      }
       toggleDrawer(dot.entry.meta.submission_id);
       document.getElementById(`details-${dot.entry.meta.submission_id}`)?.scrollIntoView({behavior: "smooth", block: "nearest"});
     };
@@ -1048,14 +1346,183 @@ function drawPlot(entries) {
   host.append(svg);
 }
 
+function showcaseLegendItems(track, mode) {
+  const dict = t();
+  const items = [];
+  if (mode === "partial-pc") {
+    items.push(["#0ea5e9", dict.leg_partial_scene, ""]);
+    items.push(["#f43f5e", dict.leg_target_pc, ""]);
+    if (track !== "grasp_planning") items.push(["#eab308", dict.leg_cams, ""]);
+    items.push(["transparent", dict.leg_ghost, "ghost"]);
+  } else if (mode === "full-pc") {
+    items.push(["#4f46e5", dict.leg_full_scene, ""]);
+    items.push(["#f43f5e", dict.leg_target_pc, ""]);
+    items.push(["transparent", dict.leg_ghost, "ghost"]);
+  } else {
+    items.push(["#64748b", dict.leg_gt_scene, ""]);
+    items.push(["#dc2626", dict.leg_gt_target, ""]);
+  }
+  if (track === "joint_grasp_motion") {
+    items.push(["#9333ea", dict.leg_joint_grasp, "line"]);
+  } else if (track === "motion_planning") {
+    items.push(["#10b981", dict.leg_ga_grasps, ""]);
+    items.push(["#0d9488", dict.leg_motion_trail, "line"]);
+  } else {
+    items.push(["#84cc16", dict.leg_grasp_top, ""]);
+    items.push(["#f59e0b", dict.leg_grasp_rej, ""]);
+  }
+  return items;
+}
+
+function populateLegend(container, items) {
+  container.replaceChildren();
+  for (const [color, label, kind] of items) {
+    const span = add(container, "span", "leg-item");
+    const dot = add(span, "i", `leg-dot${kind ? ` ${kind}` : ""}`);
+    if (kind !== "ghost") dot.style.backgroundColor = color;
+    span.append(document.createTextNode(label));
+  }
+}
+
+function openShowcaseModal(cardInfo, track, mode, badgeText, badgeCls) {
+  const dlg = $("showcase-modal");
+  if (!dlg) return;
+  const dict = t();
+  const trLabel = track === "joint_grasp_motion" ? dict.track_c : track === "motion_planning" ? dict.track_a : dict.track_b;
+  const modeLabel = dict.mode_names[mode] || mode;
+  $("modal-title").textContent = `${dict[cardInfo.labelKey]} · ${trLabel}`;
+  $("modal-meta").textContent = `${modeLabel} · ${cardInfo.task}`;
+  const vid = $("modal-video");
+  vid.poster = `assets/showcase/${track}/${mode}/${cardInfo.cat}.jpg`;
+  vid.src = `assets/showcase/${track}/${mode}/${cardInfo.cat}.mp4`;
+  vid.load();
+  vid.play().catch(() => {});
+  populateLegend($("modal-legend"), showcaseLegendItems(track, mode));
+  const mb = $("modal-badge");
+  mb.className = `sc-badge ${badgeCls}`;
+  mb.textContent = badgeText;
+  if (typeof dlg.showModal === "function") dlg.showModal();
+  else dlg.setAttribute("open", "");
+}
+
+function closeShowcaseModal() {
+  const dlg = $("showcase-modal");
+  if (!dlg) return;
+  const vid = $("modal-video");
+  vid.pause();
+  vid.removeAttribute("src");
+  vid.load();
+  if (dlg.open && typeof dlg.close === "function") dlg.close();
+  else dlg.removeAttribute("open");
+}
+
+function renderShowcase(entries) {
+  const dict = t();
+  const track = state.track;
+  const mode = activeMode();
+  const key = `${state.lang}|${track}|${mode}|${entries.length}|${entries[0]?.meta.submission_id || ""}`;
+  if (state.showcaseKey === key) return;
+  state.showcaseKey = key;
+
+  const trLabel = track === "joint_grasp_motion" ? dict.track_c : track === "motion_planning" ? dict.track_a : dict.track_b;
+  const modeLabel = dict.mode_names[mode] || mode;
+  $("showcase-title").textContent = dict.sc_title(trLabel, modeLabel);
+
+  // Pick actual #1 in current (track, mode) from all unfiltered entries of that slice
+  const sliceEntries = state.data.entries
+    .filter(({meta: m}) => m.track === track && observation(m.mode) === mode)
+    .sort(compareScores);
+  const topEntry = sliceEntries[0] || null;
+  const topInfo = topEntry ? {
+    name: topEntry.meta.method_name,
+    count: topEntry.summary.metrics.strict_cf_success.count,
+    n: topEntry.summary.n || 52,
+    pct: number.format(topEntry.summary.metrics.strict_cf_success.pct),
+  } : null;
+
+  $("showcase-sub").textContent = track === "joint_grasp_motion"
+    ? dict.sc_sub_joint(modeLabel, topInfo)
+    : track === "motion_planning"
+      ? dict.sc_sub_motion(modeLabel, topInfo)
+      : dict.sc_sub_grasp(modeLabel, topInfo);
+
+  const pill = $("showcase-pill");
+  pill.className = `pill ${track === "grasp_planning" && !topInfo ? "preview" : mode === "partial-pc" ? "pill-pc" : mode === "full-pc" ? "pill-fullpc" : ""}`;
+  pill.textContent = (track === "grasp_planning" && !topInfo) ? dict.sc_pill_trackb : dict.sc_pill_mode[mode];
+
+  populateLegend($("showcase-legend"), showcaseLegendItems(track, mode));
+
+  const grid = $("showcase-grid");
+  grid.replaceChildren();
+  const cards = SHOWCASE_CARDS[mode] || SHOWCASE_CARDS["partial-pc"];
+  const modeShort = mode === "partial-pc" ? "Partial-PC" : mode === "full-pc" ? "Full-PC" : "Exact-Mesh";
+
+  for (const c of cards) {
+    const fig = add(grid, "figure", "showcase-card");
+    fig.tabIndex = 0;
+    fig.setAttribute("role", "button");
+
+    const media = add(fig, "div", `showcase-media${mode === "exact-mesh" ? " mesh-bg" : ""}`);
+    const vid = document.createElement("video");
+    vid.autoplay = true;
+    vid.loop = true;
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.preload = "metadata";
+    vid.poster = `assets/showcase/${track}/${mode}/${c.cat}.jpg`;
+    const src = document.createElement("source");
+    src.src = `assets/showcase/${track}/${mode}/${c.cat}.mp4`;
+    src.type = "video/mp4";
+    vid.append(src);
+    media.append(vid);
+    add(media, "span", "media-tag", modeShort);
+    add(media, "span", "media-expand", dict.sc_expand);
+
+    let badgeText = dict.sc_badge_pass;
+    let badgeCls = "sc-pass";
+    if (track === "joint_grasp_motion" && c.jointVerdict === "ret_col") {
+      badgeText = dict.sc_badge_retcol;
+      badgeCls = "sc-warn";
+    } else if (track === "motion_planning") {
+      badgeText = dict.sc_badge_ga_ref;
+      badgeCls = "sc-info";
+    } else if (track === "grasp_planning") {
+      badgeText = dict.sc_badge_grasp_prev;
+      badgeCls = "sc-info";
+    }
+
+    const cap = add(fig, "figcaption");
+    add(cap, "strong", "", dict[c.labelKey]);
+    add(cap, "span", `sc-badge ${badgeCls}`, badgeText);
+
+    fig.setAttribute("aria-label", `${dict[c.labelKey]} · ${badgeText} · ${dict.sc_expand}`);
+    const open = () => openShowcaseModal(c, track, mode, badgeText, badgeCls);
+    fig.addEventListener("click", open);
+    fig.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+    });
+    // Ensure autoplay kicks off reliably after dynamic DOM replacement
+    vid.play().catch(() => {});
+  }
+
+  $("showcase-note").textContent = (track === "joint_grasp_motion" && mode === "partial-pc")
+    ? dict.sc_note_partial_joint
+    : track === "motion_planning"
+      ? dict.sc_note_motion
+      : track === "grasp_planning"
+        ? dict.sc_note_grasp
+        : dict.sc_note_default;
+}
+
 function render() {
   if (!state.data) return;
   const dict = t();
+  syncTabButtons();
+  renderSliceSpec();
   const entries = currentEntries();
   const gpus = new Set(entries.map(entry => entry.meta.hardware.gpu));
-  const backends = new Set(entries.map(entry => backendOf(entry.meta)));
-  $("hardware-notice").hidden = gpus.size <= 1 && backends.size <= 1;
-  $("result-count").textContent = dict.result_count(entries.length);
+  $("hardware-notice").hidden = gpus.size <= 1;
+  $("result-count").textContent = dict.result_count(entries.length, dict.mode_names[activeMode()] || activeMode());
   document.querySelectorAll("th[data-sort]").forEach(th => {
     const arrow = th.querySelector(".sort-arrow");
     if (arrow) arrow.textContent = th.dataset.sort === state.sort ? (state.direction === 1 ? "↑" : "↓") : "";
@@ -1065,28 +1532,48 @@ function render() {
   const rows = $("rows");
   rows.replaceChildren();
   const winners = crownWinners(state.data.entries);
-  for (const entry of entries) {
-    const row = renderRow(entry, winners);
+  entries.forEach((entry, idx) => {
+    const row = renderRow(entry, winners, idx + 1);
     row.querySelector(".method").dataset.id = entry.meta.submission_id;
     rows.append(row);
     if (entry.meta.submission_id === state.expanded) rows.append(renderDetails(entry));
-  }
+  });
   if (!entries.length) {
-    const cell = add(add(rows, "tr"), "td", "empty", dict.empty_table);
-    cell.colSpan = 10;
+    const tr = add(rows, "tr");
+    const cell = add(tr, "td", "empty");
+    cell.colSpan = 11;
+    const anyInTrack = state.data.entries.some(({meta}) => meta.track === state.track);
+    if (state.track === "grasp_planning" && !anyInTrack) {
+      const box = add(cell, "div", "empty-track-box");
+      add(box, "strong", "", dict.empty_trackb_title);
+      add(box, "p", "", dict.empty_trackb_body);
+      const cta = add(box, "a", "", dict.empty_trackb_cta);
+      cta.href = $("submit-link").href;
+      cta.target = "_blank";
+      cta.rel = "noopener noreferrer";
+    } else {
+      cell.textContent = dict.empty_table;
+    }
   }
   drawPlot(entries);
+  renderShowcase(entries);
 }
 
 function chooseTrack(tab) {
   state.track = tab.dataset.track;
   state.expanded = null;
-  for (const button of document.querySelectorAll("[data-track]")) {
-    button.setAttribute("aria-selected", String(button === tab));
-    button.tabIndex = button === tab ? 0 : -1;
-  }
-  $("rank-panel").setAttribute("aria-labelledby", tab.id);
-  $("mode").value = state.modes[state.track];
+  state.showcaseKey = "";
+  syncUrl();
+  fillGpu();
+  render();
+}
+
+function chooseMode(modeKey) {
+  if (!MODES.includes(modeKey)) return;
+  state.modes[state.track] = modeKey;
+  state.expanded = null;
+  state.showcaseKey = "";
+  syncUrl();
   fillGpu();
   render();
 }
@@ -1097,6 +1584,7 @@ function connectControls() {
     if (next === state.lang) return;
     state.lang = next;
     try { localStorage.setItem("fetchbench_lang", next); } catch {}
+    syncUrl();
     applyLanguage();
   }));
   const tabs = [...document.querySelectorAll("[data-track]")];
@@ -1112,19 +1600,9 @@ function connectControls() {
       tabs[next].focus();
     });
   }
-  $("mode").replaceChildren(...MODES.map(mode => new Option(mode, mode)));
-  $("mode").value = state.modes[state.track];
-  $("mode").addEventListener("change", () => {
-    state.modes[state.track] = $("mode").value;
-    state.expanded = null;
-    fillGpu();
-    render();
-  });
-  $("backend").addEventListener("change", () => {
-    state.expanded = null;
-    fillGpu();
-    render();
-  });
+  document.querySelectorAll("[data-mode]").forEach(btn => btn.addEventListener("click", () => {
+    chooseMode(btn.dataset.mode);
+  }));
   for (const id of ["budget", "tier", "gpu"]) $(id).addEventListener("change", render);
   $("search").addEventListener("input", render);
   document.querySelectorAll("th[data-sort]").forEach(th => th.querySelector("button").addEventListener("click", () => {
@@ -1133,6 +1611,17 @@ function connectControls() {
     state.sort = field;
     render();
   }));
+  const scopeToggles = [...document.querySelectorAll("[data-scope]")];
+  for (const button of scopeToggles) button.addEventListener("click", () => {
+    state.scope = button.dataset.scope;
+    for (const toggle of scopeToggles) toggle.setAttribute("aria-pressed", String(toggle === button));
+    drawPlot(currentEntries());
+  });
+  $("compare-hint-btn").addEventListener("click", () => {
+    state.scope = state.scope === "all" ? "current" : "all";
+    syncTabButtons();
+    drawPlot(currentEntries());
+  });
   const toggles = [...document.querySelectorAll("[data-axis]")];
   for (const button of toggles) button.addEventListener("click", () => {
     state.axis = button.dataset.axis;
@@ -1145,7 +1634,15 @@ function connectControls() {
     for (const toggle of scaleToggles) toggle.setAttribute("aria-pressed", String(toggle === button));
     drawPlot(currentEntries());
   });
-  window.matchMedia("(max-width: 570px)").addEventListener("change", () => drawPlot(currentEntries()));
+  $("modal-close").addEventListener("click", closeShowcaseModal);
+  $("showcase-modal").addEventListener("click", (e) => {
+    if (e.target === $("showcase-modal")) closeShowcaseModal();
+  });
+  $("showcase-modal").addEventListener("cancel", (e) => {
+    e.preventDefault();
+    closeShowcaseModal();
+  });
+  window.matchMedia("(max-width: 620px)").addEventListener("change", () => drawPlot(currentEntries()));
 }
 
 async function loadData() {
@@ -1166,6 +1663,7 @@ async function loadData() {
 
 async function start() {
   try {
+    syncTabButtons();
     state.data = await loadData();
     $("release-state").classList.toggle("preview", !state.data.production_ready);
     $("release-state").hidden = false;
