@@ -102,7 +102,7 @@ const I18N = {
     col_pure: "Pure planning",
     col_mesh_col: "GT mesh col.",
     col_wall: "Wall med.",
-    col_wall_sub: "ms · B / IK / P",
+    col_wall_sub: "s · B / IK / P",
     col_hw: "Budget / GPU",
     col_app: "App",
     col_ret: "Ret",
@@ -166,7 +166,7 @@ const I18N = {
     drawer_cat: "Category",
     drawer_wall: "Wall time breakdown",
     drawer_wall_cap: "Phase medians and shares of accumulated time over 52 tasks.",
-    drawer_median: "ms median",
+    drawer_median: "s median",
     drawer_no_diag: "Per-task diagnostics are unavailable for this historical paper record.",
     drawer_compliance: "Compliance and provenance",
     drawer_authors: "Authors",
@@ -324,7 +324,7 @@ const I18N = {
     col_pure: "纯规划成功率",
     col_mesh_col: "精确网格碰撞",
     col_wall: "中位耗时",
-    col_wall_sub: "ms · 构图/IK/规划",
+    col_wall_sub: "s · 构图/IK/规划",
     col_hw: "预算 / GPU",
     col_app: "接近",
     col_ret: "回撤",
@@ -388,7 +388,7 @@ const I18N = {
     drawer_cat: "场景类别",
     drawer_wall: "耗时分解",
     drawer_wall_cap: "52 题各阶段中位数及累计总耗时占比。",
-    drawer_median: "ms 中位",
+    drawer_median: "s 中位",
     drawer_no_diag: "该历史论文记录不包含逐题诊断数据。",
     drawer_compliance: "合规与溯源信息",
     drawer_authors: "作者",
@@ -550,22 +550,24 @@ function shortGpu(gpu) {
   return (gpu || "").replace(/^NVIDIA\s+GeForce\s+/i, "").replace(/^NVIDIA\s+/i, "");
 }
 
+function formatSec(ms) {
+  const s = ms / 1000;
+  if (s === 0) return "0";
+  if (s >= 10) return s.toFixed(1);
+  if (s >= 0.05) return s.toFixed(2);
+  return s.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
+}
+
 function formatLatency(ms) {
-  if (ms >= 10000) return `${number.format(ms / 1000)}s`;
-  if (ms >= 1000) return `${(ms / 1000).toFixed(ms >= 2000 && ms % 1000 === 0 ? 0 : 2).replace(/\.00$/, "")}s`;
-  return `${Math.round(ms)}ms`;
+  return `${formatSec(ms)}s`;
 }
 
 function formatTickMs(ms) {
-  if (ms >= 1000) {
-    const s = ms / 1000;
-    return `${Number.isInteger(s) ? s : s.toFixed(1)} s`;
-  }
-  return `${ms} ms`;
+  const s = ms / 1000;
+  return `${Number(s.toPrecision(3))} s`;
 }
 
 const number = new Intl.NumberFormat("en", {maximumFractionDigits: 1});
-const milliseconds = new Intl.NumberFormat("en", {maximumFractionDigits: 2});
 const percent = (value) => `${number.format(value)}%`;
 const score = (value) => value ? percent(value.pct) : "—";
 
@@ -816,9 +818,9 @@ function renderRow(entry, winners, rank) {
   metricCell(row, metrics.ret_gt_mesh_col, {collision: true});
   const wall = rowValue(entry, "wall");
   const timing = add(row, "td", "numeric");
-  add(timing, "b", "", wall === null ? "—" : milliseconds.format(wall));
+  add(timing, "b", "", wall === null ? "—" : `${formatSec(wall)} s`);
   if (wall !== null) add(timing, "small", "", Object.keys(dict.timing).map(key =>
-    milliseconds.format(summary.timing_breakdown_ms[`${key}_med_ms`])).join(" / "));
+    formatSec(summary.timing_breakdown_ms[`${key}_med_ms`])).join(" / "));
   const hardware = add(row, "td", "hardware");
   add(hardware, "span", "", budgetLabel(m.budget_tier));
   const gpuEl = add(hardware, "small", "", shortGpu(m.hardware.gpu));
@@ -905,7 +907,7 @@ function renderDetails({meta: m, summary, phase_totals_ms: phaseTotals, audit, p
     add(timing, "p", "caption", dict.drawer_wall_cap);
     const sum = Object.values(phaseTotals).reduce((a, b) => a + b, 0);
     segments(timing, phaseTotals, dict.timing, sum, (ms, total, phase) =>
-      `${milliseconds.format(summary.timing_breakdown_ms[`${phase}_med_ms`])} ${dict.drawer_median} · ${percent(total ? 100 * ms / total : 0)}`,
+      `${formatSec(summary.timing_breakdown_ms[`${phase}_med_ms`])} ${dict.drawer_median} · ${percent(total ? 100 * ms / total : 0)}`,
       dict.drawer_wall);
   } else {
     add(grid, "p", "caption", dict.drawer_no_diag);
@@ -1006,8 +1008,8 @@ function showTooltip(dot, cx, cy, svgW, svgH, color) {
   pair("StrictCF", `${percent(metrics.strict_cf_success.pct)} (${metrics.strict_cf_success.count}/${metrics.strict_cf_success.denominator ?? n})`);
   if (metrics.official_zxe) pair(`${dict.col_official} (z&x&e)`, `${percent(metrics.official_zxe.pct)} (${metrics.official_zxe.count}/${metrics.official_zxe.denominator ?? n})`);
   pair(`${dict.col_fetch} (z&x)`, `${percent(metrics.official_success.pct)} (${metrics.official_success.count}/${metrics.official_success.denominator ?? n})`);
-  pair(dict.tt_wall, `${milliseconds.format(tm.total_wall_med_ms)} ms`);
-  pair(dict.tt_breakdown, `${Math.round(tm.build_med_ms)} / ${Math.round(tm.ik_med_ms)} / ${Math.round(tm.plan_med_ms)} ms`);
+  pair(dict.tt_wall, `${formatSec(tm.total_wall_med_ms)} s`);
+  pair(dict.tt_breakdown, `${formatSec(tm.build_med_ms)} / ${formatSec(tm.ik_med_ms)} / ${formatSec(tm.plan_med_ms)} s`);
   pair(dict.tt_col, `${percent(metrics.app_gt_mesh_col.pct)} / ${percent(metrics.ret_gt_mesh_col.pct)}`);
   add(tt, "div", "tt-foot", `${BACKEND_LABELS[backendOf(m)] || backendOf(m)} · ${shortGpu(m.hardware.gpu)} · ${dict.tt_click}`);
   tt.hidden = false;
@@ -1304,7 +1306,7 @@ function drawPlot(entries) {
 
     const group = svgNode("g", {
       class: "dot-group", tabindex: "0", role: "button",
-      "aria-label": `${name} · ${percent(dot.pct)} · ${milliseconds.format(dot.time)} ms`,
+      "aria-label": `${name} · ${percent(dot.pct)} · ${formatSec(dot.time)} s`,
     });
     const highlight = frontier.includes(dot) || (isAll && dot.obs === curMode);
     if (highlight) {
