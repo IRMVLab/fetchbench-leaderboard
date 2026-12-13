@@ -143,7 +143,11 @@
             <button type="button" data-axis="official_zxe" aria-pressed="false" data-i18n="axis_official">Original Protocol (z&amp;x&amp;e)</button>
             <button type="button" data-axis="official_success" aria-pressed="false" data-i18n="axis_fetch">Fetch (z&amp;x)</button>
           </div>
-          <div class="toggle" aria-label="Y-axis scale">
+          <div class="toggle subtle" aria-label="Label density">
+            <button type="button" data-labels="smart" aria-pressed="true" data-i18n="labels_smart">Smart labels</button>
+            <button type="button" data-labels="all" aria-pressed="false" data-i18n="labels_all">All labels</button>
+          </div>
+          <div class="toggle subtle" aria-label="Y-axis scale">
             <button type="button" data-scale="zoom" aria-pressed="true" data-i18n="scale_zoom">Auto-zoom</button>
             <button type="button" data-scale="full" aria-pressed="false">0–100%</button>
           </div>
@@ -158,6 +162,7 @@
         <div class="plot-footer">
           <p class="caption" id="plot-note">Click any point to expand full 52-task diagnostics in the table above.</p>
           <div class="plot-footer-actions">
+            <button type="button" id="reset-zoom-btn" class="inline-action" data-i18n="btn_reset_zoom" hidden>Reset zoom</button>
             <button type="button" id="compare-hint-btn" class="inline-action" hidden></button>
             <button type="button" id="export-svg-btn" class="inline-action" data-i18n="btn_export_svg" hidden>Export SVG ↓</button>
           </div>

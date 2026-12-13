@@ -23,12 +23,24 @@ from typing import Any
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 from matplotlib.ticker import FixedFormatter, FixedLocator
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA = ROOT / "site" / "data" / "leaderboard.json"
+
+# Editorial ink & chrome tokens (charcoal ink + soft slate chrome, never pure #000)
+INK_DARK = "#1E293B"
+INK_MUTED = "#475569"
+INK_SUBTLE = "#64748B"
+SPINE_COLOR = "#94A3B8"
+GRID_COLOR = "#EAEFF3"
+FRONTIER_COLOR = "#1D5B53"
+DOMINATED_COLOR = "#94A3B8"
+USER_COLOR = "#B83245"
 
 MODES = ("exact-mesh", "full-pc", "partial-pc")
 MODE_LABELS = {
@@ -52,28 +64,32 @@ CATEGORIES = (
     ("on_shelf", "On Shelf\n(n=22)"),
     ("in_basket", "In Basket\n(n=18)"),
 )
+# Semantically grouped 7-bucket progression:
+# Success -> Physical slip -> Collisions (Approach + Retrieval) -> Plan failures (Approach + Retrieval) -> Invalid start
 BUCKETS = (
-    ("success", "Success (StrictCF)", "#2b6e49"),
-    ("physical_grasp_slip", "Physical slip", "#cf853a"),
-    ("retrieval_plan_fail", "Retrieval plan fail", "#6479a6"),
-    ("retrieval_collision", "Retrieval collision", "#b93840"),
-    ("approach_plan_fail", "Approach plan fail", "#826fa0"),
-    ("approach_collision", "Approach collision", "#de7b7d"),
-    ("start_invalid", "Invalid start", "#8b9590"),
+    ("success", "Success (StrictCF)", "#2F6F55"),
+    ("physical_grasp_slip", "Physical slip", "#D69F58"),
+    ("approach_collision", "Approach col.", "#DF8B86"),
+    ("retrieval_collision", "Retrieval col.", "#B84349"),
+    ("approach_plan_fail", "Approach fail", "#9FB2CC"),
+    ("retrieval_plan_fail", "Retrieval fail", "#5B769E"),
+    ("start_invalid", "Invalid start", "#D6DCE2"),
 )
+LIGHT_BUCKETS = {"start_invalid", "approach_plan_fail"}
 TIMING_PHASES = (
-    ("build", "Scene build", "#3d8b6c"),
-    ("ik", "Online IK", "#8fa14c"),
-    ("plan", "Motion plan", "#345d99"),
+    ("build", "Scene build", "#3F7D69"),
+    ("ik", "Online IK", "#C9A255"),
+    ("plan", "Motion plan", "#3D5E82"),
 )
 
-# Colorblind-safe academic palettes
-METHOD_PALETTE_IEEE = ["#0072B2", "#009E73", "#D55E00", "#CC79A7", "#E69F00", "#56B4E9", "#332288"]
-METHOD_PALETTE_AI = ["#2563EB", "#0D9488", "#D97706", "#7C3AED", "#E11D48", "#0891B2", "#4F46E5"]
+# Restrained, low-glare editorial academic palette (colorblind-safe & grayscale-distinct)
+METHOD_PALETTE_IEEE = ["#2B5B84", "#2E7D6F", "#C86D3B", "#7B618C", "#B88A2E", "#4E7FA8", "#5E7C6B"]
+METHOD_PALETTE_AI = ["#2B5B84", "#2E7D6F", "#C86D3B", "#7B618C", "#B88A2E", "#4E7FA8", "#5E7C6B"]
+# Coherent semantic modality ramp: privileged GT (deep pine) -> complete PC (steel blue) -> occluded realistic (terracotta)
 MODE_STYLE = {
-    "exact-mesh": ("#0F766E", "o"),
-    "full-pc": ("#4F46E5", "s"),
-    "partial-pc": ("#0284C7", "^"),
+    "exact-mesh": ("#1D5B53", "o"),
+    "full-pc": ("#4E7FA8", "s"),
+    "partial-pc": ("#C86D3B", "^"),
 }
 
 STYLE_PRESETS: dict[str, dict[str, Any]] = {
@@ -84,25 +100,32 @@ STYLE_PRESETS: dict[str, dict[str, Any]] = {
             "font.family": "serif",
             "font.serif": ["Times New Roman", "Nimbus Roman", "Liberation Serif", "DejaVu Serif"],
             "mathtext.fontset": "stix",
+            "text.color": INK_DARK,
+            "axes.labelcolor": INK_MUTED,
+            "axes.edgecolor": SPINE_COLOR,
+            "xtick.color": INK_SUBTLE,
+            "ytick.color": INK_DARK,
             "font.size": 8.0,
-            "axes.titlesize": 8.5,
+            "axes.titlesize": 8.6,
             "axes.labelsize": 8.0,
-            "xtick.labelsize": 7.5,
-            "ytick.labelsize": 7.5,
-            "legend.fontsize": 7.0,
+            "xtick.labelsize": 7.4,
+            "ytick.labelsize": 7.4,
+            "legend.fontsize": 7.1,
             "axes.linewidth": 0.65,
-            "grid.linewidth": 0.45,
-            "grid.alpha": 0.55,
-            "grid.color": "#cbd5e1",
-            "lines.linewidth": 1.25,
+            "grid.linewidth": 0.50,
+            "grid.alpha": 1.0,
+            "grid.color": GRID_COLOR,
+            "lines.linewidth": 1.35,
             "xtick.major.width": 0.6,
             "ytick.major.width": 0.6,
-            "xtick.direction": "in",
-            "ytick.direction": "in",
+            "xtick.major.size": 3.0,
+            "ytick.major.size": 3.0,
+            "xtick.direction": "out",
+            "ytick.direction": "out",
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
             "savefig.bbox": "tight",
-            "savefig.pad_inches": 0.03,
+            "savefig.pad_inches": 0.04,
         },
         "palette": METHOD_PALETTE_IEEE,
     },
@@ -113,25 +136,32 @@ STYLE_PRESETS: dict[str, dict[str, Any]] = {
             "font.family": "sans-serif",
             "font.sans-serif": ["Inter", "Helvetica", "Nimbus Sans", "Liberation Sans", "DejaVu Sans"],
             "mathtext.fontset": "dejavusans",
-            "font.size": 8.8,
-            "axes.titlesize": 9.5,
-            "axes.labelsize": 8.8,
-            "xtick.labelsize": 8.0,
-            "ytick.labelsize": 8.0,
-            "legend.fontsize": 7.6,
-            "axes.linewidth": 0.75,
+            "text.color": INK_DARK,
+            "axes.labelcolor": INK_MUTED,
+            "axes.edgecolor": SPINE_COLOR,
+            "xtick.color": INK_SUBTLE,
+            "ytick.color": INK_DARK,
+            "font.size": 8.6,
+            "axes.titlesize": 9.4,
+            "axes.labelsize": 8.4,
+            "xtick.labelsize": 7.8,
+            "ytick.labelsize": 7.8,
+            "legend.fontsize": 7.5,
+            "axes.linewidth": 0.72,
             "grid.linewidth": 0.55,
-            "grid.alpha": 0.60,
-            "grid.color": "#e2e8f0",
+            "grid.alpha": 1.0,
+            "grid.color": GRID_COLOR,
             "lines.linewidth": 1.45,
             "xtick.major.width": 0.65,
             "ytick.major.width": 0.65,
+            "xtick.major.size": 3.2,
+            "ytick.major.size": 3.2,
             "xtick.direction": "out",
             "ytick.direction": "out",
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
             "savefig.bbox": "tight",
-            "savefig.pad_inches": 0.04,
+            "savefig.pad_inches": 0.05,
         },
         "palette": METHOD_PALETTE_AI,
     },
@@ -170,7 +200,7 @@ def short_method_name(name: str) -> str:
 
 def assign_color(entry: dict[str, Any], palette: list[str], idx: int) -> str:
     if entry.get("_is_user"):
-        return "#D9264B"
+        return USER_COLOR
     n = entry["meta"]["method_name"].lower()
     if "ompl" in n:
         return palette[0]
@@ -302,10 +332,20 @@ def save_figure(fig: plt.Figure, out_stem: Path, formats: list[str]) -> list[Pat
     return saved
 
 
-def style_axes(ax: plt.Axes) -> None:
+def style_axes(ax: plt.Axes, *, hide_left: bool = False) -> None:
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
+    if hide_left:
+        ax.spines["left"].set_visible(False)
+    for sp in ("bottom", "left"):
+        if ax.spines[sp].get_visible():
+            ax.spines[sp].set_color(SPINE_COLOR)
     ax.set_axisbelow(True)
+
+
+def set_clean_title(ax: plt.Axes, title: str, *, show_title: bool, pad: float = 8.0) -> None:
+    if show_title and title:
+        ax.set_title(title, loc="left", pad=pad, fontweight="semibold", color=INK_DARK)
 
 
 def plot_pareto(
@@ -318,6 +358,8 @@ def plot_pareto(
     mode: str,
     metric: str,
     compare_modes: bool,
+    label_mode: str = "smart",
+    show_title: bool = True,
     out_stem: Path,
     formats: list[str],
 ) -> list[Path]:
@@ -350,59 +392,17 @@ def plot_pareto(
         return []
 
     pts.sort(key=lambda d: (d["sec"], -d["pct"]))
-    height_in = max(2.25, width_in * (0.64 if width_in < 4.5 else 0.46))
+    height_in = max(2.20, width_in * (0.64 if width_in < 4.5 else 0.43))
     fig, ax = plt.subplots(figsize=(width_in, height_in))
     style_axes(ax)
     ax.set_xscale("log")
-    ax.grid(True, which="major", axis="both", linestyle="--")
-
-    # Frontier or cross-modality degradation paths
-    if use_multi:
-        by_method: dict[str, list[dict[str, Any]]] = {}
-        for d in pts:
-            by_method.setdefault(d["name"], []).append(d)
-        order = {"exact-mesh": 0, "full-pc": 1, "partial-pc": 2}
-        for grp in by_method.values():
-            if len(grp) < 2:
-                continue
-            grp.sort(key=lambda x: order.get(x["obs"], 9))
-            ax.plot(
-                [g["sec"] for g in grp], [g["pct"] for g in grp],
-                linestyle="--", color="#64748b", linewidth=1.0, alpha=0.75, zorder=2,
-            )
-    else:
-        best = -1.0
-        frontier = []
-        for d in pts:
-            if d["pct"] > best:
-                best = d["pct"]
-                frontier.append(d)
-        if len(frontier) > 1:
-            ax.plot(
-                [f["sec"] for f in frontier], [f["pct"] for f in frontier],
-                linestyle="--", color="#0f766e", linewidth=1.35, label="Pareto frontier", zorder=2,
-            )
-
-    # Scatter dots
-    seen_legend: set[str] = set()
-    for d in pts:
-        lbl = MODE_LABELS[d["obs"]] if use_multi else None
-        if lbl in seen_legend:
-            lbl = None
-        elif lbl:
-            seen_legend.add(lbl)
-        ms = 115 if d["is_user"] else (52 if width_in >= 5.0 else 38)
-        ax.scatter(
-            [d["sec"]], [d["pct"]],
-            s=ms, c=d["color"], marker=d["marker"],
-            edgecolors="white", linewidths=0.9, zorder=4, label=lbl,
-        )
+    ax.grid(True, which="major", axis="both", linestyle="-", color=GRID_COLOR, linewidth=0.55)
 
     # Clean log X-axis limits & ticks in seconds
     min_s = min(d["sec"] for d in pts)
     max_s = max(d["sec"] for d in pts)
-    log_lo = math.log10(min_s) - (0.28 if abs(math.log10(max_s) - math.log10(min_s)) < 0.1 else 0.18)
-    log_hi = math.log10(max_s) + (0.42 if width_in < 4.5 else 0.34)
+    log_lo = math.log10(min_s) - (0.26 if abs(math.log10(max_s) - math.log10(min_s)) < 0.1 else 0.16)
+    log_hi = math.log10(max_s) + (0.38 if width_in < 4.5 else 0.26)
     ax.set_xlim(10**log_lo, 10**log_hi)
     cand_ticks = [0.05, 0.1, 0.2, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0, 10.0, 20.0, 60.0]
     ticks = [tk for tk in cand_ticks if 10**log_lo * 1.01 <= tk <= 10**log_hi * 0.99]
@@ -425,68 +425,193 @@ def plot_pareto(
         y_hi = min(100.0, y_lo + 20.0)
     ax.set_ylim(y_lo, y_hi)
 
+    # Frontier envelope or cross-modality degradation paths
+    frontier: list[dict[str, Any]] = []
+    if use_multi:
+        by_method: dict[str, list[dict[str, Any]]] = {}
+        for d in pts:
+            by_method.setdefault(d["name"], []).append(d)
+        order = {"exact-mesh": 0, "full-pc": 1, "partial-pc": 2}
+        for grp in by_method.values():
+            if len(grp) < 2:
+                continue
+            grp.sort(key=lambda x: order.get(x["obs"], 9))
+            ax.plot(
+                [g["sec"] for g in grp], [g["pct"] for g in grp],
+                linestyle="-", color="#CBD5E1",
+                linewidth=0.85 if len(by_method) > 5 else 1.15,
+                alpha=0.55 if len(by_method) > 5 else 0.85, zorder=2,
+            )
+    else:
+        best = -1.0
+        for d in pts:
+            if d["pct"] > best:
+                best = d["pct"]
+                frontier.append(d)
+        if len(frontier) > 1:
+            fx = [f["sec"] for f in frontier]
+            fy = [f["pct"] for f in frontier]
+            ax.fill_between(fx, [y_lo] * len(fx), fy, color=FRONTIER_COLOR, alpha=0.055, linewidth=0, zorder=1)
+            ax.plot(
+                fx, fy,
+                linestyle="-", color=FRONTIER_COLOR, linewidth=1.55, alpha=0.88,
+                solid_capstyle="round", solid_joinstyle="round",
+                label="Pareto frontier", zorder=3,
+            )
+
+    frontier_ids = {id(f) for f in frontier}
+    dense_single = (not use_multi) and len(pts) > 6
+
+    # Visual hierarchy: when dense (>6), quiet muted slate for dominated points so frontier & user pop cleanly
+    seen_legend: set[str] = set()
+    has_dom = False
+    draw_pts = sorted(pts, key=lambda d: (id(d) in frontier_ids or d["is_user"]))
+    for d in draw_pts:
+        is_fr = id(d) in frontier_ids
+        is_dom = dense_single and (not is_fr) and (not d["is_user"])
+        if is_dom:
+            has_dom = True
+        lbl = MODE_LABELS[d["obs"]] if use_multi else None
+        if lbl in seen_legend:
+            lbl = None
+        elif lbl:
+            seen_legend.add(lbl)
+        base_ms = 46 if width_in >= 5.0 else 36
+        ms = 120 if d["is_user"] else (base_ms * 0.56 if is_dom else base_ms)
+        dot_color = USER_COLOR if d["is_user"] else (
+            DOMINATED_COLOR if is_dom else (FRONTIER_COLOR if dense_single else d["color"])
+        )
+        if (is_fr and dense_single) or d["is_user"]:
+            ax.scatter(
+                [d["sec"]], [d["pct"]],
+                s=ms * 2.4, c=dot_color, marker="o", alpha=0.14, linewidths=0, zorder=4,
+            )
+        ax.scatter(
+            [d["sec"]], [d["pct"]],
+            s=ms, c=dot_color, marker=d["marker"],
+            alpha=0.70 if is_dom else 0.96,
+            edgecolors="white", linewidths=0.7 if is_dom else 1.05,
+            zorder=3 if is_dom else (6 if d["is_user"] else 5), label=lbl,
+        )
+    if has_dom:
+        ax.scatter([], [], s=24, c=DOMINATED_COLOR, alpha=0.72, edgecolors="white", linewidths=0.6, label="Other methods")
+
+    # Measure exact axes geometry in points so collision boxes match rendered glyphs accurately
+    fig.canvas.draw()
+    ax_bb = ax.get_window_extent()
+    ax_w_pt = max(120.0, float(ax_bb.width) * 72.0 / float(fig.dpi))
+    ax_h_pt = max(85.0, float(ax_bb.height) * 72.0 / float(fig.dpi))
+    dot_rx = 7.5 / ax_w_pt
+    dot_ry = 7.5 / ax_h_pt
+
     # Reserve upper-right legend region & upper-left cue region so point annotations never collide
+    leg_x0 = 0.68 if width_in < 4.5 else 0.77
     placed: list[tuple[float, float, float, float]] = [
-        (0.0, 0.90, 0.34, 1.0),
-        (0.64, 0.80, 1.0, 1.0),
+        (0.0, 0.87, 0.36, 1.0),
+        (leg_x0, 0.80, 1.0, 1.0),
     ]
     for d in pts:
         nx = (math.log10(d["sec"]) - log_lo) / (log_hi - log_lo)
         ny = (d["pct"] - y_lo) / (y_hi - y_lo)
-        placed.append((nx - 0.020, ny - 0.035, nx + 0.020, ny + 0.035))
+        placed.append((nx - dot_rx, ny - dot_ry, nx + dot_rx, ny + dot_ry))
 
     def _overlaps(a: tuple[float, float, float, float], b: tuple[float, float, float, float]) -> bool:
         return not (a[2] < b[0] or a[0] > b[2] or a[3] < b[1] or a[1] > b[3])
 
-    for d in sorted(pts, key=lambda item: (-item["pct"], item["sec"])):
+    def _priority(item: dict[str, Any]) -> tuple[int, float, float]:
+        if item["is_user"]:
+            p = 0
+        elif (not use_multi) and id(item) in frontier_ids:
+            p = 1
+        else:
+            p = 2
+        return (p, -item["pct"], item["sec"])
+
+    max_smart_labels = 6 if width_in < 4.5 else 10
+    placed_labels = 0
+    fontsize = 6.4 if width_in < 4.5 else 7.2
+    top_pt = max(pts, key=lambda x: (x["pct"], -x["sec"]))
+    fast_pt = min(pts, key=lambda x: (x["sec"], -x["pct"]))
+    cand_pts = [
+        (9, 0, "left", "center"),
+        (-9, 0, "right", "center"),
+        (8, 7, "left", "bottom"),
+        (8, -8, "left", "top"),
+        (0, 10, "center", "bottom"),
+        (0, -11, "center", "top"),
+        (-8, 7, "right", "bottom"),
+        (-8, -8, "right", "top"),
+        (-4, 14, "left", "bottom"),
+        (-4, -15, "left", "top"),
+        (4, 14, "right", "bottom"),
+        (4, -15, "right", "top"),
+        (16, 16, "left", "bottom"),
+        (16, -18, "left", "top"),
+        (-16, 16, "right", "bottom"),
+        (-16, -18, "right", "top"),
+        (0, 24, "center", "bottom"),
+        (0, -26, "center", "top"),
+        (-4, 28, "left", "bottom"),
+        (-4, -30, "left", "top"),
+        (26, 24, "left", "bottom"),
+        (26, -26, "left", "top"),
+        (-26, 24, "right", "bottom"),
+        (-26, -26, "right", "top"),
+        (0, 40, "center", "bottom"),
+        (0, -42, "center", "top"),
+    ]
+    for d in sorted(pts, key=_priority):
+        is_key = d["is_user"] or (d is top_pt) or (d is fast_pt)
+        is_must = (label_mode == "all") or len(pts) <= 6 or is_key
+        if (not is_must) and placed_labels >= max_smart_labels:
+            continue
         nx = (math.log10(d["sec"]) - log_lo) / (log_hi - log_lo)
         ny = (d["pct"] - y_lo) / (y_hi - y_lo)
         tag = f"{d['name']} [{MODE_LABELS[d['obs']]}]" if (use_multi and len({p['name'] for p in pts}) > 1) else (
             MODE_LABELS[d["obs"]] if use_multi else d["name"]
         )
-        text = f"{tag}\n{d['pct']:.1f}% · {fmt_sec(d['sec']*1000)} s"
-        est_w = min(0.40, max(0.16, len(tag) * (0.016 if width_in < 4.5 else 0.010)))
-        est_h = 0.14 if width_in < 4.5 else 0.12
-        cands = [
-            (8, 5, "left", "bottom", 0.030, 0.035),
-            (8, -14, "left", "top", 0.030, -0.045 - est_h),
-            (0, 11, "center", "bottom", -est_w / 2, 0.055),
-            (0, -16, "center", "top", -est_w / 2, -0.055 - est_h),
-            (-8, 5, "right", "bottom", -0.030 - est_w, 0.035),
-            (-8, -14, "right", "top", -0.030 - est_w, -0.045 - est_h),
-            (18, -22, "left", "top", 0.08, -0.11 - est_h),
-            (18, 16, "left", "bottom", 0.08, 0.10),
-            (26, -38, "left", "top", 0.11, -0.20 - est_h),
-            (-18, 16, "right", "bottom", -0.08 - est_w, 0.10),
-        ]
-        chosen = cands[0]
-        chosen_rect = (nx + chosen[4], ny + chosen[5], nx + chosen[4] + est_w, ny + chosen[5] + est_h)
+        sub_txt = f"{d['pct']:.1f}% · {fmt_sec(d['sec']*1000)} s"
+        text = f"{tag}\n{sub_txt}"
+        max_chars = max(len(tag), len(sub_txt))
+        est_w = (max_chars * fontsize * 0.62 + 8.0) / ax_w_pt
+        est_h = (fontsize * 2.75 + 5.0) / ax_h_pt
+
+        def _cand_rect(dx_pt: float, dy_pt: float, ha: str, va: str) -> tuple[float, float, float, float]:
+            cx = nx + dx_pt / ax_w_pt
+            cy = ny + dy_pt / ax_h_pt
+            rx1 = cx if ha == "left" else (cx - est_w if ha == "right" else cx - est_w / 2.0)
+            ry1 = cy if va == "bottom" else (cy - est_h if va == "top" else cy - est_h / 2.0)
+            return (rx1, ry1, rx1 + est_w, ry1 + est_h)
+
+        chosen = cand_pts[0]
+        chosen_rect = _cand_rect(*chosen)
         found = False
-        for cand in cands:
-            rx1 = nx + cand[4]
-            ry1 = ny + cand[5]
-            rect = (rx1, ry1, rx1 + est_w, ry1 + est_h)
-            if 0.01 <= rect[0] and rect[2] <= 0.99 and 0.02 <= rect[1] and rect[3] <= 0.95:
+        pad_x = 3.0 / ax_w_pt
+        pad_y = 2.5 / ax_h_pt
+        for cand in cand_pts:
+            rect = _cand_rect(*cand)
+            if 0.01 <= rect[0] and rect[2] <= 0.99 and 0.02 <= rect[1] and rect[3] <= 0.97:
                 if not any(_overlaps(rect, p) for p in placed):
                     chosen = cand
                     chosen_rect = rect
                     found = True
                     break
         if not found:
-            # Pick candidate with minimum overlap area inside axes bounds
-            def _pen(cand: tuple[Any, ...]) -> float:
-                rx1, ry1 = nx + cand[4], ny + cand[5]
-                r = (rx1, ry1, rx1 + est_w, ry1 + est_h)
-                oob = max(0.0, 0.01 - r[0]) + max(0.0, r[2] - 0.99) + max(0.0, 0.02 - r[1]) + max(0.0, r[3] - 0.95)
+            if not is_must:
+                continue
+            def _pen(cand: tuple[float, float, str, str]) -> float:
+                r = _cand_rect(*cand)
+                oob = max(0.0, 0.01 - r[0]) + max(0.0, r[2] - 0.99) + max(0.0, 0.02 - r[1]) + max(0.0, r[3] - 0.97)
                 ov = sum(
                     max(0.0, min(r[2], p[2]) - max(r[0], p[0])) * max(0.0, min(r[3], p[3]) - max(r[1], p[1]))
                     for p in placed
                 )
-                return oob * 10.0 + ov
-            chosen = min(cands, key=_pen)
-            chosen_rect = (nx + chosen[4], ny + chosen[5], nx + chosen[4] + est_w, ny + chosen[5] + est_h)
-        placed.append(chosen_rect)
-        need_leader = math.hypot(chosen[0], chosen[1]) > 22
+                return oob * 10.0 + ov * 8.0 + math.hypot(cand[0], cand[1]) * 1e-4
+            chosen = min(cand_pts, key=_pen)
+            chosen_rect = _cand_rect(*chosen)
+        placed.append((chosen_rect[0] - pad_x, chosen_rect[1] - pad_y, chosen_rect[2] + pad_x, chosen_rect[3] + pad_y))
+        placed_labels += 1
+        need_leader = math.hypot(chosen[0], chosen[1]) > 15
         ax.annotate(
             text,
             xy=(d["sec"], d["pct"]),
@@ -494,28 +619,28 @@ def plot_pareto(
             textcoords="offset points",
             ha=chosen[2],
             va=chosen[3],
-            fontsize=6.4 if width_in < 4.5 else 7.2,
-            fontweight="bold" if d["is_user"] else "medium",
-            color="#0f172a",
-            arrowprops=dict(arrowstyle="-", color="#94a3b8", lw=0.6, shrinkA=2, shrinkB=4) if need_leader else None,
-            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.82),
-            zorder=5,
+            fontsize=fontsize,
+            fontweight="semibold" if (d["is_user"] or (dense_single and id(d) in frontier_ids)) else "normal",
+            color=USER_COLOR if d["is_user"] else INK_DARK,
+            arrowprops=dict(arrowstyle="-", color="#CBD5E1", lw=0.65, shrinkA=2, shrinkB=4) if need_leader else None,
+            bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.88),
+            zorder=7,
         )
 
     ax.text(
-        0.025, 0.94, "↖ Higher success, faster",
+        0.022, 0.945, "↖ Higher success · faster",
         transform=ax.transAxes, ha="left", va="top",
-        fontsize=6.6 if width_in < 4.5 else 7.4,
-        fontweight="bold", color="#0f766e",
+        fontsize=6.5 if width_in < 4.5 else 7.3,
+        fontweight="semibold", color=FRONTIER_COLOR,
     )
     ax.set_xlabel("Median Planning Wall Time (s, log scale)")
     ax.set_ylabel(METRIC_LABELS.get(metric, metric))
-    subtitle = "All 3 Observation Inputs" if use_multi else MODE_LABELS[mode]
-    ax.set_title(f"{TRACK_LABELS[track]} — {subtitle}", pad=6)
+    subtitle = "All Observation Inputs" if use_multi else MODE_LABELS[mode]
+    set_clean_title(ax, f"{TRACK_LABELS[track]} · {subtitle}", show_title=show_title, pad=8)
     if use_multi or len(pts) > 1:
         handles, labels = ax.get_legend_handles_labels()
         if handles:
-            ax.legend(frameon=True, facecolor="white", edgecolor="#e2e8f0", loc="upper right")
+            ax.legend(frameon=False, loc="upper right", handlelength=1.6, borderaxespad=0.5)
     fig.tight_layout()
     return save_figure(fig, out_stem, formats)
 
@@ -527,6 +652,7 @@ def plot_failure_buckets(
     width_in: float,
     track: str,
     mode: str,
+    show_title: bool = True,
     out_stem: Path,
     formats: list[str],
 ) -> list[Path]:
@@ -535,9 +661,10 @@ def plot_failure_buckets(
         return []
 
     n_rows = len(valid)
-    height_in = max(1.85, 0.95 + 0.42 * n_rows)
+    height_in = max(2.05, 1.15 + 0.42 * n_rows)
     fig, ax = plt.subplots(figsize=(width_in, height_in))
     style_axes(ax)
+    ax.grid(True, axis="x", linestyle="-", color=GRID_COLOR, linewidth=0.55)
 
     y_pos = np.arange(n_rows)[::-1]
     labels = [short_method_name(e["meta"]["method_name"]) for e in valid]
@@ -548,26 +675,28 @@ def plot_failure_buckets(
             100.0 * float(e["summary"]["failure_buckets"].get(b_key, 0)) / max(float(e["summary"].get("n", 52)), 1.0)
             for e in valid
         ])
-        ax.barh(y_pos, vals, left=left, height=0.58, color=b_color, edgecolor="white", linewidth=0.5, label=b_label)
+        ax.barh(y_pos, vals, left=left, height=0.52, color=b_color, edgecolor="white", linewidth=0.8, label=b_label)
+        txt_col = INK_DARK if b_key in LIGHT_BUCKETS else "white"
         for i, v in enumerate(vals):
             if v >= (10.5 if width_in < 4.5 else 7.5):
                 ax.text(
                     left[i] + v / 2.0, y_pos[i], f"{v:.0f}%",
-                    ha="center", va="center", color="white",
-                    fontsize=6.4 if width_in < 4.5 else 7.0, fontweight="bold",
+                    ha="center", va="center", color=txt_col,
+                    fontsize=6.3 if width_in < 4.5 else 6.9, fontweight="semibold",
                 )
         left += vals
 
     ax.set_yticks(y_pos)
-    ax.set_yticklabels(labels)
+    ax.set_yticklabels(labels, color=INK_DARK)
+    ax.tick_params(axis="y", length=0, pad=5)
     ax.set_xlim(0, 100)
     ax.set_xlabel("Share of 52 Fixed Tasks (%)")
-    ax.set_title(f"7-Bucket Failure Attribution — {TRACK_LABELS[track]} · {MODE_LABELS[mode]}", pad=34 if width_in >= 5.2 else 44)
-    ax.grid(True, axis="x", linestyle="--")
+    set_clean_title(ax, f"Failure Attribution · {MODE_LABELS[mode]}", show_title=show_title, pad=8)
+    # Place frameless legend cleanly below the x-axis so title and legend can NEVER collide
     ax.legend(
-        loc="lower center", bbox_to_anchor=(0.5, 1.02),
-        ncol=4 if width_in >= 5.2 else 2,
-        frameon=False, handlelength=1.0, columnspacing=0.9,
+        loc="upper center", bbox_to_anchor=(0.5, -0.25 if width_in >= 4.8 else -0.29),
+        ncol=4 if width_in >= 4.8 else 2,
+        frameon=False, handlelength=1.0, handleheight=0.8, columnspacing=1.1,
     )
     fig.tight_layout()
     return save_figure(fig, out_stem, formats)
@@ -580,6 +709,7 @@ def plot_categories(
     width_in: float,
     track: str,
     mode: str,
+    show_title: bool = True,
     out_stem: Path,
     formats: list[str],
 ) -> list[Path]:
@@ -589,40 +719,50 @@ def plot_categories(
     palette = STYLE_PRESETS[style]["palette"]
     n_m = len(valid)
     x = np.arange(len(CATEGORIES))
-    bar_w = min(0.24, 0.78 / max(n_m, 1))
-    height_in = max(2.25, width_in * (0.58 if width_in < 4.5 else 0.40))
+    bar_w = min(0.22, 0.74 / max(n_m, 1))
+    height_in = max(2.25, width_in * (0.60 if width_in < 4.5 else 0.40))
     fig, ax = plt.subplots(figsize=(width_in, height_in))
     style_axes(ax)
-    ax.grid(True, axis="y", linestyle="--")
+    ax.grid(True, axis="y", linestyle="-", color=GRID_COLOR, linewidth=0.55)
 
+    max_top = 0.0
     for idx, e in enumerate(valid):
         col = assign_color(e, palette, idx)
         offset = (idx - (n_m - 1) / 2.0) * bar_w
         cats = e["summary"]["categories"]
         off_vals = [float(cats[cid]["official"]["pct"]) for cid, _ in CATEGORIES]
         scf_vals = [float(cats[cid]["strict_cf"]["pct"]) for cid, _ in CATEGORIES]
-        # Background translucent hatched bar = Fetch (z&x); Foreground solid = StrictCF
+        max_top = max(max_top, max(off_vals, default=0.0), max(scf_vals, default=0.0))
+        # Soft tinted upper bar = Fetch (z&x) collision-tainted ceiling; solid base = StrictCF zero-collision
         ax.bar(
-            x + offset, off_vals, width=bar_w * 0.92,
-            facecolor="none", edgecolor=col, hatch="///", linewidth=0.75, alpha=0.55, zorder=2,
+            x + offset, off_vals, width=bar_w * 0.86,
+            facecolor=mcolors.to_rgba(col, 0.18),
+            edgecolor=mcolors.to_rgba(col, 0.72),
+            linewidth=0.75, zorder=2,
         )
         ax.bar(
-            x + offset, scf_vals, width=bar_w * 0.92,
-            color=col, edgecolor="white", linewidth=0.5,
+            x + offset, scf_vals, width=bar_w * 0.86,
+            color=col, edgecolor="white", linewidth=0.55, alpha=0.95,
             label=short_method_name(e["meta"]["method_name"]), zorder=3,
         )
 
     ax.set_xticks(x)
-    ax.set_xticklabels([lbl for _, lbl in CATEGORIES])
-    ax.set_ylim(0, 105)
+    ax.set_xticklabels([lbl for _, lbl in CATEGORIES], color=INK_DARK)
+    y_top = min(105.0, max(50.0, math.ceil((max_top + 16.0) / 10.0) * 10.0))
+    ax.set_ylim(0, y_top)
     ax.set_ylabel("Success Rate (%)")
-    ax.set_title(
-        f"Geometry Breakdown — {MODE_LABELS[mode]} (Solid: StrictCF · Hatched: Fetch z&x)",
-        pad=6,
+    set_clean_title(ax, f"Geometry Breakdown · {MODE_LABELS[mode]}", show_title=show_title, pad=8)
+
+    # Subtle key inside top-right explaining nested fill without cluttering the title
+    ax.text(
+        0.99, 0.96, "Solid: StrictCF  ·  Tinted: Fetch (z&x)",
+        transform=ax.transAxes, ha="right", va="top",
+        fontsize=6.3 if width_in < 4.5 else 7.0, color=INK_SUBTLE,
     )
     ax.legend(
-        frameon=True, facecolor="white", edgecolor="#e2e8f0",
-        ncol=min(n_m, 3 if width_in >= 5.2 else 2), loc="upper right",
+        loc="upper center", bbox_to_anchor=(0.5, -0.21 if width_in >= 4.8 else -0.25),
+        ncol=min(n_m, 4 if width_in >= 5.2 else 2),
+        frameon=False, handlelength=1.1, columnspacing=1.1,
     )
     fig.tight_layout()
     return save_figure(fig, out_stem, formats)
@@ -635,6 +775,7 @@ def plot_modality_gap(
     width_in: float,
     track: str,
     metric: str,
+    show_title: bool = True,
     out_stem: Path,
     formats: list[str],
 ) -> list[Path]:
@@ -654,10 +795,10 @@ def plot_modality_gap(
     )
     x = np.arange(len(methods))
     bar_w = 0.24
-    height_in = max(2.25, width_in * (0.58 if width_in < 4.5 else 0.42))
+    height_in = max(2.20, width_in * (0.58 if width_in < 4.5 else 0.40))
     fig, ax = plt.subplots(figsize=(width_in, height_in))
     style_axes(ax)
-    ax.grid(True, axis="y", linestyle="--")
+    ax.grid(True, axis="y", linestyle="-", color=GRID_COLOR, linewidth=0.55)
 
     max_v = 0.0
     for mi, obs in enumerate(MODES):
@@ -665,25 +806,25 @@ def plot_modality_gap(
         max_v = max(max_v, max(vals, default=0.0))
         offset = (mi - 1.0) * bar_w
         bars = ax.bar(
-            x + offset, vals, width=bar_w * 0.92,
-            color=MODE_STYLE[obs][0], edgecolor="white", linewidth=0.5,
+            x + offset, vals, width=bar_w * 0.85,
+            color=MODE_STYLE[obs][0], edgecolor="white", linewidth=0.5, alpha=0.95,
             label=MODE_LABELS[obs], zorder=3,
         )
         for rect, v in zip(bars, vals):
             if v > 0:
                 ax.text(
-                    rect.get_x() + rect.get_width() / 2.0, v + 1.1, f"{v:.1f}%",
+                    rect.get_x() + rect.get_width() / 2.0, v + 0.9, f"{v:.1f}%",
                     ha="center", va="bottom",
                     fontsize=6.0 if width_in < 4.5 else 6.8,
-                    color="#1e293b",
+                    color=INK_MUTED,
                 )
 
     ax.set_xticks(x)
-    ax.set_xticklabels(methods, rotation=10 if len(methods) > 3 and width_in < 5.0 else 0)
-    ax.set_ylim(0, min(100.0, max(25.0, math.ceil((max_v + 10.0) / 10.0) * 10.0)))
+    ax.set_xticklabels(methods, rotation=10 if len(methods) > 3 and width_in < 5.0 else 0, color=INK_DARK)
+    ax.set_ylim(0, min(100.0, max(25.0, math.ceil((max_v + 12.0) / 10.0) * 10.0)))
     ax.set_ylabel(METRIC_LABELS.get(metric, metric))
-    ax.set_title(f"Observation Modality Gap — {TRACK_LABELS[track]}", pad=6)
-    ax.legend(frameon=True, facecolor="white", edgecolor="#e2e8f0", ncol=3, loc="upper right")
+    set_clean_title(ax, f"Observation Modality Gap · {TRACK_LABELS[track]}", show_title=show_title, pad=8)
+    ax.legend(frameon=False, ncol=3, loc="upper right", handlelength=1.1, columnspacing=1.2)
     fig.tight_layout()
     return save_figure(fig, out_stem, formats)
 
@@ -695,52 +836,158 @@ def plot_timing(
     width_in: float,
     track: str,
     mode: str,
+    show_title: bool = True,
     out_stem: Path,
     formats: list[str],
 ) -> list[Path]:
-    """Plot additive mean per-task phase breakdown (s) with total mean & median readout."""
+    """Twin-panel latency figure: 100% phase composition + log-scale mean/median wall-clock lollipop."""
     valid = [e for e in sort_entries(entries) if (e["summary"].get("timing_breakdown_ms") or {}).get("total_wall_med_ms")]
     if not valid:
         return []
     n_rows = len(valid)
-    height_in = max(1.85, 0.95 + 0.44 * n_rows)
-    fig, ax = plt.subplots(figsize=(width_in, height_in))
-    style_axes(ax)
-    ax.grid(True, axis="x", linestyle="--")
-
     y_pos = np.arange(n_rows)[::-1]
     labels = [short_method_name(e["meta"]["method_name"]) for e in valid]
-    left = np.zeros(n_rows, dtype=np.float64)
-
-    # Use exact additive mean phase time (phase_totals_ms / n) when available; fall back to phase medians
     has_totals = all(isinstance(e.get("phase_totals_ms"), dict) for e in valid)
-    for p_key, p_label, p_color in TIMING_PHASES:
+
+    phase_secs: dict[str, np.ndarray] = {}
+    for p_key, _, _ in TIMING_PHASES:
         if has_totals:
-            vals = np.array([
+            phase_secs[p_key] = np.array([
                 float(e["phase_totals_ms"].get(p_key, 0.0)) / max(float(e["summary"].get("n", 52)), 1.0) / 1000.0
                 for e in valid
             ])
         else:
-            vals = np.array([float(e["summary"]["timing_breakdown_ms"].get(f"{p_key}_med_ms", 0.0)) / 1000.0 for e in valid])
-        ax.barh(y_pos, vals, left=left, height=0.56, color=p_color, edgecolor="white", linewidth=0.5, label=p_label)
-        left += vals
+            phase_secs[p_key] = np.array([
+                float(e["summary"]["timing_breakdown_ms"].get(f"{p_key}_med_ms", 0.0)) / 1000.0
+                for e in valid
+            ])
+    mean_s = sum(phase_secs.values())
+    med_s = np.array([float(e["summary"]["timing_breakdown_ms"]["total_wall_med_ms"]) / 1000.0 for e in valid])
+    denom_s = np.maximum(mean_s, 1e-9)
 
-    max_x = float(np.max(left)) if len(left) else 1.0
-    for i, e in enumerate(valid):
-        med_ms = float(e["summary"]["timing_breakdown_ms"]["total_wall_med_ms"])
-        txt = f"{fmt_sec(left[i] * 1000)} s (med {fmt_sec(med_ms)} s)" if has_totals else f"{fmt_sec(med_ms)} s"
-        ax.text(
-            left[i] + max_x * 0.018, y_pos[i], txt,
-            ha="left", va="center", fontsize=6.4 if width_in < 4.5 else 7.1, fontweight="bold", color="#0f172a",
+    height_in = max(2.05, 1.15 + 0.42 * n_rows)
+
+    if width_in < 4.8:
+        # Compact single-column layout: 100% phase share bar + crisp right-aligned mean (med) column
+        fig, ax = plt.subplots(figsize=(width_in, height_in))
+        style_axes(ax)
+        ax.grid(True, axis="x", linestyle="-", color=GRID_COLOR, linewidth=0.55)
+        left = np.zeros(n_rows, dtype=np.float64)
+        for p_key, p_label, p_color in TIMING_PHASES:
+            pcts = 100.0 * phase_secs[p_key] / denom_s
+            ax.barh(y_pos, pcts, left=left, height=0.52, color=p_color, edgecolor="white", linewidth=0.75, label=p_label)
+            for i, v in enumerate(pcts):
+                if v >= 16.0:
+                    ax.text(
+                        left[i] + v / 2.0, y_pos[i], f"{v:.0f}%",
+                        ha="center", va="center", color="white", fontsize=6.1, fontweight="semibold",
+                    )
+            left += pcts
+        for i in range(n_rows):
+            txt = f"{fmt_sec(mean_s[i]*1000)}s ({fmt_sec(med_s[i]*1000)})" if has_totals else f"{fmt_sec(med_s[i]*1000)}s"
+            ax.text(103.5, y_pos[i], txt, ha="left", va="center", fontsize=6.2, fontweight="semibold", color=INK_DARK)
+        ax.set_yticks(y_pos)
+        ax.set_yticklabels(labels, color=INK_DARK)
+        ax.tick_params(axis="y", length=0, pad=4)
+        ax.set_xlim(0, 148)
+        ax.spines["bottom"].set_bounds(0, 100)
+        ax.set_xticks([0, 25, 50, 75, 100])
+        ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+        ax.set_xlabel("Phase Share (%) · Right: Mean (Med)")
+        set_clean_title(ax, f"Timing Breakdown · {MODE_LABELS[mode]}", show_title=show_title, pad=8)
+        ax.legend(
+            loc="upper center", bbox_to_anchor=(0.45, -0.27),
+            ncol=3, frameon=False, handlelength=1.0, columnspacing=0.9,
+        )
+        fig.tight_layout()
+        return save_figure(fig, out_stem, formats)
+
+    # Double-column / AI layout: twin panel (Left: 100% phase share; Right: log-scale mean & median lollipop)
+    fig, (ax_sh, ax_tm) = plt.subplots(
+        1, 2, figsize=(width_in, height_in), sharey=True,
+        gridspec_kw={"width_ratios": [1.18, 1.0], "wspace": 0.10},
+    )
+    style_axes(ax_sh)
+    style_axes(ax_tm)
+    ax_sh.grid(True, axis="x", linestyle="-", color=GRID_COLOR, linewidth=0.55)
+    ax_tm.grid(True, axis="x", linestyle="-", color=GRID_COLOR, linewidth=0.55)
+
+    # Left panel: 100% normalized phase composition
+    left = np.zeros(n_rows, dtype=np.float64)
+    for p_key, p_label, p_color in TIMING_PHASES:
+        pcts = 100.0 * phase_secs[p_key] / denom_s
+        ax_sh.barh(y_pos, pcts, left=left, height=0.50, color=p_color, edgecolor="white", linewidth=0.8, label=p_label)
+        for i, v in enumerate(pcts):
+            if v >= 13.0:
+                ax_sh.text(
+                    left[i] + v / 2.0, y_pos[i], f"{v:.0f}%",
+                    ha="center", va="center", color="white", fontsize=6.7, fontweight="semibold",
+                )
+        left += pcts
+
+    ax_sh.set_yticks(y_pos)
+    ax_sh.set_yticklabels(labels, color=INK_DARK)
+    ax_sh.tick_params(axis="y", length=0, pad=5)
+    ax_sh.set_xlim(0, 100)
+    ax_sh.set_xticks([0, 25, 50, 75, 100])
+    ax_sh.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+    ax_sh.set_xlabel("Phase Composition (%)")
+    set_clean_title(ax_sh, f"Phase Share · {MODE_LABELS[mode]}", show_title=show_title, pad=8)
+    ax_sh.legend(
+        loc="upper center", bbox_to_anchor=(0.5, -0.25),
+        ncol=3, frameon=False, handlelength=1.0, columnspacing=1.0,
+    )
+
+    # Right panel: log-scale mean + median horizontal lollipop (zero long-tail whitespace desert)
+    ax_tm.set_xscale("log")
+    all_t = np.concatenate([mean_s, med_s])
+    min_t = max(0.05, float(np.min(all_t)))
+    max_t = max(min_t * 2.0, float(np.max(all_t)))
+    x_lo = 10 ** (math.floor(math.log10(min_t) * 2.0) / 2.0 - 0.12)
+    x_lo = min(x_lo, min_t * 0.55)
+    x_hi = max_t * (5.2 if has_totals else 2.8)
+    ax_tm.set_xlim(x_lo, x_hi)
+
+    for i in range(n_rows):
+        hi_v = max(float(mean_s[i]), float(med_s[i])) if has_totals else float(med_s[i])
+        ax_tm.hlines(y_pos[i], x_lo, hi_v, color="#CBD5E1", linewidth=2.0, zorder=2)
+        if has_totals:
+            ax_tm.scatter(
+                [mean_s[i]], [y_pos[i]], s=38, color=FRONTIER_COLOR, edgecolors="white",
+                linewidths=0.8, zorder=4, label="Mean" if i == 0 else None,
+            )
+            ax_tm.scatter(
+                [med_s[i]], [y_pos[i]], s=24, color="#C86D3B", marker="D", edgecolors="white",
+                linewidths=0.6, zorder=5, label="Median" if i == 0 else None,
+            )
+            txt = f"{fmt_sec(mean_s[i]*1000)} s (med {fmt_sec(med_s[i]*1000)} s)"
+        else:
+            ax_tm.scatter(
+                [med_s[i]], [y_pos[i]], s=38, color=FRONTIER_COLOR, edgecolors="white",
+                linewidths=0.8, zorder=4, label="Median" if i == 0 else None,
+            )
+            txt = f"{fmt_sec(med_s[i]*1000)} s"
+        ax_tm.text(
+            hi_v * 1.18, y_pos[i], txt,
+            ha="left", va="center", fontsize=6.8, fontweight="semibold", color=INK_DARK,
         )
 
-    ax.set_yticks(y_pos)
-    ax.set_yticklabels(labels)
-    ax.set_xlim(0, max_x * (1.42 if has_totals else 1.24))
-    ax.set_xlabel("Mean Phase Time per Task over 52 Tasks (s)" if has_totals else "Median Phase Time per Task (s)")
-    ax.set_title(f"Wall-Clock Phase Breakdown — {TRACK_LABELS[track]} · {MODE_LABELS[mode]}", pad=24)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=3, frameon=False, handlelength=1.1)
-    fig.tight_layout()
+    cand_t = [0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0]
+    t_ticks = [tk for tk in cand_t if x_lo * 1.02 <= tk <= x_hi * 0.92]
+    if len(t_ticks) > 5:
+        t_ticks = [tk for tk in [0.1, 0.5, 1.0, 5.0, 10.0, 50.0] if x_lo * 1.02 <= tk <= x_hi * 0.92]
+    if t_ticks:
+        ax_tm.xaxis.set_major_locator(FixedLocator(t_ticks))
+        ax_tm.xaxis.set_major_formatter(FixedFormatter([f"{tk:g} s" for tk in t_ticks]))
+    ax_tm.minorticks_off()
+    ax_tm.tick_params(axis="y", length=0)
+    ax_tm.set_xlabel("Wall Time per Task (s, log scale)")
+    set_clean_title(ax_tm, "Latency (Mean & Median)", show_title=show_title, pad=8)
+    ax_tm.legend(
+        loc="upper center", bbox_to_anchor=(0.5, -0.25),
+        ncol=2, frameon=False, handlelength=1.0, columnspacing=1.1,
+    )
+    fig.subplots_adjust(bottom=0.26)
     return save_figure(fig, out_stem, formats)
 
 
@@ -849,6 +1096,8 @@ def main(argv: list[str] | None = None) -> int:
         default=["all"],
     )
     parser.add_argument("--compare-modes", action="store_true", help="Plot all 3 modalities together on Pareto figure")
+    parser.add_argument("--label-mode", choices=("smart", "all"), default="smart", help="Pareto label density: smart (frontier + non-overlapping) or all")
+    parser.add_argument("--no-title", action="store_true", help="Omit internal figure titles (for LaTeX \\caption{} use)")
     parser.add_argument("--add-run", type=Path, action="append", default=[], help="Overlay local run directory (repeatable)")
     parser.add_argument("--add-label", action="append", default=[], help="Display label for each --add-run")
     parser.add_argument("--add-mode", action="append", default=[], help="Optional mode override for each --add-run")
@@ -875,35 +1124,37 @@ def main(argv: list[str] | None = None) -> int:
     figs = {"pareto", "failure_buckets", "categories", "modality_gap", "timing"} if "all" in args.figures else set(args.figures)
     prefix = f"{args.style}_{args.track}_{args.mode.replace('-', '_')}"
 
+    show_title = not args.no_title
     written: list[Path] = []
     if "pareto" in figs:
         written.extend(plot_pareto(
             slice_entries, all_mode_entries=all_entries, style=args.style, width_in=width_in,
             track=args.track, mode=args.mode, metric=args.metric, compare_modes=args.compare_modes,
+            label_mode=args.label_mode, show_title=show_title,
             out_stem=args.out_dir / f"{prefix}_pareto", formats=args.formats,
         ))
     if "failure_buckets" in figs:
         written.extend(plot_failure_buckets(
             slice_entries, style=args.style, width_in=width_in,
-            track=args.track, mode=args.mode,
+            track=args.track, mode=args.mode, show_title=show_title,
             out_stem=args.out_dir / f"{prefix}_failure_buckets", formats=args.formats,
         ))
     if "categories" in figs:
         written.extend(plot_categories(
             slice_entries, style=args.style, width_in=width_in,
-            track=args.track, mode=args.mode,
+            track=args.track, mode=args.mode, show_title=show_title,
             out_stem=args.out_dir / f"{prefix}_categories", formats=args.formats,
         ))
     if "modality_gap" in figs:
         written.extend(plot_modality_gap(
             all_entries, style=args.style, width_in=width_in,
-            track=args.track, metric=args.metric,
+            track=args.track, metric=args.metric, show_title=show_title,
             out_stem=args.out_dir / f"{args.style}_{args.track}_modality_gap", formats=args.formats,
         ))
     if "timing" in figs:
         written.extend(plot_timing(
             slice_entries, style=args.style, width_in=width_in,
-            track=args.track, mode=args.mode,
+            track=args.track, mode=args.mode, show_title=show_title,
             out_stem=args.out_dir / f"{prefix}_timing", formats=args.formats,
         ))
     if args.latex:

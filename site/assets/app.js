@@ -128,14 +128,22 @@ const I18N = {
     btn_copy_latex: "Copy LaTeX",
     btn_copied_latex: "Copied LaTeX ✓",
     btn_export_svg: "Export SVG ↓",
+    btn_reset_zoom: "Reset zoom",
+    labels_smart: "Smart labels",
+    labels_all: "All labels",
     axis_strict: "StrictCF",
     axis_official: "Original Protocol (z&x&e)",
     axis_fetch: "Fetch (z&x)",
     scale_zoom: "Auto-zoom",
     pareto_frontier: "Pareto frontier",
+    legend_frontier: n => `Pareto frontier (${n})`,
+    legend_dominated: n => `Other methods (${n})`,
+    legend_hidden_labels: (shown, total) => `${shown}/${total} labeled · hover to spotlight · drag to zoom`,
+    legend_drag_hint: "Hover to spotlight · Drag box to zoom",
+    plot_zoomed_badge: "Zoomed · double-click to reset",
     gap_arrow_legend: "Exact-Mesh → Full-PC → Partial-PC",
-    plot_note: "Click any point to expand full 52-task diagnostics in the table above.",
-    plot_note_all: "Click any point to switch to its scene input and expand its 52-task diagnostics above.",
+    plot_note: "Click any point to inspect 52-task diagnostics above · Drag a box on the chart to zoom dense clusters.",
+    plot_note_all: "Click any point to switch to its scene input and inspect above · Hover highlights a method's 3-input trajectory · Drag to zoom.",
     plot_missing: n => ` ${n} result(s) lack plottable diagnostics or positive wall time.`,
     plot_empty: "No results with timing and success diagnostics for this selection yet.",
     plot_better: "↖ Higher success · Faster",
@@ -155,15 +163,15 @@ const I18N = {
     footer_title: "FetchBench++ Public Leaderboard · MIT License",
     categories: {on_table: "On table", in_drawer: "In drawer", on_shelf: "On shelf", in_basket: "In basket"},
     failure: {
-      success: ["Success", "#427854"],
-      physical_grasp_slip: ["Physical slip", "#be783f"],
-      retrieval_plan_fail: ["Retrieval plan fail", "#6977a0"],
-      retrieval_collision: ["Retrieval collision", "#b84449"],
-      approach_plan_fail: ["Approach plan fail", "#8376a1"],
-      approach_collision: ["Approach collision", "#d97d7f"],
-      start_invalid: ["Invalid start", "#77857c"],
+      success: ["Success", "#2F6F55"],
+      physical_grasp_slip: ["Physical slip", "#D69F58"],
+      approach_collision: ["Approach collision", "#DF8B86"],
+      retrieval_collision: ["Retrieval collision", "#B84349"],
+      approach_plan_fail: ["Approach plan fail", "#9FB2CC"],
+      retrieval_plan_fail: ["Retrieval plan fail", "#5B769E"],
+      start_invalid: ["Invalid start", "#D6DCE2"],
     },
-    timing: {build: ["Build", "#4f8e72"], ik: ["Online IK", "#8e9c53"], plan: ["Plan", "#385f96"]},
+    timing: {build: ["Build", "#3F7D69"], ik: ["Online IK", "#C9A255"], plan: ["Plan", "#3D5E82"]},
     drawer_failure: "Failure attribution",
     drawer_geom: "Geometry breakdown",
     drawer_cat: "Category",
@@ -353,14 +361,22 @@ const I18N = {
     btn_copy_latex: "复制 LaTeX 表格",
     btn_copied_latex: "已复制 LaTeX ✓",
     btn_export_svg: "导出矢量 SVG ↓",
+    btn_reset_zoom: "重置缩放",
+    labels_smart: "智能标注",
+    labels_all: "全部标注",
     axis_strict: "严格零碰 (StrictCF)",
     axis_official: "原论文协议 (z&x&e)",
     axis_fetch: "取出率 (z&x)",
     scale_zoom: "自适应缩放",
     pareto_frontier: "帕累托前沿",
+    legend_frontier: n => `帕累托前沿 (${n})`,
+    legend_dominated: n => `非前沿方法 (${n})`,
+    legend_hidden_labels: (shown, total) => `已标 ${shown}/${total} 个 · 悬停聚焦 · 拖拽框选放大`,
+    legend_drag_hint: "悬停聚焦 · 拖拽框选放大",
+    plot_zoomed_badge: "已局部缩放 · 双击重置",
     gap_arrow_legend: "Exact-Mesh → Full-PC → Partial-PC 退化轨迹",
-    plot_note: "点击任意节点即可自动展开上方表格中对应的 52 题完整诊断详情。",
-    plot_note_all: "点击任意节点可自动切换至对应观测模态并展开其 52 题诊断详情。",
+    plot_note: "点击节点展开上方 52 题详情 · 鼠标在图内拖拽框选可放大密集区域，双击重置。",
+    plot_note_all: "点击节点切换模态并展开详情 · 悬停高亮同方法三模态轨迹 · 拖拽框选可放大密集区域。",
     plot_missing: n => ` 另有 ${n} 条记录缺少可绘制耗时或诊断字段。`,
     plot_empty: "当前筛选条件下暂无可绘制的耗时与成功率数据。",
     plot_better: "↖ 成功率更高 · 速度更快",
@@ -380,15 +396,15 @@ const I18N = {
     footer_title: "FetchBench++ 公开排行榜 · MIT 开源协议",
     categories: {on_table: "桌面 (On table)", in_drawer: "抽屉 (In drawer)", on_shelf: "书架 (On shelf)", in_basket: "篮筐 (In basket)"},
     failure: {
-      success: ["成功", "#427854"],
-      physical_grasp_slip: ["物理滑脱", "#be783f"],
-      retrieval_plan_fail: ["回撤规划失败", "#6977a0"],
-      retrieval_collision: ["回撤碰撞", "#b84449"],
-      approach_plan_fail: ["接近规划失败", "#8376a1"],
-      approach_collision: ["接近碰撞", "#d97d7f"],
-      start_invalid: ["起点无效", "#77857c"],
+      success: ["成功", "#2F6F55"],
+      physical_grasp_slip: ["物理滑脱", "#D69F58"],
+      approach_collision: ["接近碰撞", "#DF8B86"],
+      retrieval_collision: ["回撤碰撞", "#B84349"],
+      approach_plan_fail: ["接近规划失败", "#9FB2CC"],
+      retrieval_plan_fail: ["回撤规划失败", "#5B769E"],
+      start_invalid: ["起点无效", "#D6DCE2"],
     },
-    timing: {build: ["构图", "#4f8e72"], ik: ["在线 IK", "#8e9c53"], plan: ["规划", "#385f96"]},
+    timing: {build: ["构图", "#3F7D69"], ik: ["在线 IK", "#C9A255"], plan: ["规划", "#3D5E82"]},
     drawer_failure: "失败归因（7 桶）",
     drawer_geom: "场景几何分布",
     drawer_cat: "场景类别",
@@ -488,7 +504,7 @@ const I18N = {
 };
 
 function readInitialParams() {
-  let lang = "en", track = "joint_grasp_motion", mode = null, scope = "current";
+  let lang = "en", track = "joint_grasp_motion", mode = null, scope = "current", labels = "smart";
   try {
     const q = new URLSearchParams(location.search);
     const ql = q.get("lang");
@@ -503,8 +519,10 @@ function readInitialParams() {
     if (MODES.includes(qm)) mode = qm;
     const qs = q.get("scope");
     if (qs === "all" || qs === "current") scope = qs;
+    const qlab = q.get("labels");
+    if (qlab === "smart" || qlab === "all") labels = qlab;
   } catch {}
-  return { lang, track, mode, scope };
+  return { lang, track, mode, scope, labels };
 }
 
 const initP = readInitialParams();
@@ -517,6 +535,8 @@ const state = {
   axis: "strict_cf_success",
   scale: "zoom",
   scope: initP.scope,
+  labels: initP.labels,
+  zoom: null,
   expanded: null,
   modes: { ...TRACK_MODE, ...(initP.mode ? { [initP.track]: initP.mode } : {}) },
   showcaseKey: "",
@@ -536,17 +556,18 @@ function syncUrl() {
   } catch {}
 }
 
-const PALETTE = ["#4f46e5", "#0d9488", "#2563eb", "#d97706", "#7c3aed", "#0891b2", "#db2777", "#65a30d", "#ea580c"];
-const MODE_COLORS = { "partial-pc": "#0284c7", "full-pc": "#4f46e5", "exact-mesh": "#0f766e" };
+const PALETTE = ["#2B5B84", "#2E7D6F", "#C86D3B", "#7B618C", "#B88A2E", "#4E7FA8", "#5E7C6B", "#A85460"];
+const FRONTIER_COLOR = "#1D5B53";
+const MODE_COLORS = { "exact-mesh": "#1D5B53", "full-pc": "#4E7FA8", "partial-pc": "#C86D3B" };
 
 function methodColor(name) {
   const n = name.toLowerCase();
-  if (n.includes("ompl")) return "#4f46e5";
-  if (n.includes("graspgen")) return "#7c3aed";
-  if (n.includes("1451")) return "#0d9488";
-  if (n.includes("61-sph") || n.includes("61 sph")) return "#d97706";
-  if (n.includes("curobo")) return "#059669";
-  if (n.includes("vamp")) return "#2563eb";
+  if (n.includes("ompl")) return "#2B5B84";
+  if (n.includes("graspgen")) return "#7B618C";
+  if (n.includes("1451")) return "#2E7D6F";
+  if (n.includes("61-sph") || n.includes("61 sph")) return "#C86D3B";
+  if (n.includes("curobo")) return "#2E7D6F";
+  if (n.includes("vamp")) return "#B88A2E";
   let hash = 0;
   for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
   return PALETTE[hash % PALETTE.length];
@@ -618,6 +639,15 @@ function syncTabButtons() {
   }
   for (const button of document.querySelectorAll("[data-scope]")) {
     button.setAttribute("aria-pressed", String(button.dataset.scope === state.scope));
+  }
+  for (const button of document.querySelectorAll("[data-labels]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.labels === state.labels));
+  }
+  for (const button of document.querySelectorAll("[data-axis]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.axis === state.axis));
+  }
+  for (const button of document.querySelectorAll("[data-scale]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.scale === state.scale));
   }
 }
 
@@ -1033,11 +1063,172 @@ function showTooltip(dot, cx, cy, svgW, svgH, color) {
   tt.style.top = `${top}px`;
 }
 
+function compactMethodName(name, maxLen = 22) {
+  if (!name || name.length <= maxLen) return name;
+  return `${name.slice(0, maxLen - 1).trimEnd()}…`;
+}
+
+function buildXTicks(logLo, logHi, compact, xFn, box) {
+  const major = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 60000];
+  const fine = [5, 10, 15, 20, 25, 30, 40, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500,
+    600, 750, 1000, 1250, 1500, 2000, 2500, 3000, 4000, 5000, 7500, 10000, 15000, 20000, 30000, 45000, 60000, 90000];
+  const maxTicks = compact ? 5 : 8;
+  const minPxGap = compact ? 54 : 66;
+  const inRange = (arr) => arr.filter(t => Math.log10(t) >= logLo - 0.005 && Math.log10(t) <= logHi + 0.005);
+  let ticks = inRange(fine);
+  if (ticks.length > maxTicks) {
+    const maj = inRange(major);
+    if (maj.length >= 2) ticks = maj;
+  }
+  if (ticks.length < 2) {
+    const loMs = 10 ** logLo;
+    const hiMs = 10 ** logHi;
+    const count = compact ? 3 : 4;
+    ticks = [];
+    for (let i = 1; i <= count; i++) {
+      const val = loMs + ((hiMs - loMs) * i) / (count + 1);
+      ticks.push(Number(val.toPrecision(3)));
+    }
+  }
+  const thinned = [];
+  let lastPx = -Infinity;
+  for (const tick of ticks) {
+    const px = xFn(tick);
+    if (px < box.left - 2 || px > box.right + 2) continue;
+    if (px - lastPx >= minPxGap) {
+      thinned.push(tick);
+      lastPx = px;
+    }
+  }
+  return thinned.length ? thinned : ticks;
+}
+
+function buildYTicks(yMin, yMax) {
+  const span = Math.max(0.5, yMax - yMin);
+  const steps = [0.5, 1, 2, 2.5, 5, 10, 20, 25];
+  const step = steps.find(s => span / s <= 6.2) || 25;
+  const start = Math.ceil((yMin - 1e-6) / step) * step;
+  const ticks = [];
+  for (let v = start; v <= yMax + 1e-6; v += step) {
+    ticks.push(Number(v.toFixed(2)));
+  }
+  if (ticks.length < 2) return [Number(yMin.toFixed(1)), Number(yMax.toFixed(1))];
+  return ticks;
+}
+
+function formatYTick(v) {
+  return `${Number.isInteger(v) ? v : Number(v.toFixed(1))}%`;
+}
+
+function microJostle(nodes, box) {
+  const n = nodes.length;
+  for (const node of nodes) {
+    node.dx = node.rawX;
+    node.dy = node.rawY;
+  }
+  const visited = new Uint8Array(n);
+  const thresh = 14.0;
+  for (let i = 0; i < n; i++) {
+    if (visited[i]) continue;
+    const cluster = [i];
+    visited[i] = 1;
+    for (let q = 0; q < cluster.length; q++) {
+      const a = nodes[cluster[q]];
+      for (let j = 0; j < n; j++) {
+        if (visited[j]) continue;
+        if (Math.hypot(a.rawX - nodes[j].rawX, a.rawY - nodes[j].rawY) < thresh) {
+          visited[j] = 1;
+          cluster.push(j);
+        }
+      }
+    }
+    if (cluster.length < 2) continue;
+    cluster.sort((ia, ib) => nodes[ib].dot.pct - nodes[ia].dot.pct
+      || nodes[ia].dot.time - nodes[ib].dot.time
+      || nodes[ia].dot.entry.meta.submission_id.localeCompare(nodes[ib].dot.entry.meta.submission_id));
+    const mx = cluster.reduce((s, idx) => s + nodes[idx].rawX, 0) / cluster.length;
+    const my = cluster.reduce((s, idx) => s + nodes[idx].rawY, 0) / cluster.length;
+    const rad = Math.min(9.5, 5.2 + (cluster.length - 1) * 1.15);
+    let baseAngle = -Math.PI / 2;
+    if (cluster.length === 2) {
+      const a = nodes[cluster[0]], b = nodes[cluster[1]];
+      const ddx = b.rawX - a.rawX, ddy = b.rawY - a.rawY;
+      baseAngle = Math.hypot(ddx, ddy) > 0.5 ? Math.atan2(-ddy, -ddx) : Math.PI;
+    }
+    cluster.forEach((idx, k) => {
+      const angle = baseAngle + (2 * Math.PI * k) / cluster.length;
+      nodes[idx].dx = Math.max(box.left + 8, Math.min(box.right - 8, mx + rad * Math.cos(angle)));
+      nodes[idx].dy = Math.max(box.top + 8, Math.min(box.bottom - 8, my + rad * Math.sin(angle)));
+    });
+  }
+}
+
+function overlapArea(a, b) {
+  const ox = Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1));
+  const oy = Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+  return ox * oy;
+}
+
+function buildLabelCandidates(hasOutgoingFrontier, allowFar) {
+  const ring1 = hasOutgoingFrontier
+    ? [
+        {dx: 0, dy: -24, anchor: "middle"},
+        {dx: -13, dy: -10, anchor: "end"},
+        {dx: 13, dy: -22, anchor: "start"},
+        {dx: 13, dy: 22, anchor: "start"},
+        {dx: 0, dy: 28, anchor: "middle"},
+        {dx: 13, dy: -4, anchor: "start"},
+        {dx: -13, dy: 20, anchor: "end"},
+        {dx: -13, dy: -24, anchor: "end"},
+      ]
+    : [
+        {dx: 13, dy: -4, anchor: "start"},
+        {dx: 13, dy: -22, anchor: "start"},
+        {dx: 13, dy: 22, anchor: "start"},
+        {dx: 0, dy: -25, anchor: "middle"},
+        {dx: 0, dy: 27, anchor: "middle"},
+        {dx: -13, dy: -4, anchor: "end"},
+        {dx: -13, dy: -22, anchor: "end"},
+        {dx: -13, dy: 22, anchor: "end"},
+      ];
+  const ring2 = [
+    {dx: 28, dy: -18, anchor: "start"},
+    {dx: 28, dy: 18, anchor: "start"},
+    {dx: -28, dy: -18, anchor: "end"},
+    {dx: -28, dy: 18, anchor: "end"},
+    {dx: 0, dy: -42, anchor: "middle"},
+    {dx: 0, dy: 44, anchor: "middle"},
+    {dx: 36, dy: -4, anchor: "start"},
+    {dx: -36, dy: -4, anchor: "end"},
+    {dx: 24, dy: -36, anchor: "start"},
+    {dx: -24, dy: -36, anchor: "end"},
+    {dx: 24, dy: 38, anchor: "start"},
+    {dx: -24, dy: 38, anchor: "end"},
+  ];
+  if (!allowFar) return [...ring1, ...ring2];
+  const ring3 = [
+    {dx: 48, dy: -32, anchor: "start"},
+    {dx: 48, dy: 32, anchor: "start"},
+    {dx: -48, dy: -32, anchor: "end"},
+    {dx: -48, dy: 32, anchor: "end"},
+    {dx: 0, dy: -62, anchor: "middle"},
+    {dx: 0, dy: 64, anchor: "middle"},
+    {dx: 62, dy: -4, anchor: "start"},
+    {dx: -62, dy: -4, anchor: "end"},
+    {dx: 36, dy: -54, anchor: "start"},
+    {dx: -36, dy: -54, anchor: "end"},
+    {dx: 36, dy: 56, anchor: "start"},
+    {dx: -36, dy: 56, anchor: "end"},
+  ];
+  return [...ring1, ...ring2, ...ring3];
+}
+
 function drawPlot(entries) {
   const dict = t();
   const host = $("plot");
   const legend = $("chart-legend");
   const hintBtn = $("compare-hint-btn");
+  const resetZoomBtn = $("reset-zoom-btn");
   host.replaceChildren();
   legend.replaceChildren();
   hideTooltip();
@@ -1048,11 +1239,13 @@ function drawPlot(entries) {
 
   const dots = plotEntries.filter(entry => entry.meta.verification_tier !== TIER4 && rowValue(entry, "wall") > 0 &&
       rowValue(entry, state.axis) !== null)
-    .map(entry => {
+    .map((entry, idx) => {
       const obsKey = observation(entry.meta.mode);
       return {
+        idx,
         entry,
         obs: obsKey,
+        methodKey: `${entry.meta.method_name}|${backendOf(entry.meta)}|${entry.meta.hardware.gpu}`,
         time: rowValue(entry, "wall"),
         pct: rowValue(entry, state.axis),
         collision: meshRate(entry) ?? 0,
@@ -1060,6 +1253,7 @@ function drawPlot(entries) {
       };
     })
     .sort((a, b) => a.time - b.time || b.pct - a.pct);
+  dots.forEach((d, i) => { d.idx = i; });
 
   const missing = plotEntries.filter(entry => entry.meta.verification_tier !== TIER4).length - dots.length;
   $("plot-note").textContent = dots.length
@@ -1067,7 +1261,6 @@ function drawPlot(entries) {
     : "";
   $("plot-note").hidden = !dots.length;
 
-  // Offer quick one-click "Compare 3 inputs" hint when current slice has only 1 baseline
   const allCount = filterEntries({ allModes: true }).length;
   if (!isAll && dots.length === 1 && allCount > 1) {
     hintBtn.textContent = dict.compare_hint;
@@ -1081,10 +1274,12 @@ function drawPlot(entries) {
 
   if (!dots.length) {
     $("export-svg-btn").hidden = true;
+    if (resetZoomBtn) resetZoomBtn.hidden = true;
     add(host, "p", "empty", dict.plot_empty);
     return;
   }
   $("export-svg-btn").hidden = false;
+  if (resetZoomBtn) resetZoomBtn.hidden = !state.zoom;
 
   let best = -1;
   const frontier = isAll ? [] : dots.filter(dot => {
@@ -1092,72 +1287,50 @@ function drawPlot(entries) {
     best = dot.pct;
     return true;
   });
-
-  if (isAll) {
-    for (const mKey of MODES) {
-      const item = add(legend, "span");
-      add(item, "i", "legend-swatch").style.backgroundColor = MODE_COLORS[mKey];
-      item.append(document.createTextNode(dict.mode_names[mKey]));
-    }
-    const gKey = add(legend, "span", "legend-muted");
-    add(gKey, "i", "line-key");
-    gKey.append(document.createTextNode(dict.gap_arrow_legend));
-  } else {
-    for (const dot of dots) {
-      const item = add(legend, "span");
-      add(item, "i", "legend-swatch").style.backgroundColor = dot.color;
-      item.append(document.createTextNode(dot.entry.meta.method_name));
-    }
-    if (frontier.length > 1) {
-      const fKey = add(legend, "span", "legend-muted");
-      add(fKey, "i", "line-key");
-      fKey.append(document.createTextNode(dict.pareto_frontier));
-    }
-  }
+  const frontierSet = new Set(frontier);
 
   const compact = window.matchMedia("(max-width: 620px)").matches;
   const width = compact ? 360 : 1040;
-  const height = compact ? 270 : (dots.length === 1 ? 290 : 375);
-  const box = {left: compact ? 44 : 68, right: width - (compact ? 22 : 34), top: 28, bottom: height - 52};
+  const height = compact ? 275 : (dots.length === 1 ? 290 : dots.length > 10 ? 415 : 375);
+  const box = {left: compact ? 46 : 68, right: width - (compact ? 20 : 34), top: 28, bottom: height - 52};
 
   const minT = dots[0].time;
   const maxT = dots.at(-1).time;
   let logLo, logHi;
-  if (Math.abs(Math.log10(maxT) - Math.log10(minT)) < 0.05) {
+  if (state.zoom) {
+    logLo = state.zoom.logLo;
+    logHi = state.zoom.logHi;
+  } else if (Math.abs(Math.log10(maxT) - Math.log10(minT)) < 0.05) {
     logLo = Math.log10(minT) - 0.36;
     logHi = Math.log10(maxT) + 0.44;
   } else {
     const span = Math.log10(maxT) - Math.log10(minT);
-    logLo = Math.log10(minT) - Math.max(0.14, span * 0.22);
-    logHi = Math.log10(maxT) + Math.max(0.24, span * 0.32);
-  }
-  const ALL_TICKS = [10, 20, 30, 50, 100, 150, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 5000, 7500, 10000, 20000, 30000, 60000];
-  let xTicks = ALL_TICKS.filter(tick => Math.log10(tick) >= logLo - 0.01 && Math.log10(tick) <= logHi + 0.01);
-  if (xTicks.length > (compact ? 5 : 8)) {
-    const major = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 60000];
-    const filtered = major.filter(tick => Math.log10(tick) >= logLo - 0.01 && Math.log10(tick) <= logHi + 0.01);
-    if (filtered.length >= 2) xTicks = filtered;
+    logLo = Math.log10(minT) - Math.max(0.14, span * 0.18);
+    logHi = Math.log10(maxT) + Math.max(0.22, span * 0.26);
   }
 
-  let yMin = 0, yMax = 100, yStep = 25;
-  if (state.scale === "zoom") {
+  let yMin = 0, yMax = 100;
+  if (state.zoom) {
+    yMin = state.zoom.yMin;
+    yMax = state.zoom.yMax;
+  } else if (state.scale === "zoom") {
     const minY = Math.min(...dots.map(d => d.pct));
     const maxY = Math.max(...dots.map(d => d.pct));
     const rawSpan = maxY - minY;
-    yStep = rawSpan <= 20 ? 5 : rawSpan <= 55 ? 10 : 20;
-    yMin = Math.max(0, Math.floor((minY - yStep * 1.4) / yStep) * yStep);
-    yMax = Math.min(100, Math.ceil((maxY + yStep * 1.6) / yStep) * yStep);
+    const yStep = rawSpan <= 20 ? 5 : rawSpan <= 55 ? 10 : 20;
+    yMin = Math.max(0, Math.floor((minY - yStep * 1.2) / yStep) * yStep);
+    yMax = Math.min(100, Math.ceil((maxY + yStep * 1.4) / yStep) * yStep);
     if (yMax - yMin < yStep * 4) {
       yMax = Math.min(100, yMin + yStep * 4);
       if (yMax - yMin < yStep * 4) yMin = Math.max(0, yMax - yStep * 4);
     }
   }
-  const yTicks = [];
-  for (let v = yMin; v <= yMax + 0.01; v += yStep) yTicks.push(Math.round(v));
+  const yTicks = buildYTicks(yMin, yMax);
 
   const yAxis = dict.plot_y_names[state.axis] || state.axis;
   const x = (value) => box.left + (Math.log10(value) - logLo) / (logHi - logLo) * (box.right - box.left);
   const y = (value) => box.bottom - (value - yMin) / (yMax - yMin) * (box.bottom - box.top);
+  const xTicks = buildXTicks(logLo, logHi, compact, x, box);
 
   const svg = svgNode("svg", {
     viewBox: `0 0 ${width} ${height}`, role: "group",
@@ -1165,18 +1338,24 @@ function drawPlot(entries) {
   });
 
   const defs = svgNode("defs");
+  const clip = svgNode("clipPath", {id: "plot-area-clip"});
+  clip.append(svgNode("rect", {
+    x: box.left, y: box.top, width: box.right - box.left, height: box.bottom - box.top,
+  }));
+  defs.append(clip);
+
   const pGrad = svgNode("linearGradient", {id: "pareto-area-grad", x1: "0", y1: "0", x2: "0", y2: "1"});
-  pGrad.append(svgNode("stop", {offset: "0%", "stop-color": "#0f766e", "stop-opacity": "0.10"}));
-  pGrad.append(svgNode("stop", {offset: "100%", "stop-color": "#0f766e", "stop-opacity": "0.0"}));
+  pGrad.append(svgNode("stop", {offset: "0%", "stop-color": FRONTIER_COLOR, "stop-opacity": "0.075"}));
+  pGrad.append(svgNode("stop", {offset: "100%", "stop-color": FRONTIER_COLOR, "stop-opacity": "0.0"}));
   defs.append(pGrad);
 
-  const cornerGrad = svgNode("radialGradient", {id: "optimal-corner-grad", cx: "0%", cy: "0%", r: "55%"});
-  cornerGrad.append(svgNode("stop", {offset: "0%", "stop-color": "#10b981", "stop-opacity": "0.09"}));
-  cornerGrad.append(svgNode("stop", {offset: "100%", "stop-color": "#10b981", "stop-opacity": "0.0"}));
+  const cornerGrad = svgNode("radialGradient", {id: "optimal-corner-grad", cx: "0%", cy: "0%", r: "52%"});
+  cornerGrad.append(svgNode("stop", {offset: "0%", "stop-color": "#246744", "stop-opacity": "0.055"}));
+  cornerGrad.append(svgNode("stop", {offset: "100%", "stop-color": "#246744", "stop-opacity": "0.0"}));
   defs.append(cornerGrad);
 
   const shadow = svgNode("filter", {id: "aa-dot-shadow", x: "-40%", y: "-40%", width: "180%", height: "180%"});
-  shadow.append(svgNode("feDropShadow", {dx: "0", dy: "2", stdDeviation: "2.2", "flood-color": "#0f172a", "flood-opacity": "0.18"}));
+  shadow.append(svgNode("feDropShadow", {dx: "0", dy: "1.4", stdDeviation: "1.7", "flood-color": "#102621", "flood-opacity": "0.14"}));
   defs.append(shadow);
   svg.append(defs);
 
@@ -1187,8 +1366,9 @@ function drawPlot(entries) {
 
   for (const pct of yTicks) {
     const py = y(pct);
-    svg.append(svgNode("line", {x1: box.left, x2: box.right, y1: py, y2: py, class: pct === yMin ? "axis-line" : "grid-h"}));
-    svg.append(svgNode("text", {x: box.left - 10, y: py + 4, "text-anchor": "end", class: "tick-label"}, `${pct}%`));
+    if (py < box.top - 2 || py > box.bottom + 2) continue;
+    svg.append(svgNode("line", {x1: box.left, x2: box.right, y1: py, y2: py, class: Math.abs(pct - yMin) < 1e-4 ? "axis-line" : "grid-h"}));
+    svg.append(svgNode("text", {x: box.left - 10, y: py + 4, "text-anchor": "end", class: "tick-label"}, formatYTick(pct)));
   }
 
   for (const tick of xTicks) {
@@ -1204,7 +1384,11 @@ function drawPlot(entries) {
     x: (box.left + box.right) / 2, y: height - 9, "text-anchor": "middle", class: "axis-title",
   }, dict.plot_x_axis));
   svg.append(svgNode("text", {x: box.left + 12, y: box.top + 18, class: "better-badge"}, dict.plot_better));
+  if (state.zoom) {
+    svg.append(svgNode("text", {x: box.right - 10, y: box.top + 18, "text-anchor": "end", class: "zoom-badge"}, dict.plot_zoomed_badge));
+  }
 
+  const clippedLayer = svgNode("g", {"clip-path": "url(#plot-area-clip)"});
   if (frontier.length > 1) {
     const pts = frontier.map(d => `${x(d.time).toFixed(1)},${y(d.pct).toFixed(1)}`);
     const polyPts = [
@@ -1212,28 +1396,104 @@ function drawPlot(entries) {
       ...pts,
       `${x(frontier.at(-1).time).toFixed(1)},${box.bottom.toFixed(1)}`,
     ].join(" ");
-    svg.append(svgNode("polygon", {points: polyPts, fill: "url(#pareto-area-grad)"}));
-    svg.append(svgNode("polyline", {points: pts.join(" "), class: "pareto-line"}));
+    clippedLayer.append(svgNode("polygon", {points: polyPts, fill: "url(#pareto-area-grad)"}));
+    clippedLayer.append(svgNode("polyline", {points: pts.join(" "), class: "pareto-line"}));
   }
 
-  // In Compare-3-inputs mode, connect exact-mesh -> full-pc -> partial-pc per method
+  const gapLines = [];
   if (isAll) {
     const byMethod = new Map();
     for (const d of dots) {
-      const key = `${d.entry.meta.method_name}|${backendOf(d.entry.meta)}|${d.entry.meta.hardware.gpu}`;
-      if (!byMethod.has(key)) byMethod.set(key, []);
-      byMethod.get(key).push(d);
+      if (!byMethod.has(d.methodKey)) byMethod.set(d.methodKey, []);
+      byMethod.get(d.methodKey).push(d);
     }
     const order = { "exact-mesh": 0, "full-pc": 1, "partial-pc": 2 };
-    for (const grp of byMethod.values()) {
+    const denseLines = byMethod.size > 5;
+    for (const [mKey, grp] of byMethod.entries()) {
       if (grp.length < 2) continue;
       grp.sort((a, b) => (order[a.obs] ?? 9) - (order[b.obs] ?? 9));
       const pts = grp.map(d => `${x(d.time).toFixed(1)},${y(d.pct).toFixed(1)}`).join(" ");
-      svg.append(svgNode("polyline", {points: pts, class: "gap-line"}));
+      const poly = svgNode("polyline", {
+        points: pts,
+        class: `gap-line${denseLines ? " dense" : ""}`,
+        "data-method-key": mKey,
+      });
+      clippedLayer.append(poly);
+      gapLines.push(poly);
+    }
+  }
+  svg.append(clippedLayer);
+
+  // Interactive drag-to-zoom capture layer beneath dots
+  const zoomCapture = svgNode("rect", {
+    x: box.left, y: box.top, width: box.right - box.left, height: box.bottom - box.top,
+    fill: "transparent", class: "zoom-capture",
+  });
+  svg.append(zoomCapture);
+
+  const curMode = activeMode();
+  const visibleNodes = dots
+    .map(dot => ({dot, rawX: x(dot.time), rawY: y(dot.pct)}))
+    .filter(n => n.rawX >= box.left - 2 && n.rawX <= box.right + 2 && n.rawY >= box.top - 2 && n.rawY <= box.bottom + 2);
+
+  microJostle(visibleNodes, box);
+
+  const isDense = visibleNodes.length > 8;
+  const isSmart = state.labels === "smart";
+
+  // Precompute nearest-neighbor distance so isolated points are labeled before tight clusters
+  for (let i = 0; i < visibleNodes.length; i++) {
+    let minDist = Infinity;
+    for (let j = 0; j < visibleNodes.length; j++) {
+      if (i === j) continue;
+      const dist = Math.hypot(visibleNodes[i].dx - visibleNodes[j].dx, visibleNodes[i].dy - visibleNodes[j].dy);
+      if (dist < minDist) minDist = dist;
+    }
+    visibleNodes[i].nnDist = minDist;
+  }
+
+  // Determine label priority (0 = highest)
+  const topYSet = new Set([...visibleNodes].sort((a, b) => b.dot.pct - a.dot.pct || a.dot.time - b.dot.time).slice(0, 3));
+  const fastestNode = [...visibleNodes].sort((a, b) => a.dot.time - b.dot.time || b.dot.pct - a.dot.pct)[0];
+  const allModeRepSet = new Set();
+  if (isAll) {
+    const byM = new Map();
+    for (const node of visibleNodes) {
+      if (!byM.has(node.dot.methodKey)) byM.set(node.dot.methodKey, []);
+      byM.get(node.dot.methodKey).push(node);
+    }
+    for (const grp of byM.values()) {
+      const rep = grp.find(n => n.dot.obs === curMode) || [...grp].sort((a, b) => b.dot.pct - a.dot.pct)[0];
+      if (rep) allModeRepSet.add(rep);
     }
   }
 
-  const placed = dots.map(d => ({x1: x(d.time) - 12, y1: y(d.pct) - 12, x2: x(d.time) + 12, y2: y(d.pct) + 12}));
+  for (const node of visibleNodes) {
+    node.isFrontier = frontierSet.has(node.dot);
+    if (isAll) {
+      node.priority = visibleNodes.length <= 6 ? 0 : (allModeRepSet.has(node) ? 0 : 2);
+    } else if (node.isFrontier) {
+      node.priority = 0;
+    } else if (topYSet.has(node) || node === fastestNode) {
+      node.priority = 1;
+    } else {
+      node.priority = 2;
+    }
+  }
+
+  const labelOrder = [...visibleNodes].sort((a, b) =>
+    a.priority - b.priority
+    || b.dot.pct - a.dot.pct
+    || b.nnDist - a.nnDist
+    || a.dot.time - b.dot.time
+  );
+
+  // Build obstacle list for non-overlapping label placement
+  const obstacles = visibleNodes.map(n => ({x1: n.dx - 10, y1: n.dy - 10, x2: n.dx + 10, y2: n.dy + 10}));
+  obstacles.push({x1: box.left + 6, y1: box.top + 2, x2: box.left + (compact ? 155 : 210), y2: box.top + 25});
+  if (state.zoom) {
+    obstacles.push({x1: box.right - 205, y1: box.top + 2, x2: box.right - 4, y2: box.top + 25});
+  }
   for (let i = 0; i < frontier.length - 1; i++) {
     const x0 = x(frontier[i].time), y0 = y(frontier[i].pct);
     const x1 = x(frontier[i + 1].time), y1 = y(frontier[i + 1].pct);
@@ -1241,92 +1501,166 @@ function drawPlot(entries) {
       const ratio = s / 8;
       const sx = x0 + (x1 - x0) * ratio;
       const sy = y0 + (y1 - y0) * ratio;
-      placed.push({x1: sx - 5, y1: sy - 5, x2: sx + 5, y2: sy + 5});
+      if (sx >= box.left && sx <= box.right && sy >= box.top && sy <= box.bottom) {
+        obstacles.push({x1: sx - 4.5, y1: sy - 4.5, x2: sx + 4.5, y2: sy + 4.5});
+      }
     }
   }
-  const overlaps = (a, b) => !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
-  const labelPlans = [];
-  const curMode = activeMode();
 
-  for (const dot of dots) {
-    const cx = x(dot.time);
-    const cy = y(dot.pct);
-    const baseName = dot.entry.meta.method_name;
+  const overlaps = (a, b, pad = 0) =>
+    !(a.x2 + pad < b.x1 || a.x1 - pad > b.x2 || a.y2 + pad < b.y1 || a.y1 - pad > b.y2);
+
+  const labelPlans = new Map();
+  const maxSmartLabels = compact ? 6 : (isAll ? 9 : 11);
+  let placedLabels = 0;
+
+  for (const node of labelOrder) {
+    const {dot, dx: cx, dy: cy} = node;
+    const forceAll = !isSmart || visibleNodes.length <= 6;
+    const isMustLabel = forceAll || (!isAll && node.isFrontier);
+    if (!isMustLabel) {
+      if (isAll && !allModeRepSet.has(node)) continue;
+      if (placedLabels >= maxSmartLabels) continue;
+    }
+
+    const rawName = dot.entry.meta.method_name;
+    const shortName = isDense ? compactMethodName(rawName, compact ? 15 : 22) : rawName;
     const modeTag = dot.obs === "partial-pc" ? "Partial-PC" : dot.obs === "full-pc" ? "Full-PC" : "Exact-Mesh";
-    const name = isAll ? `${baseName} [${modeTag}]` : baseName;
+    const name = (isAll && (!isSmart || visibleNodes.length <= 6)) ? `${shortName} [${modeTag}]` : shortName;
     const sub = `${percent(dot.pct)} · ${formatLatency(dot.time)}`;
-    const estW = Math.max(name.length * 6.9, sub.length * 6.4) + 10;
-    const estH = 30;
+    const charW = isDense ? 7.2 : 7.6;
+    const estW = Math.max(name.length * charW, sub.length * (isDense ? 6.8 : 7.0)) + 16;
+    const estH = isDense ? 30 : 32;
     const fIdx = frontier.indexOf(dot);
     const hasOutgoingFrontier = fIdx >= 0 && fIdx < frontier.length - 1;
-    const candidates = hasOutgoingFrontier
-      ? [
-          {dx: 0, dy: -26, anchor: "middle"},
-          {dx: -14, dy: -10, anchor: "end"},
-          {dx: 13, dy: -24, anchor: "start"},
-          {dx: 13, dy: 24, anchor: "start"},
-          {dx: 0, dy: 30, anchor: "middle"},
-          {dx: 13, dy: -4, anchor: "start"},
-        ]
-      : [
-          {dx: 13, dy: -4, anchor: "start"},
-          {dx: 13, dy: -22, anchor: "start"},
-          {dx: 13, dy: 22, anchor: "start"},
-          {dx: 0, dy: -26, anchor: "middle"},
-          {dx: 0, dy: 28, anchor: "middle"},
-          {dx: -13, dy: -4, anchor: "end"},
-          {dx: -13, dy: -22, anchor: "end"},
-          {dx: -13, dy: 22, anchor: "end"},
-        ];
-    let chosen = candidates[0];
+    const candidates = buildLabelCandidates(hasOutgoingFrontier, isMustLabel);
+    const pad = 6;
+
+    let chosen = null;
     let chosenBox = null;
     for (const c of candidates) {
       const lx = cx + c.dx;
       const ly = cy + c.dy;
       const x1 = c.anchor === "start" ? lx : c.anchor === "end" ? lx - estW : lx - estW / 2;
-      const rect = {x1, y1: ly - 13, x2: x1 + estW, y2: ly + estH - 13};
-      const inBounds = rect.x1 >= box.left + 4 && rect.x2 <= box.right - 2 && rect.y1 >= box.top + 22 && rect.y2 <= box.bottom - 4;
-      if (inBounds && !placed.some(p => overlaps(rect, p))) {
+      const rect = {x1, y1: ly - 12, x2: x1 + estW, y2: ly + estH - 12};
+      const inBounds = rect.x1 >= box.left + 4 && rect.x2 <= box.right - 2
+        && rect.y1 >= box.top + 4 && rect.y2 <= box.bottom - 4;
+      if (inBounds && !obstacles.some(p => overlaps(rect, p, pad))) {
         chosen = c;
         chosenBox = rect;
         break;
       }
     }
-    if (!chosenBox) {
-      const lx = Math.min(box.right - estW - 4, Math.max(box.left + 6, cx + 13));
-      const ly = Math.min(box.bottom - 20, Math.max(box.top + 36, cy - 4));
-      chosen = {dx: lx - cx, dy: ly - cy, anchor: "start"};
-      chosenBox = {x1: lx, y1: ly - 13, x2: lx + estW, y2: ly + estH - 13};
+
+    if (!chosenBox && isMustLabel) {
+      // Minimize overlap area across all in-bounds candidates instead of dumping at one spot
+      let bestCost = Infinity;
+      for (const c of candidates) {
+        const lx = Math.max(box.left + 6, Math.min(box.right - 6, cx + c.dx));
+        const ly = Math.max(box.top + 18, Math.min(box.bottom - 18, cy + c.dy));
+        let x1 = c.anchor === "start" ? lx : c.anchor === "end" ? lx - estW : lx - estW / 2;
+        x1 = Math.max(box.left + 4, Math.min(box.right - estW - 2, x1));
+        const adjAnchor = "start";
+        const rect = {x1, y1: ly - 12, x2: x1 + estW, y2: ly + estH - 12};
+        const area = obstacles.reduce((acc, p) => acc + overlapArea(rect, p), 0);
+        const dist = Math.hypot(x1 - cx, ly - cy);
+        const cost = area * 4 + dist * 0.4;
+        if (cost < bestCost) {
+          bestCost = cost;
+          chosen = {dx: x1 - cx, dy: ly - cy, anchor: adjAnchor};
+          chosenBox = rect;
+        }
+      }
     }
-    placed.push(chosenBox);
-    labelPlans.push({dot, cx, cy, lx: cx + chosen.dx, ly: cy + chosen.dy, anchor: chosen.anchor, name, sub});
+
+    if (chosen && chosenBox) {
+      obstacles.push(chosenBox);
+      labelPlans.set(node, {lx: cx + chosen.dx, ly: cy + chosen.dy, anchor: chosen.anchor, name, sub});
+      placedLabels++;
+    }
   }
 
+  // Draw layers: labels (pointer-events: none) and dots (dominated first, frontier on top)
   const labelLayer = svgNode("g");
   const dotLayer = svgNode("g");
-  for (const plan of labelPlans) {
-    const {dot, cx, cy, lx, ly, anchor, name, sub} = plan;
-    if (Math.hypot(lx - cx, ly - cy) > 20) {
-      labelLayer.append(svgNode("line", {x1: cx, y1: cy, x2: lx, y2: ly - 2, class: "leader-line"}));
+  const dotGroupByIdx = new Map();
+  const labelItemByIdx = new Map();
+
+  const setSpotlight = (dot) => {
+    const match = (d) => isAll ? d.methodKey === dot.methodKey : d.idx === dot.idx;
+    for (const [idx, g] of dotGroupByIdx.entries()) {
+      const hit = match(dots[idx]);
+      g.classList.toggle("dimmed", !hit);
+      g.classList.toggle("spotlit", hit);
     }
-    labelLayer.append(svgNode("text", {x: lx, y: ly, "text-anchor": anchor, class: "dot-label"}, name));
-    labelLayer.append(svgNode("text", {x: lx, y: ly + 13.5, "text-anchor": anchor, class: "dot-sublabel"}, sub));
+    for (const [idx, lg] of labelItemByIdx.entries()) {
+      const hit = match(dots[idx]);
+      lg.classList.toggle("dimmed", !hit);
+      lg.classList.toggle("spotlit", hit);
+    }
+    for (const gl of gapLines) {
+      const hit = gl.getAttribute("data-method-key") === dot.methodKey;
+      gl.classList.toggle("dimmed", !hit);
+      gl.classList.toggle("spotlit", hit);
+    }
+  };
+
+  const clearSpotlight = () => {
+    for (const g of dotGroupByIdx.values()) g.classList.remove("dimmed", "spotlit");
+    for (const lg of labelItemByIdx.values()) lg.classList.remove("dimmed", "spotlit");
+    for (const gl of gapLines) gl.classList.remove("dimmed", "spotlit");
+    hideTooltip();
+  };
+
+  const drawOrder = [...visibleNodes].sort((a, b) => Number(a.isFrontier) - Number(b.isFrontier));
+
+  for (const node of drawOrder) {
+    const {dot, dx: cx, dy: cy, isFrontier} = node;
+    const plan = labelPlans.get(node);
+    if (plan) {
+      const {lx, ly, anchor, name, sub} = plan;
+      const lg = svgNode("g", {
+        class: `label-item${isDense ? " is-compact" : ""}`,
+        "data-dot-idx": String(dot.idx),
+      });
+      if (Math.hypot(lx - cx, ly - cy) > 20) {
+        lg.append(svgNode("line", {x1: cx, y1: cy, x2: lx, y2: ly - 2, class: "leader-line"}));
+      }
+      lg.append(svgNode("text", {x: lx, y: ly, "text-anchor": anchor, class: "dot-label"}, name));
+      lg.append(svgNode("text", {x: lx, y: ly + (isDense ? 12 : 13.5), "text-anchor": anchor, class: "dot-sublabel"}, sub));
+      labelLayer.append(lg);
+      labelItemByIdx.set(dot.idx, lg);
+    }
+
+    const highlight = isFrontier || (isAll && dot.obs === curMode);
+    const denseSingle = !isAll && dots.length > 6;
+    const isDominated = denseSingle && !isFrontier;
+    const dotRadius = isDominated ? 5.2 : (denseSingle ? 7.2 : 7.0);
+    const visualColor = denseSingle ? (isFrontier ? FRONTIER_COLOR : "#94a3b8") : dot.color;
+    const tooltipColor = denseSingle && isFrontier ? FRONTIER_COLOR : dot.color;
 
     const group = svgNode("g", {
-      class: "dot-group", tabindex: "0", role: "button",
-      "aria-label": `${name} · ${percent(dot.pct)} · ${formatSec(dot.time)} s`,
+      class: `dot-group${isDominated ? " is-dominated" : ""}`,
+      tabindex: "0", role: "button",
+      "data-dot-idx": String(dot.idx),
+      "aria-label": `${dot.entry.meta.method_name} · ${percent(dot.pct)} · ${formatSec(dot.time)} s`,
     });
-    const highlight = frontier.includes(dot) || (isAll && dot.obs === curMode);
     if (highlight) {
       group.append(svgNode("circle", {
-        cx, cy, r: 12.5, fill: dot.color, "fill-opacity": "0.16", stroke: "none",
+        cx, cy, r: dotRadius + 4.8, fill: visualColor, "fill-opacity": "0.14", stroke: "none",
       }));
     }
-    group.append(svgNode("circle", {
-      cx, cy, r: 7.5, fill: dot.color, stroke: "#ffffff", "stroke-width": 2.4,
-      filter: "url(#aa-dot-shadow)", class: "dot-node",
-    }));
-    const open = () => showTooltip(dot, cx, cy, width, height, dot.color);
+    const circle = svgNode("circle", {
+      cx, cy, r: dotRadius, fill: visualColor, stroke: "#ffffff", "stroke-width": isDominated ? 1.6 : 2.2,
+      filter: isDominated ? "" : "url(#aa-dot-shadow)", class: "dot-node",
+    });
+    if (isDominated) circle.style.setProperty("--dot-accent", dot.color);
+    group.append(circle);
+
+    const open = () => {
+      setSpotlight(dot);
+      showTooltip(dot, cx, cy, width, height, tooltipColor);
+    };
     const inspect = () => {
       if (isAll && dot.obs !== activeMode()) {
         state.modes[state.track] = dot.obs;
@@ -1338,9 +1672,9 @@ function drawPlot(entries) {
       document.getElementById(`details-${dot.entry.meta.submission_id}`)?.scrollIntoView({behavior: "smooth", block: "nearest"});
     };
     group.addEventListener("pointerenter", open);
-    group.addEventListener("pointerleave", hideTooltip);
+    group.addEventListener("pointerleave", clearSpotlight);
     group.addEventListener("focus", open);
-    group.addEventListener("blur", hideTooltip);
+    group.addEventListener("blur", clearSpotlight);
     group.addEventListener("click", inspect);
     group.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -1349,10 +1683,121 @@ function drawPlot(entries) {
       }
     });
     dotLayer.append(group);
+    dotGroupByIdx.set(dot.idx, group);
   }
 
-  svg.append(labelLayer);
   svg.append(dotLayer);
+  svg.append(labelLayer);
+
+  // Drag-to-zoom selection rectangle
+  const zoomBox = svgNode("rect", {class: "zoom-box", hidden: ""});
+  svg.append(zoomBox);
+
+  const svgPoint = (event) => {
+    const rect = svg.getBoundingClientRect();
+    const sx = Math.max(box.left, Math.min(box.right, ((event.clientX - rect.left) / rect.width) * width));
+    const sy = Math.max(box.top, Math.min(box.bottom, ((event.clientY - rect.top) / rect.height) * height));
+    return {sx, sy};
+  };
+  let dragStart = null;
+  zoomCapture.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    dragStart = svgPoint(event);
+    try { zoomCapture.setPointerCapture(event.pointerId); } catch {}
+  });
+  zoomCapture.addEventListener("pointermove", (event) => {
+    if (!dragStart) return;
+    const cur = svgPoint(event);
+    if (Math.hypot(cur.sx - dragStart.sx, cur.sy - dragStart.sy) < 6) return;
+    hideTooltip();
+    zoomBox.removeAttribute("hidden");
+    zoomBox.setAttribute("x", Math.min(dragStart.sx, cur.sx).toFixed(1));
+    zoomBox.setAttribute("y", Math.min(dragStart.sy, cur.sy).toFixed(1));
+    zoomBox.setAttribute("width", Math.abs(cur.sx - dragStart.sx).toFixed(1));
+    zoomBox.setAttribute("height", Math.abs(cur.sy - dragStart.sy).toFixed(1));
+  });
+  const finishDrag = (event, commit) => {
+    if (!dragStart) return;
+    const cur = svgPoint(event);
+    const start = dragStart;
+    dragStart = null;
+    zoomBox.setAttribute("hidden", "");
+    if (!commit) return;
+    const dx = Math.abs(cur.sx - start.sx);
+    const dy = Math.abs(cur.sy - start.sy);
+    if (dx < 18 || dy < 14) return;
+    const x1 = Math.min(start.sx, cur.sx), x2 = Math.max(start.sx, cur.sx);
+    const y1 = Math.min(start.sy, cur.sy), y2 = Math.max(start.sy, cur.sy);
+    const newLogLo = logLo + ((x1 - box.left) / (box.right - box.left)) * (logHi - logLo);
+    const newLogHi = logLo + ((x2 - box.left) / (box.right - box.left)) * (logHi - logLo);
+    const newYMax = yMin + ((box.bottom - y1) / (box.bottom - box.top)) * (yMax - yMin);
+    const newYMin = yMin + ((box.bottom - y2) / (box.bottom - box.top)) * (yMax - yMin);
+    if (newLogHi - newLogLo < 0.02 || newYMax - newYMin < 1) return;
+    state.zoom = {
+      logLo: newLogLo, logHi: newLogHi,
+      yMin: Math.max(0, newYMin), yMax: Math.min(100, newYMax),
+    };
+    drawPlot(entries);
+  };
+  zoomCapture.addEventListener("pointerup", (e) => finishDrag(e, true));
+  zoomCapture.addEventListener("pointercancel", (e) => finishDrag(e, false));
+  zoomCapture.addEventListener("dblclick", () => {
+    if (!state.zoom) return;
+    state.zoom = null;
+    drawPlot(entries);
+  });
+
+  // Build adaptive legend (interactive per-method pills for <=6; compact summary key for >6)
+  if (isAll) {
+    for (const mKey of ["exact-mesh", "full-pc", "partial-pc"]) {
+      const item = add(legend, "span");
+      add(item, "i", "legend-swatch").style.backgroundColor = MODE_COLORS[mKey];
+      item.append(document.createTextNode(dict.mode_names[mKey]));
+    }
+    const gKey = add(legend, "span", "legend-muted");
+    add(gKey, "i", "line-key muted");
+    gKey.append(document.createTextNode(dict.gap_arrow_legend));
+  } else if (dots.length <= 6) {
+    for (const dot of dots) {
+      const btn = add(legend, "button", "legend-interactive");
+      btn.type = "button";
+      add(btn, "i", "legend-swatch").style.backgroundColor = dot.color;
+      btn.append(document.createTextNode(dot.entry.meta.method_name));
+      const matchNode = visibleNodes.find(n => n.dot === dot);
+      btn.addEventListener("pointerenter", () => {
+        setSpotlight(dot);
+        if (matchNode) showTooltip(dot, matchNode.dx, matchNode.dy, width, height, dot.color);
+      });
+      btn.addEventListener("pointerleave", clearSpotlight);
+      btn.addEventListener("focus", () => {
+        setSpotlight(dot);
+        if (matchNode) showTooltip(dot, matchNode.dx, matchNode.dy, width, height, dot.color);
+      });
+      btn.addEventListener("blur", clearSpotlight);
+      btn.addEventListener("click", () => toggleDrawer(dot.entry.meta.submission_id));
+    }
+    if (frontier.length > 1) {
+      const fKey = add(legend, "span", "legend-muted");
+      add(fKey, "i", "line-key");
+      fKey.append(document.createTextNode(dict.pareto_frontier));
+    }
+  } else {
+    const fItem = add(legend, "span");
+    if (frontier.length > 1) add(fItem, "i", "line-key");
+    else add(fItem, "i", "legend-swatch").style.backgroundColor = FRONTIER_COLOR;
+    fItem.append(document.createTextNode(dict.legend_frontier(frontier.length)));
+    const domCount = dots.length - frontier.length;
+    if (domCount > 0) {
+      const dItem = add(legend, "span", "legend-muted");
+      add(dItem, "i", "legend-swatch dominated").style.backgroundColor = "#94a3b8";
+      dItem.append(document.createTextNode(dict.legend_dominated(domCount)));
+    }
+  }
+  const hintText = placedLabels < visibleNodes.length
+    ? dict.legend_hidden_labels(placedLabels, visibleNodes.length)
+    : dict.legend_drag_hint;
+  add(legend, "span", "legend-hint", hintText);
+
   host.append(svg);
 }
 
@@ -1573,6 +2018,7 @@ function render() {
 function chooseTrack(tab) {
   state.track = tab.dataset.track;
   state.expanded = null;
+  state.zoom = null;
   state.showcaseKey = "";
   syncUrl();
   fillGpu();
@@ -1583,6 +2029,7 @@ function chooseMode(modeKey) {
   if (!MODES.includes(modeKey)) return;
   state.modes[state.track] = modeKey;
   state.expanded = null;
+  state.zoom = null;
   state.showcaseKey = "";
   syncUrl();
   fillGpu();
@@ -1646,21 +2093,28 @@ function exportPlotSvg() {
   const src = $("plot")?.querySelector("svg");
   if (!src) return;
   const clone = src.cloneNode(true);
+  clone.querySelectorAll(".zoom-capture, .zoom-box").forEach(n => n.remove());
+  clone.querySelectorAll(".dimmed, .spotlit").forEach(n => n.classList.remove("dimmed", "spotlit"));
   clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   const styleEl = document.createElementNS("http://www.w3.org/2000/svg", "style");
   styleEl.textContent = [
     "text{font-family:Inter,'Segoe UI',system-ui,sans-serif;}",
-    ".grid-h{stroke:#e2e8f0;stroke-dasharray:3 4;stroke-width:1;}",
-    ".grid-v{stroke:#eef2f6;stroke-width:1;}",
-    ".axis-line{stroke:#cbd5e1;stroke-width:1.2;}",
-    ".pareto-line{fill:none;stroke:#0f766e;stroke-width:2.2;stroke-dasharray:6 4;stroke-linecap:round;stroke-linejoin:round;}",
-    ".gap-line{fill:none;stroke:#94a3b8;stroke-width:1.6;stroke-dasharray:3 3;opacity:.7;}",
-    ".leader-line{stroke:#94a3b8;stroke-width:1;stroke-dasharray:2 2;opacity:.75;}",
-    ".dot-label{font-size:12px;font-weight:700;fill:#0f172a;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;}",
-    ".dot-sublabel{font-size:10.5px;font-weight:600;fill:#64748b;font-family:ui-monospace,Menlo,monospace;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;}",
-    ".better-badge{font-size:11px;font-weight:700;fill:#0f766e;}",
-    ".axis-title{font-size:11.5px;font-weight:700;fill:#334155;}",
-    ".tick-label{font-size:11px;fill:#64748b;font-family:ui-monospace,Menlo,monospace;}",
+    ".grid-h{stroke:#edf2ee;stroke-width:1;}",
+    ".grid-v{stroke:#f3f6f4;stroke-width:1;}",
+    ".axis-line{stroke:#c7d3cb;stroke-width:1.2;}",
+    ".pareto-line{fill:none;stroke:#1d5b53;stroke-width:2.15;stroke-opacity:.88;stroke-linecap:round;stroke-linejoin:round;}",
+    ".gap-line{fill:none;stroke:#cbd5e1;stroke-width:1.45;opacity:.82;}",
+    ".gap-line.dense{opacity:.40;stroke-width:1.05;}",
+    ".leader-line{stroke:#cbd5e1;stroke-width:.95;opacity:.92;}",
+    ".dot-group.is-dominated .dot-node{fill:#94a3b8;opacity:.76;}",
+    ".dot-label{font-size:11.8px;font-weight:660;fill:#152d27;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;}",
+    ".dot-sublabel{font-size:10.2px;font-weight:560;fill:#536660;font-family:ui-monospace,Menlo,monospace;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round;}",
+    ".label-item.is-compact .dot-label{font-size:10.8px;stroke-width:2.8px;}",
+    ".label-item.is-compact .dot-sublabel{font-size:9.6px;stroke-width:2.4px;}",
+    ".better-badge{font-size:10.8px;font-weight:680;fill:#1d5b53;opacity:.88;}",
+    ".zoom-badge{font-size:10.4px;font-weight:680;fill:#4e7fa8;}",
+    ".axis-title{font-size:11.2px;font-weight:680;fill:#334e47;}",
+    ".tick-label{font-size:10.8px;fill:#64748b;font-family:ui-monospace,Menlo,monospace;}",
   ].join("");
   clone.insertBefore(styleEl, clone.firstChild);
   const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
@@ -1704,8 +2158,8 @@ function connectControls() {
   document.querySelectorAll("[data-mode]").forEach(btn => btn.addEventListener("click", () => {
     chooseMode(btn.dataset.mode);
   }));
-  for (const id of ["budget", "tier", "gpu"]) $(id).addEventListener("change", render);
-  $("search").addEventListener("input", render);
+  for (const id of ["budget", "tier", "gpu"]) $(id).addEventListener("change", () => { state.zoom = null; render(); });
+  $("search").addEventListener("input", () => { state.zoom = null; render(); });
   document.querySelectorAll("th[data-sort]").forEach(th => th.querySelector("button").addEventListener("click", () => {
     const field = th.dataset.sort;
     state.direction = state.sort === field ? -state.direction : (field === "wall" || field.endsWith("_col") ? 1 : -1);
@@ -1715,12 +2169,24 @@ function connectControls() {
   const scopeToggles = [...document.querySelectorAll("[data-scope]")];
   for (const button of scopeToggles) button.addEventListener("click", () => {
     state.scope = button.dataset.scope;
+    state.zoom = null;
     for (const toggle of scopeToggles) toggle.setAttribute("aria-pressed", String(toggle === button));
     drawPlot(currentEntries());
   });
   $("compare-hint-btn").addEventListener("click", () => {
     state.scope = state.scope === "all" ? "current" : "all";
+    state.zoom = null;
     syncTabButtons();
+    drawPlot(currentEntries());
+  });
+  $("reset-zoom-btn")?.addEventListener("click", () => {
+    state.zoom = null;
+    drawPlot(currentEntries());
+  });
+  const labelToggles = [...document.querySelectorAll("[data-labels]")];
+  for (const button of labelToggles) button.addEventListener("click", () => {
+    state.labels = button.dataset.labels;
+    for (const toggle of labelToggles) toggle.setAttribute("aria-pressed", String(toggle === button));
     drawPlot(currentEntries());
   });
   $("copy-latex-btn").addEventListener("click", async () => {
@@ -1747,12 +2213,14 @@ function connectControls() {
   const toggles = [...document.querySelectorAll("[data-axis]")];
   for (const button of toggles) button.addEventListener("click", () => {
     state.axis = button.dataset.axis;
+    state.zoom = null;
     for (const toggle of toggles) toggle.setAttribute("aria-pressed", String(toggle === button));
     drawPlot(currentEntries());
   });
   const scaleToggles = [...document.querySelectorAll("[data-scale]")];
   for (const button of scaleToggles) button.addEventListener("click", () => {
     state.scale = button.dataset.scale;
+    state.zoom = null;
     for (const toggle of scaleToggles) toggle.setAttribute("aria-pressed", String(toggle === button));
     drawPlot(currentEntries());
   });
