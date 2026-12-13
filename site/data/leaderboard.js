@@ -63,9 +63,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1.0,
-          "plan_med_ms": 0.0,
-          "total_wall_med_ms": 1.0
+          "ik_med_ms": 2236.4,
+          "plan_med_ms": 22448.4,
+          "total_wall_med_ms": 24626.05
         },
         "notes": "Fast-RUA-4B-SFT (Qwen3.5-4B) multi-turn Python RGB-D agent with native Cartesian DLS-IK robot.goto (zero GT leak)."
       },
@@ -178,9 +178,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1.0,
-          "plan_med_ms": 0.0,
-          "total_wall_med_ms": 1.0
+          "ik_med_ms": 2236.4,
+          "plan_med_ms": 22448.4,
+          "total_wall_med_ms": 24626.05
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -192,8 +192,8 @@ window.FETCHBENCH_LOCAL_DATA = {
       },
       "phase_totals_ms": {
         "build": 0.0,
-        "ik": 52.0,
-        "plan": 0.0
+        "ik": 129276.59999999999,
+        "plan": 1148964.1000000003
       },
       "audit": "log_in_process",
       "pack_verified": true,
@@ -251,9 +251,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1.0,
-          "plan_med_ms": 0.0,
-          "total_wall_med_ms": 1.0
+          "ik_med_ms": 2920.8999999999996,
+          "plan_med_ms": 21781.6,
+          "total_wall_med_ms": 24185.55
         },
         "notes": "Fast-RUA-4B-SFT (Qwen3.5-4B) multi-turn Python RGB-D agent with collision-aware observed-depth VAMP RRT-Connect tool."
       },
@@ -366,9 +366,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1.0,
-          "plan_med_ms": 0.0,
-          "total_wall_med_ms": 1.0
+          "ik_med_ms": 2920.8999999999996,
+          "plan_med_ms": 21781.6,
+          "total_wall_med_ms": 24185.55
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -380,8 +380,8 @@ window.FETCHBENCH_LOCAL_DATA = {
       },
       "phase_totals_ms": {
         "build": 0.0,
-        "ik": 52.0,
-        "plan": 0.0
+        "ik": 151477.7,
+        "plan": 1098404.0999999999
       },
       "audit": "log_in_process",
       "pack_verified": true,
@@ -439,9 +439,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1.0,
-          "plan_med_ms": 0.0,
-          "total_wall_med_ms": 1.0
+          "ik_med_ms": 1267.0500000000002,
+          "plan_med_ms": 22495.2,
+          "total_wall_med_ms": 23203.85
         },
         "notes": "Fast-RUA-9B-SFT (Qwen3.5-9B) multi-turn Python RGB-D agent with native Cartesian DLS-IK robot.goto (zero GT leak)."
       },
@@ -554,9 +554,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1.0,
-          "plan_med_ms": 0.0,
-          "total_wall_med_ms": 1.0
+          "ik_med_ms": 1267.0500000000002,
+          "plan_med_ms": 22495.2,
+          "total_wall_med_ms": 23203.85
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -568,8 +568,8 @@ window.FETCHBENCH_LOCAL_DATA = {
       },
       "phase_totals_ms": {
         "build": 0.0,
-        "ik": 52.0,
-        "plan": 0.0
+        "ik": 85722.30000000003,
+        "plan": 1148856.2000000002
       },
       "audit": "log_in_process",
       "pack_verified": true,
@@ -627,9 +627,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1.0,
-          "plan_med_ms": 0.0,
-          "total_wall_med_ms": 1.0
+          "ik_med_ms": 1789.55,
+          "plan_med_ms": 23639.199999999997,
+          "total_wall_med_ms": 25426.7
         },
         "notes": "Fast-RUA-9B-SFT (Qwen3.5-9B) multi-turn Python RGB-D agent with collision-aware observed-depth VAMP RRT-Connect tool."
       },
@@ -742,9 +742,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1.0,
-          "plan_med_ms": 0.0,
-          "total_wall_med_ms": 1.0
+          "ik_med_ms": 1789.55,
+          "plan_med_ms": 23639.199999999997,
+          "total_wall_med_ms": 25426.7
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -756,8 +756,8 @@ window.FETCHBENCH_LOCAL_DATA = {
       },
       "phase_totals_ms": {
         "build": 0.0,
-        "ik": 52.0,
-        "plan": 0.0
+        "ik": 111263.5,
+        "plan": 1205399.7
       },
       "audit": "log_in_process",
       "pack_verified": true,
@@ -808,9 +808,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1.0,
-          "plan_med_ms": 0.0,
-          "total_wall_med_ms": 1.0
+          "ik_med_ms": 5597.9349999999995,
+          "plan_med_ms": 11892.29,
+          "total_wall_med_ms": 18446.129999999997
         },
         "notes": "Zero-shot \u03c00-FAST-DROID (openpi) on MuJoCo dual-RGB (front-left + calibrated wrist, 15 Hz, exact-mesh audit)."
       },
@@ -923,9 +923,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1.0,
-          "plan_med_ms": 0.0,
-          "total_wall_med_ms": 1.0
+          "ik_med_ms": 5597.9349999999995,
+          "plan_med_ms": 11892.29,
+          "total_wall_med_ms": 18446.129999999997
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -937,8 +937,8 @@ window.FETCHBENCH_LOCAL_DATA = {
       },
       "phase_totals_ms": {
         "build": 0.0,
-        "ik": 52.0,
-        "plan": 0.0
+        "ik": 337036.5900000001,
+        "plan": 665270.94
       },
       "audit": "log_in_process",
       "pack_verified": true,
@@ -986,9 +986,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1.0,
-          "plan_med_ms": 0.0,
-          "total_wall_med_ms": 1.0
+          "ik_med_ms": 4520.43,
+          "plan_med_ms": 4753.8,
+          "total_wall_med_ms": 9212.259999999998
         },
         "notes": "Zero-shot \u03c00.5-DROID (openpi) on MuJoCo dual-RGB (front-left + calibrated wrist, 15 Hz, exact-mesh audit)."
       },
@@ -1101,9 +1101,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1.0,
-          "plan_med_ms": 0.0,
-          "total_wall_med_ms": 1.0
+          "ik_med_ms": 4520.43,
+          "plan_med_ms": 4753.8,
+          "total_wall_med_ms": 9212.259999999998
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -1115,8 +1115,8 @@ window.FETCHBENCH_LOCAL_DATA = {
       },
       "phase_totals_ms": {
         "build": 0.0,
-        "ik": 52.0,
-        "plan": 0.0
+        "ik": 280537.12999999995,
+        "plan": 249869.00000000003
       },
       "audit": "log_in_process",
       "pack_verified": true,

@@ -46,8 +46,8 @@ fairness_declaration:
   fixed_eval_client_version: fetchbench-protocol==2.0.0
 timing_breakdown_ms:
   build_med_ms: 0.0
-  ik_med_ms: 1.0
-  plan_med_ms: 0.0
-  total_wall_med_ms: 1.0
+  ik_med_ms: 2920.8999999999996
+  plan_med_ms: 21781.6
+  total_wall_med_ms: 24185.55
 notes: Fast-RUA-4B-SFT (Qwen3.5-4B) multi-turn Python RGB-D agent with collision-aware
   observed-depth VAMP RRT-Connect tool.
