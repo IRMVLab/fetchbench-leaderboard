@@ -1,11 +1,12 @@
 submission_id: pi05-droid-rgb
-method_name: "\u03C00.5-DROID (Zero-Shot)"
+method_name: π0.5-DROID (Zero-Shot)
 track: closed_loop_vla
 mode: closed-loop-rgb
 protocol_version: '2.0'
 sim_backend: mujoco
 sim_backend_version: mujoco_4.1.0_cpu
 isolation: in_process
+compute_device: gpu
 upstream_assets_commit: 2ed02606aff62372e842d6238517ebc248500da6
 authors:
 - Kevin Black
@@ -38,6 +39,6 @@ timing_breakdown_ms:
   ik_med_ms: 4524.945
   plan_med_ms: 4855.26
   total_wall_med_ms: 9204.46
-notes: "Zero-shot \u03C00.5-DROID (openpi) on MuJoCo 16:9 dual-RGB (unobstructed 3/4\
-  \ exterior + calibrated wrist), verbatim 15 Hz DROID Polymetis velocity control\
-  \ (gain 0.20), closed-loop exact-mesh audit."
+notes: Zero-shot π0.5-DROID (openpi) on MuJoCo 16:9 dual-RGB (unobstructed 3/4 exterior
+  + calibrated wrist), verbatim 15 Hz DROID Polymetis velocity control (gain 0.20),
+  closed-loop exact-mesh audit.

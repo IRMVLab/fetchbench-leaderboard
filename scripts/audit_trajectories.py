@@ -102,7 +102,7 @@ def execution_payload(meta, tasks, record, version):
     fields = ("submission_id", "track", "mode", "repo_url", "commit_sha", "pack_sha256",
               "fairness_declaration", "budget_tier", "timeout_s", "hardware")
     context = {key: meta[key] for key in fields if key in meta}
-    for opt in ("protocol_version", "sim_backend", "upstream_assets_commit", "isolation", "grasp_eval_meta"):
+    for opt in ("protocol_version", "sim_backend", "upstream_assets_commit", "isolation", "compute_device", "grasp_eval_meta"):
         if opt in meta:
             context[opt] = meta[opt]
     body = {"type": "fetchbench.execution", "protocol": version, "context": context,

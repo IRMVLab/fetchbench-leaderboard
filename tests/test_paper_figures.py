@@ -38,6 +38,26 @@ def test_plot_paper_figures_ieee_and_ai(tmp_path):
         assert "Orig. Proto" in tex
         assert "StrictCF" in tex
         assert "Wall (s" in tex
+        if track == "motion_planning":
+            assert "Dev." in tex and "CPU" in tex and "GPU" in tex
+
+    # Compute-class filtering on Track A (--compute cpu / --compute gpu)
+    for comp in ("cpu", "gpu"):
+        out_c = tmp_path / f"trackA_{comp}"
+        rc = ppf.main([
+            "--style", "ieee",
+            "--layout", "double",
+            "--track", "motion_planning",
+            "--mode", "partial-pc",
+            "--compute", comp,
+            "--figures", "pareto",
+            "--formats", "png",
+            "--latex",
+            "--out-dir", str(out_c),
+        ])
+        assert rc == 0
+        tex_c = (out_c / "ieee_motion_planning_partial_pc_table.tex").read_text(encoding="utf-8")
+        assert "Dev." not in tex_c  # single compute class omits redundant Dev. column
 
 
 def test_plot_paper_figures_add_user_run(tmp_path):

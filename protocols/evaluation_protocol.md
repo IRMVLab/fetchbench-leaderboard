@@ -50,7 +50,9 @@ Every task is assigned to exactly one mutually exclusive bucket (sum = 52), enfo
 | `retrieval_plan_fail` | Grasp and retract held contact, but retrieval produced no path under budget. |
 | `physical_grasp_slip` | Grasp acquisition, retract lift, or object holding failed without a colliding retrieval path. |
 
-## Computation budget and hardware
+## Computation budget, compute class, and hardware
+
+Every submission declares its algorithm **compute class** via `compute_device` (`cpu` for pure-CPU methods with zero GPU usage such as OMPL and VAMP; `gpu` for CUDA/GPU-accelerated methods such as cuRobo, neural motion planners, neural grasp networks, VLA, and VLM agents). Even when evaluated on a shared GPU reference host for uniform hardware provenance, CPU-only methods are attributed to their CPU model and thread count (never the idle host GPU), receive separate **`♛ CPU SOTA`** / **`♛ GPU SOTA`** crowns whenever both classes coexist (notably in Track A Motion Planning), and are visually distinguished in Pareto plots (`■` CPU-only vs `●` GPU) and exported LaTeX tables.
 
 Per-task wall time is measured by a synchronized monotonic clock on the evaluator (`total_wall_ms == build_ms + ik_ms + plan_ms` within `1e-6` ms). One timeout budget is shared across approach and retrieval:
 

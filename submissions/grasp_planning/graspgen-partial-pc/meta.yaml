@@ -6,6 +6,7 @@ protocol_version: '2.0'
 sim_backend: mujoco
 sim_backend_version: mujoco_4.1.0_cpu
 isolation: external_tcp
+compute_device: gpu
 upstream_assets_commit: 2ed02606aff62372e842d6238517ebc248500da6
 authors:
 - Adithyavairavan Murali

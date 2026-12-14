@@ -39,6 +39,7 @@ INK_SUBTLE = "#6B7885"
 SPINE_COLOR = "#9EABB6"
 GRID_COLOR = "#EDF1F4"
 FRONTIER_COLOR = "#2F5E57"
+GPU_FRONTIER_COLOR = "#9B6450"
 DOMINATED_COLOR = "#A5B2BD"
 USER_COLOR = "#943E4C"
 
@@ -188,6 +189,15 @@ def canonical_obs(mode: str) -> str:
     return "partial-pc"
 
 
+def compute_of(entry: dict[str, Any]) -> str:
+    meta = entry.get("meta", {})
+    dev = meta.get("compute_device")
+    if dev in ("cpu", "gpu"):
+        return str(dev)
+    gpu = str((meta.get("hardware") or {}).get("gpu", "")).strip().lower()
+    return "cpu" if (not gpu or gpu.startswith(("none", "cpu", "n/a", "unknown"))) else "gpu"
+
+
 def fmt_sec(ms: float | None) -> str:
     if ms is None:
         return "—"
@@ -204,8 +214,11 @@ def fmt_sec(ms: float | None) -> str:
 def short_method_name(name: str) -> str:
     return (
         name.replace("curobo_v2_fast (1451-sph FR3)", "cuRobo-v2 (1451-sph)")
+        .replace("curobo_v2_fast (61-sph FR3)", "cuRobo-v2 (61-sph)")
         .replace("curobo_v2_fast (61-sph default)", "cuRobo-v2 (61-sph)")
         .replace("GraspGen + curobo_v2_fast (1451-sph)", "GraspGen + cuRobo-v2")
+        .replace("EdgeGraspNet + curobo_v2_fast (1451-sph)", "EdgeGraspNet + cuRobo-v2")
+        .replace("Neural MP (TTO + In-Hand)", "Neural MP")
     )
 
 
@@ -380,6 +393,7 @@ def plot_pareto(
     pool = all_mode_entries if use_multi else entries
 
     pts = []
+    has_mixed_compute = len({compute_of(e) for e in pool}) > 1
     for idx, e in enumerate(pool):
         tm = e["summary"].get("timing_breakdown_ms") or {}
         wall_ms = tm.get("total_wall_med_ms")
@@ -387,12 +401,19 @@ def plot_pareto(
         if not wall_ms or wall_ms <= 0 or m_obj is None:
             continue
         obs = canonical_obs(e["meta"]["mode"])
+        dev = compute_of(e)
         color = MODE_STYLE[obs][0] if use_multi else assign_color(e, palette, idx)
-        marker = "*" if e.get("_is_user") else (MODE_STYLE[obs][1] if use_multi else "o")
+        if e.get("_is_user"):
+            marker = "*"
+        elif use_multi:
+            marker = MODE_STYLE[obs][1]
+        else:
+            marker = "s" if (has_mixed_compute and dev == "cpu") else "o"
         pts.append({
             "entry": e,
             "name": short_method_name(e["meta"]["method_name"]),
             "obs": obs,
+            "dev": dev,
             "sec": float(wall_ms) / 1000.0,
             "pct": float(m_obj["pct"]),
             "color": color,
@@ -437,7 +458,32 @@ def plot_pareto(
     ax.set_ylim(y_lo, y_hi)
 
     # Frontier envelope or cross-modality degradation paths
+    def _calc_frontier(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        best_v = -1.0
+        for item in items:
+            if item["pct"] > best_v:
+                best_v = item["pct"]
+                out.append(item)
+        return out
+
+    def _draw_frontier(fr: list[dict[str, Any]], color: str, label: str, *, fill: bool) -> None:
+        if len(fr) <= 1:
+            return
+        fx = [f["sec"] for f in fr]
+        fy = [f["pct"] for f in fr]
+        if fill and (len(fr) >= 3 or (math.log10(fx[-1]) - math.log10(fx[0]) >= 0.25)):
+            ax.fill_between(fx, [y_lo] * len(fx), fy, color=color, alpha=0.045, linewidth=0, zorder=1)
+        ax.plot(
+            fx, fy,
+            linestyle="-", color=color, linewidth=1.45, alpha=0.86,
+            solid_capstyle="round", solid_joinstyle="round",
+            label=label, zorder=3,
+        )
+
     frontier: list[dict[str, Any]] = []
+    cpu_frontier: list[dict[str, Any]] = []
+    gpu_frontier: list[dict[str, Any]] = []
     if use_multi:
         by_method: dict[str, list[dict[str, Any]]] = {}
         for d in pts:
@@ -453,28 +499,20 @@ def plot_pareto(
                 linewidth=0.85 if len(by_method) > 5 else 1.15,
                 alpha=0.55 if len(by_method) > 5 else 0.85, zorder=2,
             )
+    elif has_mixed_compute:
+        cpu_frontier = _calc_frontier([d for d in pts if d["dev"] == "cpu"])
+        gpu_frontier = _calc_frontier([d for d in pts if d["dev"] == "gpu"])
+        frontier = cpu_frontier + gpu_frontier
+        _draw_frontier(cpu_frontier, FRONTIER_COLOR, "CPU frontier", fill=True)
+        _draw_frontier(gpu_frontier, GPU_FRONTIER_COLOR, "GPU frontier", fill=False)
     else:
-        best = -1.0
-        for d in pts:
-            if d["pct"] > best:
-                best = d["pct"]
-                frontier.append(d)
-        if len(frontier) > 1:
-            fx = [f["sec"] for f in frontier]
-            fy = [f["pct"] for f in frontier]
-            if len(frontier) >= 3 or (math.log10(fx[-1]) - math.log10(fx[0]) >= 0.25):
-                ax.fill_between(fx, [y_lo] * len(fx), fy, color=FRONTIER_COLOR, alpha=0.045, linewidth=0, zorder=1)
-            ax.plot(
-                fx, fy,
-                linestyle="-", color=FRONTIER_COLOR, linewidth=1.45, alpha=0.86,
-                solid_capstyle="round", solid_joinstyle="round",
-                label="Pareto frontier", zorder=3,
-            )
+        frontier = _calc_frontier(pts)
+        _draw_frontier(frontier, FRONTIER_COLOR, "Pareto frontier", fill=True)
 
     frontier_ids = {id(f) for f in frontier}
     dense_single = (not use_multi) and len(pts) > 6
 
-    # Visual hierarchy: when dense (>6), quiet muted slate for dominated points so frontier & user pop cleanly
+    # Visual hierarchy: when dense (>6), quiet muted slate for dominated points so frontier(s) & user pop cleanly
     seen_legend: set[str] = set()
     has_dom = False
     draw_pts = sorted(pts, key=lambda d: (id(d) in frontier_ids or d["is_user"]))
@@ -490,13 +528,14 @@ def plot_pareto(
             seen_legend.add(lbl)
         base_ms = 46 if width_in >= 5.0 else 36
         ms = 120 if d["is_user"] else (base_ms * 0.56 if is_dom else base_ms)
+        fr_color = GPU_FRONTIER_COLOR if (has_mixed_compute and d["dev"] == "gpu") else FRONTIER_COLOR
         dot_color = USER_COLOR if d["is_user"] else (
-            DOMINATED_COLOR if is_dom else (FRONTIER_COLOR if dense_single else d["color"])
+            DOMINATED_COLOR if is_dom else (fr_color if dense_single else d["color"])
         )
         if (is_fr and dense_single) or d["is_user"]:
             ax.scatter(
                 [d["sec"]], [d["pct"]],
-                s=ms * 2.4, c=dot_color, marker="o", alpha=0.14, linewidths=0, zorder=4,
+                s=ms * 2.4, c=dot_color, marker=d["marker"], alpha=0.14, linewidths=0, zorder=4,
             )
         ax.scatter(
             [d["sec"]], [d["pct"]],
@@ -505,7 +544,16 @@ def plot_pareto(
             edgecolors="white", linewidths=0.7 if is_dom else 1.05,
             zorder=3 if is_dom else (6 if d["is_user"] else 5), label=lbl,
         )
-    if has_dom:
+    if (not use_multi) and has_mixed_compute:
+        if len(cpu_frontier) <= 1:
+            ax.scatter([], [], s=32, c=FRONTIER_COLOR, marker="s", edgecolors="white", linewidths=0.7, label="CPU frontier")
+        if len(gpu_frontier) <= 1:
+            ax.scatter([], [], s=32, c=GPU_FRONTIER_COLOR, marker="o", edgecolors="white", linewidths=0.7, label="GPU frontier")
+        if has_dom:
+            ax.scatter([], [], s=24, c=DOMINATED_COLOR, alpha=0.72, edgecolors="white", linewidths=0.6, label="Other methods")
+        ax.scatter([], [], s=22, c=INK_MUTED, marker="s", edgecolors="white", linewidths=0.5, label="CPU-only")
+        ax.scatter([], [], s=22, c=INK_MUTED, marker="o", edgecolors="white", linewidths=0.5, label="GPU")
+    elif has_dom:
         ax.scatter([], [], s=24, c=DOMINATED_COLOR, alpha=0.72, edgecolors="white", linewidths=0.6, label="Other methods")
 
     # Measure exact axes geometry in points so collision boxes match rendered glyphs accurately
@@ -858,7 +906,12 @@ def plot_timing(
         return []
     n_rows = len(valid)
     y_pos = np.arange(n_rows)[::-1]
-    labels = [short_method_name(e["meta"]["method_name"]) for e in valid]
+    mixed_compute = len({compute_of(e) for e in valid}) > 1
+    labels = [
+        f"{short_method_name(e['meta']['method_name'])} [{compute_of(e).upper()}]"
+        if mixed_compute else short_method_name(e["meta"]["method_name"])
+        for e in valid
+    ]
     has_totals = all(isinstance(e.get("phase_totals_ms"), dict) for e in valid)
 
     phase_secs: dict[str, np.ndarray] = {}
@@ -1011,6 +1064,7 @@ def _tex_escape(text: str) -> str:
         .replace("&", r"\&")
         .replace("%", r"\%")
         .replace("#", r"\#")
+        .replace("π", r"$\pi$")
     )
 
 
@@ -1064,6 +1118,7 @@ def build_latex_table(
         return txt
 
     env = "table*" if style == "ieee" else "table"
+    mixed_compute = len({compute_of(e) for e in ordered}) > 1
     lines = [
         "% Generated by FetchBench++ scripts/plot_paper_figures.py (requires \\usepackage{booktabs})",
         rf"\begin{{{env}}}[t]",
@@ -1071,19 +1126,24 @@ def build_latex_table(
         rf"\caption{{FetchBench++ v2.0 results on \textbf{{{_tex_escape(TRACK_LABELS[track])}}} under \textbf{{{MODE_LABELS[mode]}}} (52 fixed tasks, MuJoCo 35\,N, C++17 exact triangle-mesh audit). \textbf{{Bold}}: best; \underline{{underline}}: second best.}}",
         rf"\label{{tab:fetchbench_{track}_{mode.replace('-', '_')}}}",
         r"\resizebox{\linewidth}{!}{%",
-        r"\begin{tabular}{lccccccc c}",
+        r"\begin{tabular}{lc ccccccc c}" if mixed_compute else r"\begin{tabular}{lccccccc c}",
         r"\toprule",
-        r" & \multicolumn{3}{c}{Task Success (\% $\uparrow$)} & \multicolumn{2}{c}{Pure Plan (\% $\uparrow$)} & \multicolumn{2}{c}{GT Col. (\% $\downarrow$)} & \\",
-        r"\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
-        r"Method & Fetch ($z\&x$) & Orig. Proto ($z\&x\&e$) & StrictCF & App & Ret & App & Ret & Wall (s $\downarrow$) \\",
+        (r" & & \multicolumn{3}{c}{Task Success (\% $\uparrow$)} & \multicolumn{2}{c}{Pure Plan (\% $\uparrow$)} & \multicolumn{2}{c}{GT Col. (\% $\downarrow$)} & \\"
+         if mixed_compute else
+         r" & \multicolumn{3}{c}{Task Success (\% $\uparrow$)} & \multicolumn{2}{c}{Pure Plan (\% $\uparrow$)} & \multicolumn{2}{c}{GT Col. (\% $\downarrow$)} & \\"),
+        r"\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}" if mixed_compute else r"\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
+        (r"Method & Dev. & Fetch ($z\&x$) & Orig. Proto ($z\&x\&e$) & StrictCF & App & Ret & App & Ret & Wall (s $\downarrow$) \\"
+         if mixed_compute else
+         r"Method & Fetch ($z\&x$) & Orig. Proto ($z\&x\&e$) & StrictCF & App & Ret & App & Ret & Wall (s $\downarrow$) \\"),
         r"\midrule",
     ]
     for e in ordered:
         name = _tex_escape(short_method_name(e["meta"]["method_name"]))
         if e.get("_is_user"):
             name = rf"\textbf{{{name}}}"
+        dev_col = f" & {compute_of(e).upper()}" if mixed_compute else ""
         row_cells = [fmt_cell(e, k) for k, _ in cols]
-        lines.append(f"{name} & " + " & ".join(row_cells) + r" \\")
+        lines.append(f"{name}{dev_col} & " + " & ".join(row_cells) + r" \\")
     lines.extend([
         r"\bottomrule",
         r"\end{tabular}%",
@@ -1105,6 +1165,8 @@ def main(argv: list[str] | None = None) -> int:
         default="motion_planning",
     )
     parser.add_argument("--mode", choices=MODES, default="partial-pc")
+    parser.add_argument("--compute", choices=("all", "cpu", "gpu"), default="all",
+                        help="Filter methods by compute class: all, cpu (CPU-only), or gpu")
     parser.add_argument("--metric", choices=tuple(METRIC_LABELS.keys()), default="strict_cf_success")
     parser.add_argument(
         "--figures", nargs="+",
@@ -1124,6 +1186,8 @@ def main(argv: list[str] | None = None) -> int:
 
     payload = json.loads(args.data.read_text(encoding="utf-8"))
     all_entries = [e for e in payload["entries"] if e["meta"]["track"] == args.track]
+    if args.compute != "all":
+        all_entries = [e for e in all_entries if compute_of(e) == args.compute]
 
     for i, rdir in enumerate(args.add_run):
         lbl = args.add_label[i] if i < len(args.add_label) else rdir.name

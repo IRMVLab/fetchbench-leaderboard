@@ -60,6 +60,12 @@
         "docker"
       ]
     },
+    "compute_device": {
+      "enum": [
+        "cpu",
+        "gpu"
+      ]
+    },
     "upstream_assets_commit": {
       "type": "string",
       "pattern": "^[a-f0-9]{40}$"

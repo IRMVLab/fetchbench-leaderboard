@@ -59,6 +59,10 @@ def test_real_v2_submissions_validate_and_build(tmp_path, monkeypatch):
         "closed_loop_vla": 2,
         "agentic_rua": 4,
     }
+    cpu_subs = [p.name for p in paths if yaml.safe_load((p / "meta.yaml").read_text())["compute_device"] == "cpu"]
+    gpu_subs = [p.name for p in paths if yaml.safe_load((p / "meta.yaml").read_text())["compute_device"] == "gpu"]
+    assert len(cpu_subs) == 12 and len(gpu_subs) == 48
+    assert all(name.startswith(("ompl-", "vamp-")) for name in cpu_subs)
 
     out = tmp_path / "leaderboard.json"
     payload = build(ROOT / "submissions", out, download=True)
@@ -228,3 +232,10 @@ def test_tier1_tamper_fails_closed(tmp_path, monkeypatch):
         manifest_p.write_text(json.dumps(m, indent=2), encoding="utf-8")
         with pytest.raises(ValidationError, match="signature verification failed"):
             validate_submission(copied, allow_maintainer_tier1=True, download=True)
+    # Tampering compute_device must fail signature verification
+    copied2 = Path(shutil.copytree(sample, tmp_path / "tamper_dev" / sample.parent.name / sample.name))
+    meta = yaml.safe_load((copied2 / "meta.yaml").read_text(encoding="utf-8"))
+    meta["compute_device"] = "cpu" if meta.get("compute_device") == "gpu" else "gpu"
+    (copied2 / "meta.yaml").write_text(yaml.safe_dump(meta, sort_keys=False), encoding="utf-8")
+    with pytest.raises(ValidationError, match="signature verification failed"):
+        validate_submission(copied2, allow_maintainer_tier1=True, download=True)

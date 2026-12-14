@@ -63,7 +63,8 @@ python -m pip install '.[protocol]'
      --affiliation "Your Lab" \
      --paper-url "https://arxiv.org/abs/xxxx.xxxxx" \
      --repo-url "https://github.com/your-org/your-repo" \
-     --commit-sha "<40位公开仓库commit SHA>"
+     --commit-sha "<40位公开仓库commit SHA>" \
+     --compute-device cpu   # 或 gpu（明确区分纯 CPU 与 GPU 加速方法）
    ```
    申请 **Tier 2**（`tier2_traj_audited`）时，请一并附上评测端签名的 `execution_receipt.json` 以及 `trajectories.npz`（≤ 5 MB）或经校验的 GitHub Release `trajectories.manifest.json`；Protocol v2.0 赛道 B Tier 1–2 支持以评测端签名的 `grasp_diag`（或完整 `grasp_candidates`）校验 `SO(3)` 合法性与候选上限。
 4. **本地校验并提交纯数据 PR**：

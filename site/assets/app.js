@@ -10,6 +10,11 @@ const observation = mode => {
   return mode.endsWith("-Mesh") ? "exact-mesh" : mode.endsWith("-Full-PC") ? "full-pc" : "partial-pc";
 };
 const backendOf = meta => meta.sim_backend || "mujoco";
+const computeOf = meta => {
+  if (meta.compute_device === "cpu" || meta.compute_device === "gpu") return meta.compute_device;
+  const g = (meta.hardware?.gpu || "").trim();
+  return (!g || /^(none|cpu|n\/a|unknown)/i.test(g)) ? "cpu" : "gpu";
+};
 const BACKEND_LABELS = { mujoco: "MuJoCo" };
 const TRACK_MODE = {
   joint_grasp_motion: "partial-pc",
@@ -105,12 +110,16 @@ const I18N = {
     },
     filter_budget: "Budget",
     filter_tier: "Verification",
-    filter_gpu: "GPU",
+    filter_compute: "Compute",
+    filter_gpu: "Hardware",
     filter_search: "Search",
     search_placeholder: "Method or author",
     all_budgets: "All budgets",
     all_tiers: "All tiers",
-    all_gpus: "All GPUs",
+    all_compute: "All compute",
+    compute_cpu: "CPU-only",
+    compute_gpu: "GPU",
+    all_gpus: "All hardware",
     budget_official_60s: "Official 60s",
     budget_fast_5s: "Fast ≤5s",
     budget_custom: "Custom",
@@ -126,7 +135,8 @@ const I18N = {
       tier3_log_verified: ["tier3", "🥉", "Tier 3", "Log verified"],
       tier4_paper_reported: ["tier4", "⚪", "Tier 4", "Paper reported"],
     },
-    hw_warning: "⚠ Cross-hardware comparison · filter by GPU to compare timings cleanly.",
+    hw_warning: "⚠ Cross-hardware comparison · filter by Hardware to compare timings cleanly.",
+    hw_mixed_compute: "Mixed CPU-only & GPU methods · filter by Compute to compare within the same compute class.",
     result_count: (n, modeLabel) => `${n} ${n === 1 ? "result" : "results"} in ${modeLabel} · 52 tasks per result`,
     col_method: "Method / evidence",
     col_fetch: "Fetch",
@@ -137,13 +147,21 @@ const I18N = {
     col_mesh_col: "GT mesh col.",
     col_wall: "Wall med.",
     col_wall_sub: "s · B / IK / P",
-    col_hw: "Budget / GPU",
+    col_hw: "Budget / Compute",
     col_app: "App",
     col_ret: "Ret",
+    badge_cpu: "CPU",
+    badge_gpu: "GPU",
+    badge_cpu_tip: hw => `CPU-only method (0 GPU used) · ${hw}`,
+    badge_gpu_tip: hw => `GPU-accelerated method · ${hw}`,
     badge_in_process: "In-process",
     badge_in_process_tip: "Maintainer reference run executed in-process (not container-isolated)",
     badge_synthetic: "Synthetic",
-    badge_sota_tip: "Top signed StrictCF result for this mode, budget and hardware",
+    badge_sota_tip: "Top signed StrictCF result for this mode, compute class, budget and hardware",
+    badge_sota_cpu: "♛ CPU SOTA",
+    badge_sota_gpu: "♛ GPU SOTA",
+    badge_sota_cpu_tip: "Top signed CPU-only StrictCF result on matching CPU hardware",
+    badge_sota_gpu_tip: "Top signed GPU-accelerated StrictCF result on matching GPU hardware",
     link_code: "Code ↗",
     link_upstream: "Upstream ↗",
     link_paper: "Paper ↗",
@@ -171,7 +189,11 @@ const I18N = {
     scale_zoom: "Auto-zoom",
     pareto_frontier: "Pareto frontier",
     legend_frontier: n => `Pareto frontier (${n})`,
+    legend_cpu_frontier: n => `CPU frontier (${n})`,
+    legend_gpu_frontier: n => `GPU frontier (${n})`,
     legend_dominated: n => `Other methods (${n})`,
+    legend_cpu_shape: n => `CPU-only (${n})`,
+    legend_gpu_shape: n => `GPU (${n})`,
     legend_hidden_labels: (shown, total) => `${shown}/${total} labeled · hover to spotlight · drag to zoom`,
     legend_drag_hint: "Hover to spotlight · Drag box to zoom",
     plot_zoomed_badge: "Zoomed · double-click to reset",
@@ -189,6 +211,7 @@ const I18N = {
     },
     tt_wall: "Wall median",
     tt_mode: "Scene input",
+    tt_compute: "Compute",
     tt_breakdown: "Build / IK / Plan",
     tt_col: "GT Col (App / Ret)",
     tt_click: "Click to inspect",
@@ -225,7 +248,11 @@ const I18N = {
     drawer_sphere: "Sphere YAML SHA",
     drawer_evidence: "Evidence checked",
     drawer_commit: "Commit SHA",
+    drawer_compute: "Compute class",
+    drawer_compute_cpu: "CPU-only (0 GPU used)",
+    drawer_compute_gpu: "GPU-accelerated",
     drawer_hw: "Hardware",
+    drawer_host_gpu_unused: "host GPU unused",
     drawer_notes: "Notes",
     drawer_signed: "Signed",
     drawer_hidden: "Hidden Tier-2",
@@ -368,12 +395,16 @@ const I18N = {
     },
     filter_budget: "时间预算",
     filter_tier: "验证等级",
-    filter_gpu: "GPU 硬件",
+    filter_compute: "算力类型",
+    filter_gpu: "硬件平台",
     filter_search: "搜索",
     search_placeholder: "方法名或作者",
     all_budgets: "全部预算",
     all_tiers: "全部等级",
-    all_gpus: "全部 GPU",
+    all_compute: "全部算力",
+    compute_cpu: "纯 CPU",
+    compute_gpu: "GPU 加速",
+    all_gpus: "全部硬件",
     budget_official_60s: "官方 60s",
     budget_fast_5s: "快速 ≤5s",
     budget_custom: "自定义",
@@ -389,7 +420,8 @@ const I18N = {
       tier3_log_verified: ["tier3", "🥉", "Tier 3", "全量日志校验"],
       tier4_paper_reported: ["tier4", "⚪", "Tier 4", "论文报告值"],
     },
-    hw_warning: "⚠ 当前混合了不同 GPU 硬件 · 请筛选 GPU 后再横向比较耗时。",
+    hw_warning: "⚠ 当前混合了不同硬件平台 · 请筛选「硬件平台」后再横向对比耗时。",
+    hw_mixed_compute: "当前同时包含纯 CPU 与 GPU 加速方法 · 可按「算力类型」分别横向对比耗时。",
     result_count: (n, modeLabel) => `${modeLabel} 共 ${n} 条记录 · 每条包含完整 52 题`,
     col_method: "方法 / 验证凭证",
     col_fetch: "取出率",
@@ -400,13 +432,21 @@ const I18N = {
     col_mesh_col: "精确网格碰撞",
     col_wall: "中位耗时",
     col_wall_sub: "s · 构图/IK/规划",
-    col_hw: "预算 / GPU",
+    col_hw: "预算 / 算力",
     col_app: "接近",
     col_ret: "回撤",
+    badge_cpu: "CPU",
+    badge_gpu: "GPU",
+    badge_cpu_tip: hw => `纯 CPU 方法（零 GPU 占用）· ${hw}`,
+    badge_gpu_tip: hw => `GPU 加速方法 · ${hw}`,
     badge_in_process: "进程内基线",
     badge_in_process_tip: "维护者在同进程中运行的参考基线（非容器隔离）",
     badge_synthetic: "合成示例",
-    badge_sota_tip: "同模态、预算与硬件组内签名复现 StrictCF 第一名",
+    badge_sota_tip: "同模态、算力类型、预算与硬件组内签名复现 StrictCF 第一名",
+    badge_sota_cpu: "♛ CPU SOTA",
+    badge_sota_gpu: "♛ GPU SOTA",
+    badge_sota_cpu_tip: "同 CPU 硬件组内纯 CPU 方法 StrictCF 第一名",
+    badge_sota_gpu_tip: "同 GPU 硬件组内 GPU 加速方法 StrictCF 第一名",
     link_code: "代码 ↗",
     link_upstream: "上游 ↗",
     link_paper: "论文 ↗",
@@ -434,7 +474,11 @@ const I18N = {
     scale_zoom: "自适应缩放",
     pareto_frontier: "帕累托前沿",
     legend_frontier: n => `帕累托前沿 (${n})`,
+    legend_cpu_frontier: n => `CPU 前沿 (${n})`,
+    legend_gpu_frontier: n => `GPU 前沿 (${n})`,
     legend_dominated: n => `非前沿方法 (${n})`,
+    legend_cpu_shape: n => `纯 CPU (${n})`,
+    legend_gpu_shape: n => `GPU 加速 (${n})`,
     legend_hidden_labels: (shown, total) => `已标 ${shown}/${total} 个 · 悬停聚焦 · 拖拽框选放大`,
     legend_drag_hint: "悬停聚焦 · 拖拽框选放大",
     plot_zoomed_badge: "已局部缩放 · 双击重置",
@@ -452,6 +496,7 @@ const I18N = {
     },
     tt_wall: "中位总耗时",
     tt_mode: "观测模态",
+    tt_compute: "算力类型",
     tt_breakdown: "构图 / IK / 规划",
     tt_col: "精确碰撞 (近/回)",
     tt_click: "点击展开行详情",
@@ -488,7 +533,11 @@ const I18N = {
     drawer_sphere: "球模型 YAML SHA",
     drawer_evidence: "已核验凭证",
     drawer_commit: "源码 Commit",
+    drawer_compute: "算力类型",
+    drawer_compute_cpu: "纯 CPU（零 GPU 占用）",
+    drawer_compute_gpu: "GPU 加速",
     drawer_hw: "硬件配置",
+    drawer_host_gpu_unused: "宿主机 GPU 未使用",
     drawer_notes: "备注",
     drawer_signed: "维护者签名",
     drawer_hidden: "隐藏测试集 Tier-2",
@@ -582,7 +631,7 @@ const I18N = {
 };
 
 function readInitialParams() {
-  let lang = "en", track = "joint_grasp_motion", mode = null, scope = "current", labels = "smart";
+  let lang = "en", track = "joint_grasp_motion", mode = null, scope = "current", labels = "smart", compute = "";
   try {
     const q = new URLSearchParams(location.search);
     const ql = q.get("lang");
@@ -599,8 +648,10 @@ function readInitialParams() {
     if (qs === "all" || qs === "current") scope = qs;
     const qlab = q.get("labels");
     if (qlab === "smart" || qlab === "all") labels = qlab;
+    const qc = q.get("compute");
+    if (qc === "cpu" || qc === "gpu") compute = qc;
   } catch {}
-  return { lang, track, mode, scope, labels };
+  return { lang, track, mode, scope, labels, compute };
 }
 
 const initP = readInitialParams();
@@ -614,6 +665,7 @@ const state = {
   scale: "zoom",
   scope: initP.scope,
   labels: initP.labels,
+  compute: initP.compute,
   zoom: null,
   expanded: null,
   modes: { ...TRACK_MODE, ...(initP.mode ? { [initP.track]: initP.mode } : {}) },
@@ -628,6 +680,7 @@ function syncUrl() {
     const params = new URLSearchParams();
     if (state.track !== "joint_grasp_motion") params.set("track", state.track);
     if (activeMode() !== "partial-pc") params.set("mode", activeMode());
+    if (state.compute) params.set("compute", state.compute);
     if (state.lang !== "en") params.set("lang", state.lang);
     const qs = params.toString();
     history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
@@ -636,6 +689,7 @@ function syncUrl() {
 
 const PALETTE = ["#4A6680", "#46736C", "#B07B66", "#7B6D86", "#B69C6E", "#6F8EA3", "#778A74", "#9E6A72"];
 const FRONTIER_COLOR = "#2F5E57";
+const GPU_FRONTIER_COLOR = "#9B6450";
 const MODE_COLORS = { "exact-mesh": "#315A5C", "full-pc": "#6E8FA2", "partial-pc": "#B88B72" };
 
 function methodColor(name) {
@@ -665,6 +719,38 @@ function methodColor(name) {
 
 function shortGpu(gpu) {
   return (gpu || "").replace(/^NVIDIA\s+GeForce\s+/i, "").replace(/^NVIDIA\s+/i, "");
+}
+
+function shortCpu(cpu, threads) {
+  let s = (cpu || "CPU")
+    .replace(/\b\d+-Core Processor\b/i, "")
+    .replace(/\bProcessor\b/i, "")
+    .replace(/\bCPU\b/i, "")
+    .replace(/^AMD\s+/i, "")
+    .replace(/^Intel\(R\)\s+Core\(TM\)\s+/i, "Intel ")
+    .replace(/^Intel\(R\)\s+Xeon\(R\)\s+/i, "Xeon ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (s.length > 18) s = s.slice(0, 17).trimEnd() + "…";
+  return threads ? `${s} · ${threads}T` : s;
+}
+
+function effectiveHardwareLabel(meta) {
+  return computeOf(meta) === "cpu"
+    ? shortCpu(meta.hardware?.cpu, meta.hardware?.num_threads)
+    : shortGpu(meta.hardware?.gpu);
+}
+
+function effectiveHardwareKey(meta) {
+  return computeOf(meta) === "cpu"
+    ? `cpu:${meta.hardware?.cpu || "CPU"} (${meta.hardware?.num_threads || "?"}T)`
+    : `gpu:${meta.hardware?.gpu || "GPU"}`;
+}
+
+function effectiveHardwareOptionText(key) {
+  if (key.startsWith("cpu:")) return `CPU · ${key.slice(4)}`;
+  if (key.startsWith("gpu:")) return `GPU · ${shortGpu(key.slice(4))}`;
+  return key;
 }
 
 function formatSec(ms) {
@@ -818,6 +904,14 @@ function applyLanguage() {
   );
   $("tier").value = tSel;
 
+  const cSel = state.compute || $("compute").value;
+  $("compute").replaceChildren(
+    new Option(dict.all_compute, ""),
+    new Option(dict.compute_cpu, "cpu"),
+    new Option(dict.compute_gpu, "gpu"),
+  );
+  $("compute").value = cSel;
+
   state.showcaseKey = "";
   if (state.data) {
     const release = $("release-state");
@@ -846,26 +940,45 @@ function compareScores(a, b) {
 }
 
 function crownWinners(entries) {
-  const winners = new Map();
-  for (const entry of entries.filter(item => item.meta.verification_tier === TIER1
-    && item.attestation && !item.meta.demo).sort(compareScores)) {
+  const signed = entries.filter(item => item.meta.verification_tier === TIER1
+    && item.attestation && !item.meta.demo).sort(compareScores);
+  const sliceDevices = new Map();
+  for (const entry of signed) {
     const m = entry.meta;
-    const group = JSON.stringify([m.track, observation(m.mode), backendOf(m), m.budget_tier, m.timeout_s,
-      m.hardware.gpu, m.hardware.cpu, m.hardware.num_threads, m.hardware.ram_gb]);
-    if (!winners.has(group)) winners.set(group, `${m.track}/${m.submission_id}`);
+    const sk = `${m.track}|${observation(m.mode)}`;
+    if (!sliceDevices.has(sk)) sliceDevices.set(sk, new Set());
+    sliceDevices.get(sk).add(computeOf(m));
   }
-  return new Set(winners.values());
+  const winners = new Map();
+  const groupWinner = new Map();
+  for (const entry of signed) {
+    const m = entry.meta;
+    const dev = computeOf(m);
+    const hwTuple = dev === "cpu"
+      ? [m.hardware.cpu, m.hardware.num_threads, m.hardware.ram_gb]
+      : [m.hardware.gpu, m.hardware.cpu, m.hardware.num_threads, m.hardware.ram_gb];
+    const group = JSON.stringify([m.track, observation(m.mode), backendOf(m), m.budget_tier, m.timeout_s, dev, ...hwTuple]);
+    if (!groupWinner.has(group)) {
+      groupWinner.set(group, `${m.track}/${m.submission_id}`);
+      const sk = `${m.track}|${observation(m.mode)}`;
+      const mixed = (sliceDevices.get(sk)?.size || 0) > 1;
+      winners.set(`${m.track}/${m.submission_id}`, mixed ? dev : "all");
+    }
+  }
+  return winners;
 }
 
 function filterEntries({ allModes = false } = {}) {
   const query = $("search").value.trim().toLowerCase();
   const curMode = activeMode();
+  const compVal = $("compute") ? $("compute").value : state.compute;
   return state.data.entries.filter(({meta: m}) =>
     m.track === state.track
     && (allModes || observation(m.mode) === curMode)
     && (!$("budget").value || m.budget_tier === $("budget").value)
     && (!$("tier").value || m.verification_tier === $("tier").value)
-    && (!$("gpu").value || m.hardware.gpu === $("gpu").value)
+    && (!compVal || computeOf(m) === compVal)
+    && (!$("gpu").value || effectiveHardwareKey(m) === $("gpu").value)
     && `${m.method_name} ${m.authors.join(" ")} ${m.affiliation}`.toLowerCase().includes(query)
   ).sort((a, b) => {
     const x = rowValue(a, state.sort);
@@ -882,16 +995,21 @@ function currentEntries() {
 
 function visibleGpus() {
   const curMode = activeMode();
+  const compVal = $("compute") ? $("compute").value : state.compute;
   return [...new Set(state.data.entries.filter(({meta}) =>
-    meta.track === state.track && observation(meta.mode) === curMode)
-    .map(({meta}) => meta.hardware.gpu))].sort();
+    meta.track === state.track && observation(meta.mode) === curMode
+    && (!compVal || computeOf(meta) === compVal))
+    .map(({meta}) => effectiveHardwareKey(meta)))].sort();
 }
 
 function fillGpu() {
   const selected = $("gpu").value;
-  const gpus = visibleGpus();
-  $("gpu").replaceChildren(new Option(t().all_gpus, ""), ...gpus.map(gpu => new Option(gpu, gpu)));
-  $("gpu").value = gpus.includes(selected) ? selected : "";
+  const hwKeys = visibleGpus();
+  $("gpu").replaceChildren(
+    new Option(t().all_gpus, ""),
+    ...hwKeys.map(key => new Option(effectiveHardwareOptionText(key), key)),
+  );
+  $("gpu").value = hwKeys.includes(selected) ? selected : "";
 }
 
 function metricCell(row, value, {count = false, denominator = 52, collision = false} = {}) {
@@ -935,14 +1053,21 @@ function renderRow(entry, winners, rank) {
   const bKey = backendOf(m);
   const bBadge = add(badges, "span", "pill backend", BACKEND_LABELS[bKey] || bKey);
   bBadge.title = m.sim_backend_version || bKey;
+  const dev = computeOf(m);
+  const cBadge = add(badges, "span", `pill compute-${dev}`, dev === "cpu" ? dict.badge_cpu : dict.badge_gpu);
+  cBadge.title = dev === "cpu"
+    ? dict.badge_cpu_tip(`${m.hardware.cpu} · ${m.hardware.num_threads}T`)
+    : dict.badge_gpu_tip(`${m.hardware.gpu} · ${m.hardware.cpu}`);
   if (audit === "log_in_process") {
     const iso = add(badges, "span", "pill preview", dict.badge_in_process);
     iso.title = dict.badge_in_process_tip;
   }
   if (m.demo) add(badges, "span", "pill preview", dict.badge_synthetic);
-  if (winners.has(`${m.track}/${m.submission_id}`)) {
-    const crown = add(badges, "span", "pill crown", "♛ SOTA");
-    crown.title = dict.badge_sota_tip;
+  const crownKind = winners.get(`${m.track}/${m.submission_id}`);
+  if (crownKind) {
+    const crownText = crownKind === "cpu" ? dict.badge_sota_cpu : crownKind === "gpu" ? dict.badge_sota_gpu : "♛ SOTA";
+    const crown = add(badges, "span", "pill crown", crownText);
+    crown.title = crownKind === "cpu" ? dict.badge_sota_cpu_tip : crownKind === "gpu" ? dict.badge_sota_gpu_tip : dict.badge_sota_tip;
   }
   for (const link of [external(m.demo ? dict.link_upstream : dict.link_code, m.repo_url), external(dict.link_paper, m.paper_url)]) {
     if (link) badges.append(link);
@@ -964,8 +1089,10 @@ function renderRow(entry, winners, rank) {
     formatSec(summary.timing_breakdown_ms[`${key}_med_ms`])).join(" / "));
   const hardware = add(row, "td", "hardware");
   add(hardware, "span", "", budgetLabel(m.budget_tier));
-  const gpuEl = add(hardware, "small", "", shortGpu(m.hardware.gpu));
-  gpuEl.title = `${m.hardware.gpu} · ${m.hardware.cpu}`;
+  const hwEl = add(hardware, "small", "", effectiveHardwareLabel(m));
+  hwEl.title = dev === "cpu"
+    ? `${dict.drawer_compute_cpu} · ${m.hardware.cpu} (${m.hardware.num_threads}T, ${m.hardware.ram_gb} GB)`
+    : `${m.hardware.gpu} · ${m.hardware.cpu} (${m.hardware.num_threads}T)`;
   return row;
 }
 
@@ -1082,7 +1209,12 @@ function renderDetails({meta: m, summary, phase_totals_ms: phaseTotals, audit, p
   }
   detailTerm(info, dict.drawer_evidence, dict.audit_text[audit] || audit);
   detailTerm(info, dict.drawer_commit, m.commit_sha ?? dict.drawer_unavailable, Boolean(m.commit_sha));
-  detailTerm(info, dict.drawer_hw, `${m.hardware.gpu} · ${m.hardware.cpu} · ${m.hardware.num_threads} threads · ${m.hardware.ram_gb} GB`);
+  const devClass = computeOf(m);
+  detailTerm(info, dict.drawer_compute, devClass === "cpu" ? dict.drawer_compute_cpu : dict.drawer_compute_gpu);
+  const hwText = devClass === "cpu"
+    ? `${m.hardware.cpu} · ${m.hardware.num_threads} threads · ${m.hardware.ram_gb} GB (${dict.drawer_host_gpu_unused})`
+    : `${m.hardware.gpu} · ${m.hardware.cpu} · ${m.hardware.num_threads} threads · ${m.hardware.ram_gb} GB`;
+  detailTerm(info, dict.drawer_hw, hwText);
   if (m.notes) detailTerm(info, dict.drawer_notes, m.notes);
   if (attestation) {
     const link = external(dict.drawer_repro, attestation.reproduction_url);
@@ -1145,14 +1277,17 @@ function showTooltip(dot, cx, cy, svgW, svgH, color) {
   head.append(document.createTextNode(m.method_name));
   const grid = add(tt, "div", "tt-grid");
   const pair = (k, v) => { add(grid, "span", "tt-k", k); add(grid, "span", "tt-v", v); };
+  const dev = computeOf(m);
+  const hwShort = effectiveHardwareLabel(m);
   pair(dict.tt_mode, dict.mode_names[obsKey] || obsKey);
+  pair(dict.tt_compute, dev === "cpu" ? `${dict.compute_cpu} · ${hwShort}` : `${dict.compute_gpu} · ${hwShort}`);
   pair("StrictCF", `${percent(metrics.strict_cf_success.pct)} (${metrics.strict_cf_success.count}/${metrics.strict_cf_success.denominator ?? n})`);
   if (metrics.official_zxe) pair(`${dict.col_official} (z&x&e)`, `${percent(metrics.official_zxe.pct)} (${metrics.official_zxe.count}/${metrics.official_zxe.denominator ?? n})`);
   pair(`${dict.col_fetch} (z&x)`, `${percent(metrics.official_success.pct)} (${metrics.official_success.count}/${metrics.official_success.denominator ?? n})`);
   pair(dict.tt_wall, `${formatSec(tm.total_wall_med_ms)} s`);
   pair(dict.tt_breakdown, `${formatSec(tm.build_med_ms)} / ${formatSec(tm.ik_med_ms)} / ${formatSec(tm.plan_med_ms)} s`);
   pair(dict.tt_col, `${percent(metrics.app_gt_mesh_col.pct)} / ${percent(metrics.ret_gt_mesh_col.pct)}`);
-  add(tt, "div", "tt-foot", `${BACKEND_LABELS[backendOf(m)] || backendOf(m)} · ${shortGpu(m.hardware.gpu)} · ${dict.tt_click}`);
+  add(tt, "div", "tt-foot", `${BACKEND_LABELS[backendOf(m)] || backendOf(m)} · ${dev.toUpperCase()} · ${hwShort} · ${dict.tt_click}`);
   tt.hidden = false;
   const stage = tt.parentElement;
   const px = (cx / svgW) * stage.clientWidth;
@@ -1387,12 +1522,20 @@ function drawPlot(entries) {
   $("export-svg-btn").hidden = false;
   if (resetZoomBtn) resetZoomBtn.hidden = !state.zoom;
 
-  let best = -1;
-  const frontier = isAll ? [] : dots.filter(dot => {
-    if (dot.pct <= best) return false;
-    best = dot.pct;
-    return true;
-  });
+  const computeFrontier = (list) => {
+    let bestPct = -1;
+    return list.filter(dot => {
+      if (dot.pct <= bestPct) return false;
+      bestPct = dot.pct;
+      return true;
+    });
+  };
+  const cpuDotsCount = dots.filter(d => computeOf(d.entry.meta) === "cpu").length;
+  const gpuDotsCount = dots.length - cpuDotsCount;
+  const hasMixedCompute = cpuDotsCount > 0 && gpuDotsCount > 0;
+  const cpuFrontier = (isAll || !hasMixedCompute) ? [] : computeFrontier(dots.filter(d => computeOf(d.entry.meta) === "cpu"));
+  const gpuFrontier = (isAll || !hasMixedCompute) ? [] : computeFrontier(dots.filter(d => computeOf(d.entry.meta) === "gpu"));
+  const frontier = isAll ? [] : (hasMixedCompute ? [...cpuFrontier, ...gpuFrontier] : computeFrontier(dots));
   const frontierSet = new Set(frontier);
 
   const compact = window.matchMedia("(max-width: 620px)").matches;
@@ -1495,17 +1638,24 @@ function drawPlot(entries) {
   }
 
   const clippedLayer = svgNode("g", {"clip-path": "url(#plot-area-clip)"});
-  if (frontier.length > 1) {
-    const pts = frontier.map(d => `${x(d.time).toFixed(1)},${y(d.pct).toFixed(1)}`);
-    if (frontier.length >= 3 || Math.log10(frontier.at(-1).time) - Math.log10(frontier[0].time) >= 0.25) {
+  const drawFrontierCurve = (frList, cls, withArea) => {
+    if (frList.length <= 1) return;
+    const pts = frList.map(d => `${x(d.time).toFixed(1)},${y(d.pct).toFixed(1)}`);
+    if (withArea && (frList.length >= 3 || Math.log10(frList.at(-1).time) - Math.log10(frList[0].time) >= 0.25)) {
       const polyPts = [
-        `${x(frontier[0].time).toFixed(1)},${box.bottom.toFixed(1)}`,
+        `${x(frList[0].time).toFixed(1)},${box.bottom.toFixed(1)}`,
         ...pts,
-        `${x(frontier.at(-1).time).toFixed(1)},${box.bottom.toFixed(1)}`,
+        `${x(frList.at(-1).time).toFixed(1)},${box.bottom.toFixed(1)}`,
       ].join(" ");
       clippedLayer.append(svgNode("polygon", {points: polyPts, fill: "url(#pareto-area-grad)"}));
     }
-    clippedLayer.append(svgNode("polyline", {points: pts.join(" "), class: "pareto-line"}));
+    clippedLayer.append(svgNode("polyline", {points: pts.join(" "), class: cls}));
+  };
+  if (hasMixedCompute && !isAll) {
+    drawFrontierCurve(cpuFrontier, "pareto-line", true);
+    drawFrontierCurve(gpuFrontier, "pareto-line gpu", false);
+  } else {
+    drawFrontierCurve(frontier, "pareto-line", true);
   }
 
   const gapLines = [];
@@ -1743,27 +1893,48 @@ function drawPlot(entries) {
     const highlight = isFrontier || (isAll && dot.obs === curMode);
     const denseSingle = !isAll && dots.length > 6;
     const isDominated = denseSingle && !isFrontier;
+    const isCpu = computeOf(dot.entry.meta) === "cpu";
+    const frontierAccent = (hasMixedCompute && !isCpu) ? GPU_FRONTIER_COLOR : FRONTIER_COLOR;
     const dotRadius = isDominated ? 5.2 : (denseSingle ? 7.2 : 7.0);
-    const visualColor = denseSingle ? (isFrontier ? FRONTIER_COLOR : "#94a3b8") : dot.color;
-    const tooltipColor = denseSingle && isFrontier ? FRONTIER_COLOR : dot.color;
+    const visualColor = denseSingle ? (isFrontier ? frontierAccent : "#94a3b8") : dot.color;
+    const tooltipColor = denseSingle && isFrontier ? frontierAccent : dot.color;
+    const useSquare = hasMixedCompute && isCpu;
 
     const group = svgNode("g", {
       class: `dot-group${isDominated ? " is-dominated" : ""}`,
       tabindex: "0", role: "button",
       "data-dot-idx": String(dot.idx),
-      "aria-label": `${dot.entry.meta.method_name} · ${percent(dot.pct)} · ${formatSec(dot.time)} s`,
+      "aria-label": `${dot.entry.meta.method_name} (${isCpu ? "CPU" : "GPU"}) · ${percent(dot.pct)} · ${formatSec(dot.time)} s`,
     });
     if (highlight) {
-      group.append(svgNode("circle", {
-        cx, cy, r: dotRadius + 4.8, fill: visualColor, "fill-opacity": "0.14", stroke: "none",
-      }));
+      if (useSquare) {
+        const hs = (dotRadius + 4.4) * 1.85;
+        group.append(svgNode("rect", {
+          x: cx - hs / 2, y: cy - hs / 2, width: hs, height: hs, rx: 4,
+          fill: visualColor, "fill-opacity": "0.14", stroke: "none",
+        }));
+      } else {
+        group.append(svgNode("circle", {
+          cx, cy, r: dotRadius + 4.8, fill: visualColor, "fill-opacity": "0.14", stroke: "none",
+        }));
+      }
     }
-    const circle = svgNode("circle", {
-      cx, cy, r: dotRadius, fill: visualColor, stroke: "#ffffff", "stroke-width": isDominated ? 1.6 : 2.2,
-      filter: isDominated ? "" : "url(#aa-dot-shadow)", class: "dot-node",
-    });
-    if (isDominated) circle.style.setProperty("--dot-accent", dot.color);
-    group.append(circle);
+    let shapeEl;
+    if (useSquare) {
+      const side = dotRadius * 1.82;
+      shapeEl = svgNode("rect", {
+        x: cx - side / 2, y: cy - side / 2, width: side, height: side, rx: 2.2,
+        fill: visualColor, stroke: "#ffffff", "stroke-width": isDominated ? 1.6 : 2.2,
+        filter: isDominated ? "" : "url(#aa-dot-shadow)", class: "dot-node",
+      });
+    } else {
+      shapeEl = svgNode("circle", {
+        cx, cy, r: dotRadius, fill: visualColor, stroke: "#ffffff", "stroke-width": isDominated ? 1.6 : 2.2,
+        filter: isDominated ? "" : "url(#aa-dot-shadow)", class: "dot-node",
+      });
+    }
+    if (isDominated) shapeEl.style.setProperty("--dot-accent", dot.color);
+    group.append(shapeEl);
 
     const open = () => {
       setSpotlight(dot);
@@ -1869,7 +2040,8 @@ function drawPlot(entries) {
     for (const dot of dots) {
       const btn = add(legend, "button", "legend-interactive");
       btn.type = "button";
-      add(btn, "i", "legend-swatch").style.backgroundColor = dot.color;
+      const swCls = hasMixedCompute && computeOf(dot.entry.meta) === "cpu" ? "legend-swatch square" : "legend-swatch";
+      add(btn, "i", swCls).style.backgroundColor = dot.color;
       btn.append(document.createTextNode(dot.entry.meta.method_name));
       const matchNode = visibleNodes.find(n => n.dot === dot);
       btn.addEventListener("pointerenter", () => {
@@ -1889,6 +2061,21 @@ function drawPlot(entries) {
       add(fKey, "i", "line-key");
       fKey.append(document.createTextNode(dict.pareto_frontier));
     }
+  } else if (hasMixedCompute) {
+    const cfItem = add(legend, "span");
+    if (cpuFrontier.length > 1) add(cfItem, "i", "line-key");
+    else add(cfItem, "i", "legend-swatch square").style.backgroundColor = FRONTIER_COLOR;
+    cfItem.append(document.createTextNode(dict.legend_cpu_frontier(cpuFrontier.length)));
+    const gfItem = add(legend, "span");
+    if (gpuFrontier.length > 1) add(gfItem, "i", "line-key gpu");
+    else add(gfItem, "i", "legend-swatch").style.backgroundColor = GPU_FRONTIER_COLOR;
+    gfItem.append(document.createTextNode(dict.legend_gpu_frontier(gpuFrontier.length)));
+    const domCount = dots.length - frontier.length;
+    if (domCount > 0) {
+      const dItem = add(legend, "span", "legend-muted");
+      add(dItem, "i", "legend-swatch dominated").style.backgroundColor = "#94a3b8";
+      dItem.append(document.createTextNode(dict.legend_dominated(domCount)));
+    }
   } else {
     const fItem = add(legend, "span");
     if (frontier.length > 1) add(fItem, "i", "line-key");
@@ -1900,6 +2087,14 @@ function drawPlot(entries) {
       add(dItem, "i", "legend-swatch dominated").style.backgroundColor = "#94a3b8";
       dItem.append(document.createTextNode(dict.legend_dominated(domCount)));
     }
+  }
+  if (hasMixedCompute) {
+    const cpuKey = add(legend, "span", "legend-muted");
+    add(cpuKey, "i", "legend-swatch square shape-key");
+    cpuKey.append(document.createTextNode(dict.legend_cpu_shape(cpuDotsCount)));
+    const gpuKey = add(legend, "span", "legend-muted");
+    add(gpuKey, "i", "legend-swatch shape-key");
+    gpuKey.append(document.createTextNode(dict.legend_gpu_shape(gpuDotsCount)));
   }
   const hintText = placedLabels < visibleNodes.length
     ? dict.legend_hidden_labels(placedLabels, visibleNodes.length)
@@ -2117,8 +2312,20 @@ function render() {
   syncTabButtons();
   renderSliceSpec();
   const entries = currentEntries();
-  const gpus = new Set(entries.map(entry => entry.meta.hardware.gpu));
-  $("hardware-notice").hidden = gpus.size <= 1;
+  const cpuHw = new Set(entries.filter(e => computeOf(e.meta) === "cpu").map(e => effectiveHardwareKey(e.meta)));
+  const gpuHw = new Set(entries.filter(e => computeOf(e.meta) === "gpu").map(e => effectiveHardwareKey(e.meta)));
+  const noticeEl = $("hardware-notice");
+  if (cpuHw.size > 1 || gpuHw.size > 1) {
+    noticeEl.textContent = dict.hw_warning;
+    noticeEl.classList.remove("info");
+    noticeEl.hidden = false;
+  } else if (cpuHw.size > 0 && gpuHw.size > 0) {
+    noticeEl.textContent = dict.hw_mixed_compute;
+    noticeEl.classList.add("info");
+    noticeEl.hidden = false;
+  } else {
+    noticeEl.hidden = true;
+  }
   $("copy-latex-btn").hidden = entries.length === 0;
   $("result-count").textContent = dict.result_count(entries.length, dict.mode_names[activeMode()] || activeMode());
   document.querySelectorAll("th[data-sort]").forEach(th => {
@@ -2180,7 +2387,7 @@ function chooseMode(modeKey) {
 
 function texEscape(text) {
   return String(text).replaceAll("\\", "\\textbackslash{}").replaceAll("_", "\\_")
-    .replaceAll("&", "\\&").replaceAll("%", "\\%").replaceAll("#", "\\#");
+    .replaceAll("&", "\\&").replaceAll("%", "\\%").replaceAll("#", "\\#").replaceAll("π", "$\\pi$");
 }
 
 function buildCurrentLatex(entries) {
@@ -2215,6 +2422,7 @@ function buildCurrentLatex(entries) {
     if (b2 !== null && rv === b2) return `\\underline{${s}}`;
     return s;
   };
+  const hasMixedCompute = new Set(entries.map(e => computeOf(e.meta))).size > 1;
   const lines = [
     "% FetchBench++ v2.0 booktabs table (requires \\usepackage{booktabs})",
     "\\begin{table*}[t]",
@@ -2222,15 +2430,22 @@ function buildCurrentLatex(entries) {
     `\\caption{FetchBench++ v2.0 results on \\textbf{${texEscape(trackTitle)}} under \\textbf{${texEscape(modeTitle)}} (52 fixed tasks, MuJoCo 35\\,N, C++17 exact triangle-mesh audit).}`,
     `\\label{tab:fetchbench_${state.track}_${mode.replaceAll("-", "_")}}`,
     "\\resizebox{\\linewidth}{!}{%",
-    "\\begin{tabular}{lccccccc c}",
+    hasMixedCompute ? "\\begin{tabular}{lc ccccccc c}" : "\\begin{tabular}{lccccccc c}",
     "\\toprule",
-    " & \\multicolumn{3}{c}{Task Success (\\% $\\uparrow$)} & \\multicolumn{2}{c}{Pure Plan (\\% $\\uparrow$)} & \\multicolumn{2}{c}{GT Col. (\\% $\\downarrow$)} & \\\\",
-    "\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}",
-    "Method & Fetch ($z\\&x$) & Orig. Proto ($z\\&x\\&e$) & StrictCF & App & Ret & App & Ret & Wall (s $\\downarrow$) \\\\",
+    hasMixedCompute
+      ? " & & \\multicolumn{3}{c}{Task Success (\\% $\\uparrow$)} & \\multicolumn{2}{c}{Pure Plan (\\% $\\uparrow$)} & \\multicolumn{2}{c}{GT Col. (\\% $\\downarrow$)} & \\\\"
+      : " & \\multicolumn{3}{c}{Task Success (\\% $\\uparrow$)} & \\multicolumn{2}{c}{Pure Plan (\\% $\\uparrow$)} & \\multicolumn{2}{c}{GT Col. (\\% $\\downarrow$)} & \\\\",
+    hasMixedCompute
+      ? "\\cmidrule(lr){3-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}"
+      : "\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}",
+    hasMixedCompute
+      ? "Method & Dev. & Fetch ($z\\&x$) & Orig. Proto ($z\\&x\\&e$) & StrictCF & App & Ret & App & Ret & Wall (s $\\downarrow$) \\\\"
+      : "Method & Fetch ($z\\&x$) & Orig. Proto ($z\\&x\\&e$) & StrictCF & App & Ret & App & Ret & Wall (s $\\downarrow$) \\\\",
     "\\midrule",
   ];
   for (const e of entries) {
-    lines.push(`${texEscape(e.meta.method_name)} & ${cols.map(([k]) => fmt(e, k)).join(" & ")} \\\\`);
+    const devCell = hasMixedCompute ? ` & ${computeOf(e.meta).toUpperCase()}` : "";
+    lines.push(`${texEscape(e.meta.method_name)}${devCell} & ${cols.map(([k]) => fmt(e, k)).join(" & ")} \\\\`);
   }
   lines.push("\\bottomrule", "\\end{tabular}%", "}", "\\end{table*}");
   return lines.join("\n") + "\n";
@@ -2250,6 +2465,7 @@ function exportPlotSvg() {
     ".grid-v{stroke:#f3f6f4;stroke-width:1;}",
     ".axis-line{stroke:#c7d3cb;stroke-width:1.2;}",
     ".pareto-line{fill:none;stroke:#2f5e57;stroke-width:2.05;stroke-opacity:.86;stroke-linecap:round;stroke-linejoin:round;}",
+    ".pareto-line.gpu{stroke:#9b6450;}",
     ".gap-line{fill:none;stroke:#cbd5e1;stroke-width:1.45;opacity:.82;}",
     ".gap-line.dense{opacity:.40;stroke-width:1.05;}",
     ".leader-line{stroke:#cbd5e1;stroke-width:.95;opacity:.92;}",
@@ -2305,6 +2521,13 @@ function connectControls() {
   document.querySelectorAll("[data-mode]").forEach(btn => btn.addEventListener("click", () => {
     chooseMode(btn.dataset.mode);
   }));
+  $("compute").addEventListener("change", () => {
+    state.compute = $("compute").value;
+    state.zoom = null;
+    syncUrl();
+    fillGpu();
+    render();
+  });
   for (const id of ["budget", "tier", "gpu"]) $(id).addEventListener("change", () => { state.zoom = null; render(); });
   $("search").addEventListener("input", () => { state.zoom = null; render(); });
   document.querySelectorAll("th[data-sort]").forEach(th => th.querySelector("button").addEventListener("click", () => {

@@ -96,7 +96,10 @@
             <option value="tier3_log_verified">Tier 3 · Log verified</option>
             <option value="tier4_paper_reported">Tier 4 · Paper reported</option>
           </select></label>
-          <label><span data-i18n="filter_gpu">GPU</span><select id="gpu"><option value="">All GPUs</option></select></label>
+          <label><span data-i18n="filter_compute">Compute</span><select id="compute">
+            <option value="">All compute</option><option value="cpu">CPU-only</option><option value="gpu">GPU</option>
+          </select></label>
+          <label><span data-i18n="filter_gpu">Hardware</span><select id="gpu"><option value="">All hardware</option></select></label>
           <label class="search-label"><span data-i18n="filter_search">Search</span><input id="search" type="search" placeholder="Method or author"></label>
         </div>
         <div class="table-meta">
@@ -118,7 +121,7 @@
                 <th colspan="2" scope="colgroup" data-i18n="col_pure">Pure planning</th>
                 <th colspan="2" scope="colgroup" data-i18n="col_mesh_col">GT mesh col.</th>
                 <th rowspan="2" scope="col" data-sort="wall"><button title="Wall median in seconds, with Build / Online IK / Plan medians below"><span class="th-stack"><span class="lbl" data-i18n="col_wall">Wall med.</span><small data-i18n="col_wall_sub">s · B / IK / P</small></span><span class="sort-arrow"></span></button></th>
-                <th rowspan="2" scope="col" data-i18n="col_hw">Budget / GPU</th>
+                <th rowspan="2" scope="col" data-i18n="col_hw">Budget / Compute</th>
               </tr>
               <tr>
                 <th scope="col" data-sort="pure_approach_ok"><button><span class="lbl" data-i18n="col_app">App</span><span class="sort-arrow"></span></button></th>

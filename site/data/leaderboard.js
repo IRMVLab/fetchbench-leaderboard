@@ -21,6 +21,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Yanjiang Guo",
@@ -209,6 +210,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Yanjiang Guo",
@@ -397,6 +399,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Yanjiang Guo",
@@ -585,6 +588,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Yanjiang Guo",
@@ -773,6 +777,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Karl Pertsch",
@@ -954,6 +959,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Kevin Black",
@@ -1132,6 +1138,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Martin Sundermeyer",
@@ -1319,6 +1326,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Martin Sundermeyer",
@@ -1506,6 +1514,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Martin Sundermeyer",
@@ -1693,6 +1702,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Haojie Huang",
@@ -1881,6 +1891,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Haojie Huang",
@@ -2069,6 +2080,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Haojie Huang",
@@ -2257,6 +2269,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Adithyavairavan Murali",
@@ -2450,6 +2463,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Adithyavairavan Murali",
@@ -2643,6 +2657,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Adithyavairavan Murali",
@@ -2836,6 +2851,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Wentao Yuan",
@@ -3023,6 +3039,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Wentao Yuan",
@@ -3210,6 +3227,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Wentao Yuan",
@@ -3397,6 +3415,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Haojie Huang",
@@ -3585,6 +3604,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Haojie Huang",
@@ -3773,6 +3793,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "external_tcp",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Haojie Huang",
@@ -3961,6 +3982,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Haojie Huang",
@@ -4143,6 +4165,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Haojie Huang",
@@ -4325,6 +4348,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Haojie Huang",
@@ -4507,6 +4531,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "subprocess",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Haojie Huang",
@@ -4689,6 +4714,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "subprocess",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Haojie Huang",
@@ -4871,6 +4897,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "subprocess",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Haojie Huang",
@@ -5053,6 +5080,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Adithyavairavan Murali",
@@ -5240,6 +5268,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Adithyavairavan Murali",
@@ -5427,6 +5456,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Adithyavairavan Murali",
@@ -5614,6 +5644,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "subprocess",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Adithyavairavan Murali",
@@ -5801,6 +5832,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "subprocess",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Adithyavairavan Murali",
@@ -5988,6 +6020,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "subprocess",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Adithyavairavan Murali",
@@ -6175,6 +6208,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "subprocess",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Wentao Yuan",
@@ -6356,6 +6390,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "subprocess",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Wentao Yuan",
@@ -6537,6 +6572,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "subprocess",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Wentao Yuan",
@@ -6718,6 +6754,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Balakumar Sundaralingam",
@@ -6907,6 +6944,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Balakumar Sundaralingam",
@@ -7096,6 +7134,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Balakumar Sundaralingam",
@@ -7285,6 +7324,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Balakumar Sundaralingam",
@@ -7474,6 +7514,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Balakumar Sundaralingam",
@@ -7663,6 +7704,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Balakumar Sundaralingam",
@@ -7852,6 +7894,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Adam Fishman",
@@ -8035,6 +8078,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Adam Fishman",
@@ -8218,6 +8262,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Adam Fishman",
@@ -8401,6 +8446,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Murtaza Dalal",
@@ -8584,6 +8630,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Murtaza Dalal",
@@ -8767,6 +8814,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "gpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Murtaza Dalal",
@@ -8950,6 +8998,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "cpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Jonathan D. Gammell",
@@ -9130,6 +9179,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "cpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Jonathan D. Gammell",
@@ -9310,6 +9360,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "cpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Jonathan D. Gammell",
@@ -9490,6 +9541,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "cpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Ioan A. Sucan",
@@ -9670,6 +9722,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "cpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Ioan A. Sucan",
@@ -9850,6 +9903,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "cpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Ioan A. Sucan",
@@ -10030,6 +10084,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "cpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Tyler S. Wilson",
@@ -10212,6 +10267,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "cpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Tyler S. Wilson",
@@ -10394,6 +10450,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "cpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Tyler S. Wilson",
@@ -10576,6 +10633,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "cpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Wil Thomason",
@@ -10756,6 +10814,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "cpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Wil Thomason",
@@ -10936,6 +10995,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "sim_backend": "mujoco",
         "sim_backend_version": "mujoco_4.1.0_cpu",
         "isolation": "in_process",
+        "compute_device": "cpu",
         "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
         "authors": [
           "Wil Thomason",

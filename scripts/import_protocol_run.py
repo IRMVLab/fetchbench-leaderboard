@@ -146,6 +146,7 @@ def import_run(
     source_ref: str = "HEAD",
     tier: str = TIER3,
     track_override: str | None = None,
+    compute_device: str | None = None,
     notes: str | None = None,
     overwrite: bool = False,
 ):
@@ -168,6 +169,18 @@ def import_run(
 
     raw_iso = str(src_meta.get("isolation_effective", src_meta.get("isolation", "in_process")))
     iso_val = "subprocess" if raw_iso == "os_subprocess" else raw_iso
+    if compute_device is None:
+        raw_dev = src_meta.get("compute_device")
+        if raw_dev in ("cpu", "gpu"):
+            compute_device = str(raw_dev)
+        else:
+            low_id = f"{submission_id} {method_name}".lower()
+            if track == "motion_planning" and any(k in low_id for k in ("ompl", "vamp", "rrt", "bitstar", "bit*", "fcit")):
+                compute_device = "cpu"
+            elif gpu_raw.lower() in ("", "none", "unknown", "cpu", "n/a"):
+                compute_device = "cpu"
+            else:
+                compute_device = "gpu"
     meta = {
         "submission_id": submission_id,
         "method_name": method_name,
@@ -177,6 +190,7 @@ def import_run(
         "sim_backend": sim_backend,
         "sim_backend_version": sim_backend_version,
         "isolation": iso_val,
+        "compute_device": compute_device,
         "upstream_assets_commit": prod["upstream_assets_commit"],
         "authors": authors,
         "affiliation": affiliation,
@@ -240,6 +254,8 @@ def main():
     ap.add_argument("--commit-sha", required=True)
     ap.add_argument("--source-ref", default="HEAD")
     ap.add_argument("--tier", default=TIER3)
+    ap.add_argument("--compute-device", choices=("cpu", "gpu"), default=None,
+                    help="Algorithm compute class: cpu (CPU-only, 0 GPU) or gpu (CUDA/GPU-accelerated)")
     ap.add_argument("--notes", default=None)
     ap.add_argument("--overwrite", action="store_true")
     args = ap.parse_args()
@@ -255,6 +271,7 @@ def main():
         commit_sha=args.commit_sha,
         source_ref=args.source_ref,
         tier=args.tier,
+        compute_device=args.compute_device,
         notes=args.notes,
         overwrite=args.overwrite,
     )

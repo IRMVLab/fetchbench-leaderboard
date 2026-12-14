@@ -59,7 +59,8 @@ python -m pip install '.[protocol]'
      --affiliation "Your Lab" \
      --paper-url "https://arxiv.org/abs/xxxx.xxxxx" \
      --repo-url "https://github.com/your-org/your-repo" \
-     --commit-sha "<40-char-public-commit-sha>"
+     --commit-sha "<40-char-public-commit-sha>" \
+     --compute-device cpu   # or gpu (distinguishes pure-CPU vs GPU-accelerated methods)
    ```
    For **Tier 2** (`tier2_traj_audited`), include the evaluator-signed `execution_receipt.json` and either inline `trajectories.npz` (≤ 5 MB) or a verified GitHub Release `trajectories.manifest.json`. For Track B Tier 1–2 under Protocol v2.0, evaluator-signed `grasp_diag` counts (or full `grasp_candidates`) verify `SO(3)` validity and candidate caps.
 4. **Validate locally and open a data-only PR**:
