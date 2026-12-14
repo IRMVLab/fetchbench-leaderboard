@@ -301,10 +301,13 @@ def check_meta_rules(meta, profile):
         expected = profile["fixed_motion_planner"]
         require(expected["version"] and expected["max_grasp_candidates"], "production Track B lock is pending")
         grasp = meta["grasp_eval_meta"]
-        for key, wanted in (("fixed_motion_planner_id", expected["id"]),
-                            ("fixed_motion_planner_version", expected["version"]),
-                            ("max_grasp_candidates", expected["max_grasp_candidates"])):
-            require(grasp[key] == wanted, f"grasp_eval_meta.{key} does not match lock")
+        allowed_planner_versions = expected.get("versions") or [expected["version"]]
+        require(grasp["fixed_motion_planner_id"] == expected["id"],
+                "grasp_eval_meta.fixed_motion_planner_id does not match lock")
+        require(grasp["fixed_motion_planner_version"] in allowed_planner_versions,
+                "grasp_eval_meta.fixed_motion_planner_version does not match lock")
+        require(grasp["max_grasp_candidates"] == expected["max_grasp_candidates"],
+                "grasp_eval_meta.max_grasp_candidates does not match lock")
         if is_v2 and expected.get("ompl_planner"):
             require(grasp.get("ompl_planner") == expected["ompl_planner"],
                     "grasp_eval_meta.ompl_planner does not match lock")

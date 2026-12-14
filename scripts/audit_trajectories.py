@@ -1,6 +1,7 @@
 """Audit trajectory evidence on CPU or replay it against trusted CAD assets."""
 import hashlib
 import importlib.util
+import inspect
 import json
 import os
 import shutil
@@ -210,7 +211,7 @@ def audit_npz(path, tasks, phases, exact=None, *, protocol_version="1.2"):
 
 class ExactGTMeshAuditor:
     """Evaluate triangle intersections using evaluator-owned phase geometry and FK."""
-    def __init__(self, assets_dir):
+    def __init__(self, assets_dir, *, mesh_source="fetchbench_collision_coacd"):
         try:
             import fcl
             import trimesh
@@ -218,7 +219,13 @@ class ExactGTMeshAuditor:
             raise ValidationError("install the exact-audit extra (trimesh and python-fcl)") from exc
         self.fcl = fcl
         self.trimesh = trimesh
-        self.robot_hashes = read_json(ROOT / "protocols/robot/collision_cvx_sha256.json")
+        self.mesh_source = str(mesh_source)
+        hash_files = {
+            "fetchbench_collision_coacd": ROOT / "protocols/robot/collision_coacd_sha256.json",
+            "fetchbench_collision_cvx": ROOT / "protocols/robot/collision_cvx_sha256.json",
+        }
+        require(self.mesh_source in hash_files, f"unsupported auditor_mesh_source {self.mesh_source!r}")
+        self.robot_hashes = read_json(hash_files[self.mesh_source])
         self.digests = {}
         self.bvhs = {}
         self.request = fcl.CollisionRequest(num_max_contacts=8, enable_contact=True)
@@ -261,7 +268,7 @@ class ExactGTMeshAuditor:
             if path not in self.digests:
                 self.digests[path] = hashlib.sha256(path.read_bytes()).hexdigest()
             require(self.digests[path] == self.robot_hashes[link],
-                    f"{link}: mesh differs from pinned FetchBench collision_cvx")
+                    f"{link}: mesh differs from pinned {self.mesh_source}")
         if path not in self.bvhs:
             self.bvhs[path] = self.trimesh.collision.mesh_to_BVH(self.mesh(filename))
         return self.fcl.CollisionObject(self.bvhs[path])
@@ -350,7 +357,18 @@ def audit_submission(path, meta, tasks, *, strict_fcl=False, assets_dir=None, do
     phases = verified_phases(path, meta, tasks, lock)
     if strict_fcl:
         require(assets_dir is not None, "strict FCL audit requires trusted assets_dir")
-    exact = ExactGTMeshAuditor(assets_dir) if strict_fcl else None
+        sources = {
+            t["exact_mesh_audit"]["auditor_mesh_source"]
+            for t in tasks
+            if isinstance(t.get("exact_mesh_audit"), dict) and "auditor_mesh_source" in t["exact_mesh_audit"]
+        }
+        require(len(sources) <= 1, f"mixed auditor_mesh_source values across tasks: {sorted(sources)}")
+        if sources and "mesh_source" in inspect.signature(ExactGTMeshAuditor).parameters:
+            exact = ExactGTMeshAuditor(assets_dir, mesh_source=next(iter(sources)))
+        else:
+            exact = ExactGTMeshAuditor(assets_dir)
+    else:
+        exact = None
     protocol_version = meta.get("protocol_version", "1.2")
     if archive.exists():
         require(archive.stat().st_size <= FILE_LIMIT, "inline trajectories.npz exceeds the 5 MB Git limit")

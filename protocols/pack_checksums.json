@@ -1,8 +1,8 @@
 {
   "protocol_version": "2.0",
   "protocol_repo": "https://github.com/ZhouYixuanRobtic/fetchbench-protocol",
-  "protocol_tag": "v2.0.2",
-  "protocol_commit": "44055ace009bb413dc04ac078fec6fc60c9d7f32",
+  "protocol_tag": "v2.1.0",
+  "protocol_commit": "9689dcacfbc029d3e0152505eae2bc257566e2a2",
   "upstream_commit": "2ed02606aff62372e842d6238517ebc248500da6",
   "production": {
     "packs": {
@@ -11,11 +11,17 @@
       "frozen_ik_pack": null
     },
     "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-    "fixed_eval_client_version": "fetchbench-protocol==2.0.2",
+    "fixed_eval_client_version": "fetchbench-protocol==2.1.0",
     "fixed_eval_client_versions": [
       "fetchbench-protocol==2.0.0",
       "fetchbench-protocol==2.0.1",
-      "fetchbench-protocol==2.0.2"
+      "fetchbench-protocol==2.0.2",
+      "fetchbench-protocol==2.1.0"
+    ],
+    "auditor_mesh_source": "fetchbench_collision_coacd",
+    "auditor_mesh_sources": [
+      "fetchbench_collision_coacd",
+      "fetchbench_collision_cvx"
     ],
     "sim_backends": [
       "mujoco",
@@ -23,7 +29,11 @@
     ],
     "fixed_motion_planner": {
       "id": "ompl_rrtconnect",
-      "version": "fetchbench-protocol==2.0.2",
+      "version": "fetchbench-protocol==2.1.0",
+      "versions": [
+        "fetchbench-protocol==2.0.2",
+        "fetchbench-protocol==2.1.0"
+      ],
       "ompl_planner": "RRTConnect",
       "max_grasp_candidates": 200
     },
@@ -55,7 +65,7 @@
       "demo-atlas": "82d5595dbaa9e53336728168b33635aaa948cab7292193ccb260940a24f6db09"
     }
   },
-  "generation": "Protocol v2.0 pins fetchbench-protocol==2.0.2 (tag v2.0.2), the open-source OMPL RRT-Connect (ompl_rrtconnect) Track B planner lock, and upstream FetchBench assets commit 2ed02606. Legacy tarball packs remain optional for v2.0 direct-mount runs and strictly verified when provided.",
+  "generation": "Protocol v2.0 pins fetchbench-protocol==2.1.0 (tag v2.1.0) with SHA-256-locked 24-piece FR3 CoACD concave collision decompositions (collision_coacd/*.obj, 0.001 mm max underfill and zero outward bloat beyond conv(visual/*.dae)), the open-source OMPL RRT-Connect (ompl_rrtconnect) Track B planner lock, and upstream FetchBench assets commit 2ed02606. Legacy tarball packs remain optional for v2.0 direct-mount runs and strictly verified when provided.",
   "public_git_hosts": [
     "github.com",
     "gitlab.com",

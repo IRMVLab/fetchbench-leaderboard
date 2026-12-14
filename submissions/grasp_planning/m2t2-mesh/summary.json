@@ -6,8 +6,8 @@
       "pct": 44.23076923076923
     },
     "strict_cf_success": {
-      "count": 21,
-      "pct": 40.38461538461539
+      "count": 20,
+      "pct": 38.46153846153846
     },
     "pure_approach_ok": {
       "count": 34,
@@ -22,8 +22,8 @@
       "pct": 0.0
     },
     "ret_gt_mesh_col": {
-      "count": 1,
-      "pct": 1.9230769230769231
+      "count": 2,
+      "pct": 3.8461538461538463
     },
     "official_zxe": {
       "count": 21,
@@ -39,10 +39,10 @@
     }
   },
   "failure_buckets": {
-    "success": 21,
+    "success": 20,
     "physical_grasp_slip": 6,
     "retrieval_plan_fail": 4,
-    "retrieval_collision": 3,
+    "retrieval_collision": 4,
     "approach_plan_fail": 18,
     "approach_collision": 0,
     "start_invalid": 0
@@ -88,8 +88,8 @@
         "pct": 38.888888888888886
       },
       "strict_cf": {
-        "count": 5,
-        "pct": 27.77777777777778
+        "count": 4,
+        "pct": 22.22222222222222
       }
     }
   },

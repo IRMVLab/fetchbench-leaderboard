@@ -101,7 +101,7 @@ def convert_tasks(raw_tasks):
             "plan_ms": plan_ms,
             "total_wall_ms": total_wall_ms,
             "exact_mesh_audit": {
-                "auditor_mesh_source": "fetchbench_collision_cvx",
+                "auditor_mesh_source": str(t.get("auditor_mesh_source") or "fetchbench_collision_coacd"),
                 "approach": phase_audit_5(t.get("app_audit"), app),
                 "retrieval": phase_audit_5(t.get("ret_audit"), ret),
             },

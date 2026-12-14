@@ -116,7 +116,7 @@ def assemble(run, output, assets, key_id=None, private_key=None):
                 audits[phase] = replay.audit_path(scene, i, phase, paths[key])
         collisions = {phase: bool(report["col_steps"]) for phase, report in audits.items()}
         task = task_record(row, record["timing"], collisions)
-        task["exact_mesh_audit"] = {"auditor_mesh_source": "fetchbench_collision_cvx", **audits}
+        task["exact_mesh_audit"] = {"auditor_mesh_source": replay.mesh_source, **audits}
         tasks.append(task)
     if partial_log is not None:
         from partial_observation import verify_partial_log

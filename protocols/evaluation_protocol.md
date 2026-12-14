@@ -32,7 +32,7 @@ Every submission includes all 52 task records (`per_task.json`), retaining timeo
 
 - **Fetch (`z&x`, `official_success`)**: conjunction of final target lift (`z >= 0.28 m`) and free-space retrieval (`x <= 0.15 m`) in robot-relative coordinates.
 - **Original Protocol (`z&x&e`, `official_zxe`)**: original FetchBench paper (CoRL 2024) `eval()["success"]`, requiring `z & x` plus max non-target displacement `< 0.10 m`.
-- **StrictCF (`strict_cf_success`)**: FetchBench++ official primary metric — requires `Original Protocol (z&x&e)`, approach disturbance check `approach_e`, and zero prohibited exact triangle-mesh intersections (`app_gt_mesh_col == False` and `ret_gt_mesh_col == False`) against the SHA-256-locked FetchBench `collision_cvx/*.obj` robot geometry, static scene meshes, self-collision pairs, and carried object geometry.
+- **StrictCF (`strict_cf_success`)**: FetchBench++ official primary metric — requires `Original Protocol (z&x&e)`, approach disturbance check `approach_e`, and zero prohibited exact triangle-mesh intersections (`app_gt_mesh_col == False` and `ret_gt_mesh_col == False`) against the bundled SHA-256-locked **24-piece FR3 CoACD concave convex decompositions (`collision_coacd/*.obj`, `0.001 mm` max underfill and zero outward bloat beyond `conv(visual/*.dae)`)**, static scene meshes, self-collision pairs, and carried object geometry. Legacy coarse single-hull `collision_cvx/*.obj` shrink-wrapped FR3 concave recesses by up to `44.3 mm` (`link5`) / `19.3 mm` (`hand`) / `16.8 mm` (`link6`) and is retained only for backward A/B comparison.
 - **Pure Approach / Pure Retrieval**: tasks on which the respective planning stage returned a valid, limit-safe path within budget.
 - **GT Mesh Col (App / Ret)**: tasks with at least one prohibited exact triangle-mesh intersection on the submitted phase trajectory (denominator = 52).
 
@@ -62,4 +62,4 @@ Per-task wall time is measured by a synchronized monotonic clock on the evaluato
 
 ## Backend physics parity & 52-task denominator
 
-Under **[fetchbench-protocol v2.0.2](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** with the aligned MuJoCo 35 N gripper backend (calibrated to upstream FetchBench's `700 × 0.05 = 35 N` effective clamp force), all 52 public tasks exhibit **0/52 settling drops** (`max target Δz = 0.31 mm`). Therefore, Protocol v2.0 reports **all leaderboard metrics over the full 52 tasks**.
+Under **[fetchbench-protocol v2.1.0](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** with the aligned MuJoCo 35 N gripper backend (calibrated to upstream FetchBench's `700 × 0.05 = 35 N` effective clamp force), all 52 public tasks exhibit **0/52 settling drops** (`max target Δz = 0.31 mm`). Therefore, Protocol v2.0 reports **all leaderboard metrics over the full 52 tasks**.

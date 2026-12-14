@@ -183,7 +183,10 @@
         "type": "object",
         "properties": {
           "auditor_mesh_source": {
-            "const": "fetchbench_collision_cvx"
+            "enum": [
+              "fetchbench_collision_coacd",
+              "fetchbench_collision_cvx"
+            ]
           },
           "approach": {
             "$ref": "#/$defs/phaseMeshAudit"

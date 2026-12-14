@@ -100,6 +100,13 @@ def test_v2_track_b_rrtconnect_lock_and_external_partial_pc_gate(tmp_path, monke
         tmp_path / "motion_planning/ompl-rrtconnect-mesh",
     )
     tasks = json.loads((mesh_copy / "per_task.json").read_text())
+    assert tasks[0]["exact_mesh_audit"]["auditor_mesh_source"] == "fetchbench_collision_coacd"
+    tasks_bad_src = json.loads((mesh_copy / "per_task.json").read_text())
+    tasks_bad_src[0]["exact_mesh_audit"]["auditor_mesh_source"] = "unknown_single_hull"
+    (mesh_copy / "per_task.json").write_text(json.dumps(tasks_bad_src))
+    with pytest.raises(ValidationError, match="auditor_mesh_source"):
+        validate_submission(mesh_copy)
+
     tasks[0]["official_zxe"] = not tasks[0]["official_zxe"]
     (mesh_copy / "per_task.json").write_text(json.dumps(tasks))
     with pytest.raises(ValidationError, match="official_zxe"):
