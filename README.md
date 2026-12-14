@@ -105,7 +105,7 @@ If you use the FetchBench++ protocol or leaderboard in your research, please cit
 ```bibtex
 @misc{zhou2026fetchbenchprotocol,
   title   = {FetchBench++: Standardized Evaluation Protocol, Exact-Mesh Audit, and Public Leaderboard for Cluttered Fetch Manipulation},
-  author  = {Zhou, Yixuan and Wang, Hesheng},
+  author  = {Zhou, Yixuan and Huang, Tianyu and Wang, Hesheng},
   year    = {2026},
   url     = {https://github.com/ZhouYixuanRobtic/fetchbench-protocol}
 }
@@ -129,4 +129,4 @@ Enable **Settings → Pages → Build and deployment → GitHub Actions**. The [
 
 ## License
 
-Source code, schemas, validation tools, and site assets are licensed under the [MIT License](LICENSE) (`Copyright (c) 2026 Yixuan Zhou, Hesheng Wang`). Upstream FetchBench scenes and robot meshes remain governed by their original licenses.
+Source code, schemas, validation tools, and site assets are licensed under the [MIT License](LICENSE) (`Copyright (c) 2026 Yixuan Zhou, Tianyu Huang, Hesheng Wang`). Upstream FetchBench scenes and robot meshes remain governed by their original licenses.

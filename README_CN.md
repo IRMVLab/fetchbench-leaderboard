@@ -113,7 +113,7 @@ python3 scripts/plot_paper_figures.py --style ai --layout double \
 ```bibtex
 @misc{zhou2026fetchbenchprotocol,
   title   = {FetchBench++: Standardized Evaluation Protocol, Exact-Mesh Audit, and Public Leaderboard for Cluttered Fetch Manipulation},
-  author  = {Zhou, Yixuan and Wang, Hesheng},
+  author  = {Zhou, Yixuan and Huang, Tianyu and Wang, Hesheng},
   year    = {2026},
   url     = {https://github.com/ZhouYixuanRobtic/fetchbench-protocol}
 }
@@ -141,4 +141,4 @@ python3 scripts/plot_paper_figures.py --style ai --layout double \
 
 ## 开源协议（License）
 
-本仓库源代码、Schema、校验脚本与站点资源均采用 **[MIT License](LICENSE)** 开源（`Copyright (c) 2026 Yixuan Zhou, Hesheng Wang`）。上游 FetchBench 场景资产与机械臂网格仍遵循其原始许可协议。
+本仓库源代码、Schema、校验脚本与站点资源均采用 **[MIT License](LICENSE)** 开源（`Copyright (c) 2026 Yixuan Zhou, Tianyu Huang, Hesheng Wang`）。上游 FetchBench 场景资产与机械臂网格仍遵循其原始许可协议。
