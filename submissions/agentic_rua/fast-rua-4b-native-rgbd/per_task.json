@@ -153,7 +153,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -165,7 +165,7 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "physical_grasp_slip",
+    "failure_bucket": "approach_plan_fail",
     "build_ms": 0.0,
     "ik_ms": 662.3,
     "plan_ms": 25164.8,
@@ -173,7 +173,7 @@
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -202,7 +202,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -214,7 +214,7 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "physical_grasp_slip",
+    "failure_bucket": "approach_plan_fail",
     "build_ms": 0.0,
     "ik_ms": 1999.8,
     "plan_ms": 24433.6,
@@ -222,7 +222,7 @@
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 589,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -349,7 +349,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -361,7 +361,7 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "physical_grasp_slip",
+    "failure_bucket": "approach_plan_fail",
     "build_ms": 0.0,
     "ik_ms": 1383.9,
     "plan_ms": 22808.8,
@@ -369,7 +369,7 @@
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -496,7 +496,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -508,7 +508,7 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "physical_grasp_slip",
+    "failure_bucket": "approach_plan_fail",
     "build_ms": 0.0,
     "ik_ms": 3313.1,
     "plan_ms": 18918.4,
@@ -516,7 +516,7 @@
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 148,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -741,7 +741,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -753,7 +753,7 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "physical_grasp_slip",
+    "failure_bucket": "approach_plan_fail",
     "build_ms": 0.0,
     "ik_ms": 3574.3,
     "plan_ms": 16544.0,
@@ -761,7 +761,7 @@
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 67,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -839,7 +839,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -851,7 +851,7 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "physical_grasp_slip",
+    "failure_bucket": "approach_plan_fail",
     "build_ms": 0.0,
     "ik_ms": 1374.1,
     "plan_ms": 24980.8,
@@ -859,7 +859,7 @@
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 580,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -1280,7 +1280,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -1292,7 +1292,7 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "physical_grasp_slip",
+    "failure_bucket": "approach_plan_fail",
     "build_ms": 0.0,
     "ik_ms": 2432.0,
     "plan_ms": 30494.4,
@@ -1300,7 +1300,7 @@
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1051,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -1476,7 +1476,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -1488,7 +1488,7 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "physical_grasp_slip",
+    "failure_bucket": "approach_plan_fail",
     "build_ms": 0.0,
     "ik_ms": 425.7,
     "plan_ms": 25616.0,
@@ -1496,7 +1496,7 @@
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -1525,7 +1525,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -1537,7 +1537,7 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "physical_grasp_slip",
+    "failure_bucket": "approach_plan_fail",
     "build_ms": 0.0,
     "ik_ms": 786.9,
     "plan_ms": 23955.2,
@@ -1545,7 +1545,7 @@
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -2064,7 +2064,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -2076,7 +2076,7 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "physical_grasp_slip",
+    "failure_bucket": "approach_plan_fail",
     "build_ms": 0.0,
     "ik_ms": 0.0,
     "plan_ms": 21730.8,
@@ -2084,7 +2084,7 @@
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 424,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -2162,7 +2162,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -2174,7 +2174,7 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "physical_grasp_slip",
+    "failure_bucket": "approach_plan_fail",
     "build_ms": 0.0,
     "ik_ms": 2306.5,
     "plan_ms": 21125.6,
@@ -2182,7 +2182,7 @@
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -2407,7 +2407,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -2419,7 +2419,7 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "physical_grasp_slip",
+    "failure_bucket": "approach_plan_fail",
     "build_ms": 0.0,
     "ik_ms": 6562.6,
     "plan_ms": 22613.6,
@@ -2427,7 +2427,7 @@
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 520,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",

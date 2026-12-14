@@ -35,8 +35,9 @@ fairness_declaration:
   fixed_eval_client_version: fetchbench-protocol==2.0.0
 timing_breakdown_ms:
   build_med_ms: 0.0
-  ik_med_ms: 4520.43
-  plan_med_ms: 4753.8
-  total_wall_med_ms: 9212.259999999998
-notes: "Zero-shot \u03C00.5-DROID (openpi) on MuJoCo dual-RGB (front-left + calibrated\
-  \ wrist, 15 Hz, exact-mesh audit)."
+  ik_med_ms: 4524.945
+  plan_med_ms: 4855.26
+  total_wall_med_ms: 9204.46
+notes: "Zero-shot \u03C00.5-DROID (openpi) on MuJoCo 16:9 dual-RGB (unobstructed 3/4\
+  \ exterior + calibrated wrist), verbatim 15 Hz DROID Polymetis velocity control\
+  \ (gain 0.20), closed-loop exact-mesh audit."

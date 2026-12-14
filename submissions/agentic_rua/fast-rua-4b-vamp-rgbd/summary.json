@@ -10,8 +10,8 @@
       "pct": 11.538461538461538
     },
     "pure_approach_ok": {
-      "count": 52,
-      "pct": 100.0
+      "count": 38,
+      "pct": 73.07692307692308
     },
     "pure_retrieval_ok": {
       "count": 14,
@@ -40,10 +40,10 @@
   },
   "failure_buckets": {
     "success": 6,
-    "physical_grasp_slip": 16,
+    "physical_grasp_slip": 2,
     "retrieval_plan_fail": 0,
     "retrieval_collision": 4,
-    "approach_plan_fail": 0,
+    "approach_plan_fail": 14,
     "approach_collision": 26,
     "start_invalid": 0
   },

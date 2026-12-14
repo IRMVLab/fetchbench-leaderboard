@@ -10,16 +10,16 @@
       "pct": 0.0
     },
     "pure_approach_ok": {
-      "count": 52,
-      "pct": 100.0
+      "count": 30,
+      "pct": 57.69230769230769
     },
     "pure_retrieval_ok": {
       "count": 0,
       "pct": 0.0
     },
     "app_gt_mesh_col": {
-      "count": 9,
-      "pct": 17.307692307692307
+      "count": 30,
+      "pct": 57.69230769230769
     },
     "ret_gt_mesh_col": {
       "count": 0,
@@ -40,11 +40,11 @@
   },
   "failure_buckets": {
     "success": 0,
-    "physical_grasp_slip": 43,
+    "physical_grasp_slip": 0,
     "retrieval_plan_fail": 0,
     "retrieval_collision": 0,
-    "approach_plan_fail": 0,
-    "approach_collision": 9,
+    "approach_plan_fail": 22,
+    "approach_collision": 30,
     "start_invalid": 0
   },
   "categories": {
@@ -95,9 +95,9 @@
   },
   "timing_breakdown_ms": {
     "build_med_ms": 0.0,
-    "ik_med_ms": 5597.9349999999995,
-    "plan_med_ms": 11892.29,
-    "total_wall_med_ms": 18446.129999999997
+    "ik_med_ms": 5716.4349999999995,
+    "plan_med_ms": 14034.54,
+    "total_wall_med_ms": 19297.345
   },
   "settle_diagnostics": {
     "n_checked": 52,

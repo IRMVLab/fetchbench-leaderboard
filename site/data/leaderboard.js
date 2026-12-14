@@ -93,8 +93,8 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 3.8461538461538463
           },
           "pure_approach_ok": {
-            "count": 52,
-            "pct": 100.0
+            "count": 40,
+            "pct": 76.92307692307692
           },
           "pure_retrieval_ok": {
             "count": 15,
@@ -123,10 +123,10 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "failure_buckets": {
           "success": 2,
-          "physical_grasp_slip": 17,
+          "physical_grasp_slip": 5,
           "retrieval_plan_fail": 0,
           "retrieval_collision": 6,
-          "approach_plan_fail": 0,
+          "approach_plan_fail": 12,
           "approach_collision": 27,
           "start_invalid": 0
         },
@@ -281,8 +281,8 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 11.538461538461538
           },
           "pure_approach_ok": {
-            "count": 52,
-            "pct": 100.0
+            "count": 38,
+            "pct": 73.07692307692308
           },
           "pure_retrieval_ok": {
             "count": 14,
@@ -311,10 +311,10 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "failure_buckets": {
           "success": 6,
-          "physical_grasp_slip": 16,
+          "physical_grasp_slip": 2,
           "retrieval_plan_fail": 0,
           "retrieval_collision": 4,
-          "approach_plan_fail": 0,
+          "approach_plan_fail": 14,
           "approach_collision": 26,
           "start_invalid": 0
         },
@@ -469,8 +469,8 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 9.615384615384615
           },
           "pure_approach_ok": {
-            "count": 52,
-            "pct": 100.0
+            "count": 38,
+            "pct": 73.07692307692308
           },
           "pure_retrieval_ok": {
             "count": 13,
@@ -499,10 +499,10 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "failure_buckets": {
           "success": 5,
-          "physical_grasp_slip": 18,
+          "physical_grasp_slip": 4,
           "retrieval_plan_fail": 0,
           "retrieval_collision": 3,
-          "approach_plan_fail": 0,
+          "approach_plan_fail": 14,
           "approach_collision": 26,
           "start_invalid": 0
         },
@@ -657,8 +657,8 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 13.461538461538462
           },
           "pure_approach_ok": {
-            "count": 52,
-            "pct": 100.0
+            "count": 37,
+            "pct": 71.15384615384616
           },
           "pure_retrieval_ok": {
             "count": 14,
@@ -687,10 +687,10 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "failure_buckets": {
           "success": 7,
-          "physical_grasp_slip": 20,
+          "physical_grasp_slip": 5,
           "retrieval_plan_fail": 0,
           "retrieval_collision": 1,
-          "approach_plan_fail": 0,
+          "approach_plan_fail": 15,
           "approach_collision": 24,
           "start_invalid": 0
         },
@@ -808,11 +808,11 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 5597.9349999999995,
-          "plan_med_ms": 11892.29,
-          "total_wall_med_ms": 18446.129999999997
+          "ik_med_ms": 5716.4349999999995,
+          "plan_med_ms": 14034.54,
+          "total_wall_med_ms": 19297.345
         },
-        "notes": "Zero-shot \u03c00-FAST-DROID (openpi) on MuJoCo dual-RGB (front-left + calibrated wrist, 15 Hz, exact-mesh audit)."
+        "notes": "Zero-shot \u03c00-FAST-DROID (openpi) on MuJoCo 16:9 dual-RGB (unobstructed 3/4 exterior + calibrated wrist), verbatim 15 Hz DROID Polymetis velocity control (gain 0.20), closed-loop exact-mesh audit."
       },
       "adjusted_scores": {
         "official_success": {
@@ -838,16 +838,16 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 0.0
           },
           "pure_approach_ok": {
-            "count": 52,
-            "pct": 100.0
+            "count": 30,
+            "pct": 57.69230769230769
           },
           "pure_retrieval_ok": {
             "count": 0,
             "pct": 0.0
           },
           "app_gt_mesh_col": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 30,
+            "pct": 57.69230769230769
           },
           "ret_gt_mesh_col": {
             "count": 0,
@@ -868,11 +868,11 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "failure_buckets": {
           "success": 0,
-          "physical_grasp_slip": 43,
+          "physical_grasp_slip": 0,
           "retrieval_plan_fail": 0,
           "retrieval_collision": 0,
-          "approach_plan_fail": 0,
-          "approach_collision": 9,
+          "approach_plan_fail": 22,
+          "approach_collision": 30,
           "start_invalid": 0
         },
         "categories": {
@@ -923,9 +923,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 5597.9349999999995,
-          "plan_med_ms": 11892.29,
-          "total_wall_med_ms": 18446.129999999997
+          "ik_med_ms": 5716.4349999999995,
+          "plan_med_ms": 14034.54,
+          "total_wall_med_ms": 19297.345
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -937,8 +937,8 @@ window.FETCHBENCH_LOCAL_DATA = {
       },
       "phase_totals_ms": {
         "build": 0.0,
-        "ik": 337036.5900000001,
-        "plan": 665270.94
+        "ik": 307370.97,
+        "plan": 728044.2799999998
       },
       "audit": "log_in_process",
       "pack_verified": true,
@@ -986,11 +986,11 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 4520.43,
-          "plan_med_ms": 4753.8,
-          "total_wall_med_ms": 9212.259999999998
+          "ik_med_ms": 4524.945,
+          "plan_med_ms": 4855.26,
+          "total_wall_med_ms": 9204.46
         },
-        "notes": "Zero-shot \u03c00.5-DROID (openpi) on MuJoCo dual-RGB (front-left + calibrated wrist, 15 Hz, exact-mesh audit)."
+        "notes": "Zero-shot \u03c00.5-DROID (openpi) on MuJoCo 16:9 dual-RGB (unobstructed 3/4 exterior + calibrated wrist), verbatim 15 Hz DROID Polymetis velocity control (gain 0.20), closed-loop exact-mesh audit."
       },
       "adjusted_scores": {
         "official_success": {
@@ -1016,16 +1016,16 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 0.0
           },
           "pure_approach_ok": {
-            "count": 52,
-            "pct": 100.0
+            "count": 31,
+            "pct": 59.61538461538461
           },
           "pure_retrieval_ok": {
             "count": 0,
             "pct": 0.0
           },
           "app_gt_mesh_col": {
-            "count": 11,
-            "pct": 21.153846153846153
+            "count": 31,
+            "pct": 59.61538461538461
           },
           "ret_gt_mesh_col": {
             "count": 0,
@@ -1046,11 +1046,11 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "failure_buckets": {
           "success": 0,
-          "physical_grasp_slip": 41,
+          "physical_grasp_slip": 0,
           "retrieval_plan_fail": 0,
           "retrieval_collision": 0,
-          "approach_plan_fail": 0,
-          "approach_collision": 11,
+          "approach_plan_fail": 21,
+          "approach_collision": 31,
           "start_invalid": 0
         },
         "categories": {
@@ -1101,9 +1101,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 4520.43,
-          "plan_med_ms": 4753.8,
-          "total_wall_med_ms": 9212.259999999998
+          "ik_med_ms": 4524.945,
+          "plan_med_ms": 4855.26,
+          "total_wall_med_ms": 9204.46
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -1115,8 +1115,8 @@ window.FETCHBENCH_LOCAL_DATA = {
       },
       "phase_totals_ms": {
         "build": 0.0,
-        "ik": 280537.12999999995,
-        "plan": 249869.00000000003
+        "ik": 270567.19,
+        "plan": 252527.48
       },
       "audit": "log_in_process",
       "pack_verified": true,
