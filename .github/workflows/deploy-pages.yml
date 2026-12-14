@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      FETCHBENCH_RELEASE_CACHE: ${{ runner.temp }}/fetchbench-release-cache
+      FETCHBENCH_RELEASE_CACHE: /tmp/fetchbench-release-cache
     permissions:
       contents: read
       pages: read

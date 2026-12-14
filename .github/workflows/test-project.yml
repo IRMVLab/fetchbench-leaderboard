@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      FETCHBENCH_RELEASE_CACHE: ${{ runner.temp }}/fetchbench-release-cache
+      FETCHBENCH_RELEASE_CACHE: /tmp/fetchbench-release-cache
     steps:
       - uses: actions/checkout@v4
         with:
