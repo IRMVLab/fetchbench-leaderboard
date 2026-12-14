@@ -10,7 +10,7 @@ The public board combines five independently useful controls. CPU evidence check
 
 | Tier | Evidence | Crown |
 | --- | --- | --- |
-| 🥇 `tier1_docker_reproduced` | Maintainer reproduction on matching hardware, complete logs and audited trajectories, signed attestation. Hidden Tier-2 is optional and disclosed. | Top signed StrictCF within a comparable group, with Official as the first tie-break. |
+| 🥇 `tier1_docker_reproduced` | Maintainer reproduction on the exclusive reference host or Docker image, complete logs, audited trajectories (`trajectories.npz` or verified Release manifest), evaluator receipt, and signed maintainer attestation (`isolation` disclosed in provenance). Hidden Tier-2 is optional and disclosed. | Top signed StrictCF within a comparable group, with Official as the first tie-break. |
 | 🥈 `tier2_traj_audited` | Complete logs, a verified public commit, and CPU-audited trajectories bound to an evaluator receipt. Maintainers can additionally run exact mesh replay. | Ineligible |
 | 🥉 `tier3_log_verified` | Complete per-task logs and a public commit. | Ineligible |
 | ⚪ `tier4_paper_reported` | Maintainer-entered paper result with defensible provenance on this fixed public /52 set. Use null for unavailable metrics or evidence. | Ineligible |
@@ -43,7 +43,7 @@ The phase log is an object keyed by the exact NPZ stage keys. Each value has `q_
 
 The capture assembler verifies all 52 task identities, per-run CAD bindings, recorded start and goal, and the exact float32 command stream before signing. It replays every frame against the trusted CAD snapshot, including finger positions at command time.
 
-For pre-v2.0 trajectories, obtain a receipt from trusted retained run logs or repeat the run with `fetchbench-protocol v2.0.0`. External production Partial-PC submissions require a signed evaluator receipt at every log or trajectory tier. For a log-only entry omit trajectories and retain the signed receipt. Maintainer-owned Tier 3 in-process reference baselines are explicitly marked `isolation: in_process` and `In-process` on the board and never qualify for Tier 1–2 or SOTA crowns.
+For pre-v2.0 trajectories, obtain a receipt from trusted retained run logs or repeat the run with `fetchbench-protocol v2.0.0`. External production Partial-PC submissions require a signed evaluator receipt at every log or trajectory tier. For a log-only entry omit trajectories and retain the signed receipt. Unreceipted maintainer-owned Tier 3 in-process reference baselines without trajectories are explicitly marked `In-process` on the board and never qualify for Tier 1–2 or SOTA crowns; once backed by audited trajectories, evaluator-signed `execution_receipt.json` (with `partial_observation_sha256` on Partial-PC / closed-loop modes), and maintainer Ed25519 `maintainer.json`, maintainer reproductions qualify for Tier 1 with their execution isolation disclosed in provenance.
 
 ## CPU and exact mesh trajectory audit
 
@@ -63,7 +63,7 @@ The asset directory must come from a maintainer release and include:
 
 Exact replay checks the bytes of each FR3 link against the [per-link SHA-256 lock](robot/collision_cvx_sha256.json). The digests correspond to `collision_cvx/link0.obj` through `link7.obj`, `hand.obj`, and `finger_4part.obj` on both fingers in the [frozen FetchBench tree](https://github.com/princeton-vl/FetchBench-CORL2024/tree/2ed02606aff62372e842d6238517ebc248500da6/InfiniGym/assets/urdf/franka_description/meshes/collision_cvx). A missing mesh, convexified replacement, or swapped link fails the audit. FCL builds triangle BVHs from the full meshes, including the concavities of link 5 and the four-part fingers.
 
-The evaluator replays every accepted command at its recorded index, including frame zero of retrieval. It checks forbidden self, robot–scene and carried-object contacts under the trusted pair policy. Any intersection sets the phase flag, including contact at zero reported depth. Replay is discrete and uses a phase snapshot. Simulator object motion is measured separately by the closed-loop disturbance predicates.
+The evaluator replays every accepted command at its recorded index (Protocol v2.0 sets `retrieval_skip_first_frame: true` in `upstream_lock.json`, auditing `len(q) - 1` frames after frame-0 resting contact on retrieval and all `len(q)` frames on approach). It checks forbidden self, robot–scene and carried-object contacts under the trusted pair policy. Any intersection sets the phase flag, including contact at zero reported depth. Replay is discrete and uses a phase snapshot. Simulator object motion is measured separately by the closed-loop disturbance predicates.
 
 New assembled task rows carry an `exact_mesh_audit` object with `auditor_mesh_source = fetchbench_collision_cvx` and one report per phase, produced by the C++17 FCL 0.7 `ExactMeshAuditor` in `fetchbench-protocol v2.0.0` (or verified via `scripts/audit_trajectories.py --strict-fcl`). Frame counts and body names follow the locked FR3 replay convention.
 

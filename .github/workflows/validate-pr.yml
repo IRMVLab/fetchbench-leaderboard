@@ -15,6 +15,8 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      FETCHBENCH_RELEASE_CACHE: ${{ runner.temp }}/fetchbench-release-cache
     permissions:
       contents: read
     outputs:

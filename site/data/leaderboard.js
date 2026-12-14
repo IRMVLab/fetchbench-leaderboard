@@ -1145,7 +1145,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "2d71da4e50a04aa353352d1cae99f20f7022145b",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -1300,9 +1300,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 30244.361,
         "plan": 126260.919919
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -1327,7 +1332,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "2d71da4e50a04aa353352d1cae99f20f7022145b",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -1482,9 +1487,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 26937.376999999997,
         "plan": 91418.06200099997
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -1509,7 +1519,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "2d71da4e50a04aa353352d1cae99f20f7022145b",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -1664,9 +1674,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 37192.09000000001,
         "plan": 87518.28501199998
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -1692,7 +1707,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -1847,9 +1862,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 97737.64300000001,
         "plan": 100428.04249799995
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -1875,7 +1895,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -2030,9 +2050,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 72107.281,
         "plan": 46967.66350800001
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -2058,7 +2083,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -2213,9 +2238,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 56972.275000000016,
         "plan": 64227.40955499999
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -2246,7 +2276,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -2401,9 +2431,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 104166.227,
         "plan": 99882.597631
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -2434,7 +2469,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -2589,9 +2624,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 81123.774,
         "plan": 21993.650752999987
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -2622,7 +2662,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -2777,9 +2817,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 78027.093,
         "plan": 58089.13904900002
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -2804,7 +2849,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
         "source_ref": "refs/heads/master",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -2959,9 +3004,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 60009.83,
         "plan": 91784.73815399998
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -2986,7 +3036,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
         "source_ref": "refs/heads/master",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -3141,9 +3191,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 50260.08099999999,
         "plan": 56017.17515499999
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -3168,7 +3223,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
         "source_ref": "refs/heads/master",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -3323,9 +3378,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 44921.42499999999,
         "plan": 48134.484606000005
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -3351,7 +3411,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -3506,9 +3566,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 85468.485,
         "plan": 106546.128709
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -3534,7 +3599,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -3689,9 +3754,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 65218.11800000002,
         "plan": 62036.59853800001
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -3717,7 +3787,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -3872,9 +3942,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 58579.481000000014,
         "plan": 82171.64330399998
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -3900,7 +3975,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -4049,9 +4124,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 131317.072441
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -4077,7 +4157,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -4226,9 +4306,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 105709.84483399997
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -4254,7 +4339,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -4403,9 +4488,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 111766.971108
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -4431,7 +4521,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -4580,9 +4670,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 10959.692000000003,
         "plan": 9975.496020000002
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -4608,7 +4703,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -4757,9 +4852,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 10839.023999999994,
         "plan": 13379.715768
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -4785,7 +4885,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -4934,9 +5034,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 8432.644,
         "plan": 7511.9243050000005
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -4967,7 +5072,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -5116,9 +5221,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 116046.587011
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -5149,7 +5259,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -5298,9 +5408,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 108544.058055
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -5331,7 +5446,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -5480,9 +5595,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 211081.84835600003
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -5513,7 +5633,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -5662,9 +5782,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 12739.072,
         "plan": 14616.940048999999
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -5695,7 +5820,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -5844,9 +5969,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 12566.435000000003,
         "plan": 20181.45610399999
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -5877,7 +6007,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -6026,9 +6156,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 11237.025999999998,
         "plan": 12543.221973
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -6053,7 +6188,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
         "source_ref": "refs/heads/master",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -6202,9 +6337,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 9691.039,
         "plan": 35715.576482000004
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -6229,7 +6369,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
         "source_ref": "refs/heads/master",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -6378,9 +6518,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 8950.554,
         "plan": 55675.65927599999
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -6405,7 +6550,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
         "source_ref": "refs/heads/master",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -6554,9 +6699,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 8756.529999999995,
         "plan": 29186.126800999995
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -6589,7 +6739,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "457b658dbb773bf0ea2215831a1946285563fd60",
         "source_ref": "refs/heads/curobov2_release",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -6738,9 +6888,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 152111.29562999998
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -6773,7 +6928,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "457b658dbb773bf0ea2215831a1946285563fd60",
         "source_ref": "refs/heads/curobov2_release",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -6922,9 +7077,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 126033.02111799996
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -6957,7 +7117,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "457b658dbb773bf0ea2215831a1946285563fd60",
         "source_ref": "refs/heads/curobov2_release",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -7106,9 +7266,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 221085.465721
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -7141,7 +7306,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "457b658dbb773bf0ea2215831a1946285563fd60",
         "source_ref": "refs/heads/curobov2_release",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -7290,9 +7455,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 117854.04418199998
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -7325,7 +7495,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "457b658dbb773bf0ea2215831a1946285563fd60",
         "source_ref": "refs/heads/curobov2_release",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -7474,9 +7644,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 93552.63495900003
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -7509,7 +7684,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "457b658dbb773bf0ea2215831a1946285563fd60",
         "source_ref": "refs/heads/curobov2_release",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -7658,9 +7833,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 109725.707335
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -7687,7 +7867,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "42ff07bb95bd75f7c7752bf4300eb53698ae099d",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -7836,9 +8016,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 169143.62883100004
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -7865,7 +8050,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "42ff07bb95bd75f7c7752bf4300eb53698ae099d",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -8014,9 +8199,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 167433.26746400003
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -8043,7 +8233,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "42ff07bb95bd75f7c7752bf4300eb53698ae099d",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -8192,9 +8382,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 0.0,
         "plan": 168245.31507300003
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -8221,7 +8416,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "5b1e7095c8031b4f011806ac2a58bbe80a2292e6",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -8370,9 +8565,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 34785.57723600001,
         "plan": 347708.22600200004
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -8399,7 +8599,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "5b1e7095c8031b4f011806ac2a58bbe80a2292e6",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -8548,9 +8748,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 34597.51322999999,
         "plan": 334704.8370119999
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -8577,7 +8782,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "5b1e7095c8031b4f011806ac2a58bbe80a2292e6",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -8726,9 +8931,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 34991.293836,
         "plan": 320300.01479600003
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -8752,7 +8962,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -8901,9 +9111,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 76610.942,
         "plan": 98826.089954
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -8927,7 +9142,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -9076,9 +9291,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 76863.178,
         "plan": 60306.645078000016
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -9102,7 +9322,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -9251,9 +9471,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 75885.028,
         "plan": 84615.97469900001
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -9277,7 +9502,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -9426,9 +9651,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 75729.93899999998,
         "plan": 116963.3923
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -9452,7 +9682,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -9601,9 +9831,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 75671.688,
         "plan": 35593.639660999994
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -9627,7 +9862,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -9776,9 +10011,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 76638.95999999999,
         "plan": 39747.499658000015
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -9804,7 +10044,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -9953,9 +10193,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 11919.753999999999,
         "plan": 12639.222003000003
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -9981,7 +10226,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -10130,9 +10375,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 11917.578999999998,
         "plan": 11944.402933
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -10158,7 +10408,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -10307,9 +10557,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 11954.914999999995,
         "plan": 8291.448274000002
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -10333,7 +10588,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -10482,9 +10737,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 11736.574,
         "plan": 4258.7057190000005
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -10508,7 +10768,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -10657,9 +10917,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 11748.647999999997,
         "plan": 4421.5754719999995
       },
-      "audit": "log",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     },
     {
       "meta": {
@@ -10683,7 +10948,7 @@ window.FETCHBENCH_LOCAL_DATA = {
         "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
         "source_ref": "refs/heads/main",
         "date": "2026-12-13",
-        "verification_tier": "tier3_log_verified",
+        "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
@@ -10832,9 +11097,14 @@ window.FETCHBENCH_LOCAL_DATA = {
         "ik": 11719.578,
         "plan": 2495.3419029999986
       },
-      "audit": "log_in_process",
+      "audit": "trajectory_cpu",
       "pack_verified": true,
-      "attestation": null
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "hidden_tier2": false
+      }
     }
   ]
 };

@@ -8,6 +8,11 @@ import re
 import numpy as np
 
 POLICY = "partial-camera-fk-v1"
+POLICY_V2 = "partial-camera-fk-v2"
+CLOSED_LOOP_POLICIES = {
+    "closed_loop_vla": "closed-loop-rgb-v2",
+    "agentic_rua": "closed-loop-rgbd-v2",
+}
 
 
 def xyz_count(value):
@@ -50,22 +55,60 @@ def check_partial_params(phase, params):
 
 def verify_partial_log(log, tasks, track="motion_planning"):
     """Bind a complete trusted evaluator egress log to the outcomes used for signing."""
+    if not isinstance(log, dict):
+        raise ValueError("partial observation evidence must be a JSON object")
     keys = {"%s__t%d" % (t["scene_name"], t["task_id"]) for t in tasks}
-    if len(tasks) != 52 or len(keys) != 52 or set(log) != keys:
+    if len(tasks) != 52 or len(keys) != 52:
         raise ValueError("partial observation evidence must cover all 52 tasks")
+
+    # Protocol v2.0 closed-loop sensor egress logs (Tracks C2 VLA & D RUA)
+    if set(log) == {"policy", "tasks"} and log.get("policy") in CLOSED_LOOP_POLICIES.values():
+        expected_policy = CLOSED_LOOP_POLICIES.get(track)
+        if not expected_policy or log["policy"] != expected_policy:
+            raise ValueError("closed-loop observation policy does not match track")
+        task_logs = log["tasks"]
+        if not isinstance(task_logs, dict) or set(task_logs) != keys:
+            raise ValueError("partial observation evidence must cover all 52 tasks")
+        for tk in keys:
+            rec = task_logs[tk]
+            if (not isinstance(rec, dict) or rec.get("policy") != expected_policy
+                    or not re.fullmatch("[a-f0-9]{64}", str(rec.get("sha256", "")))
+                    or type(rec.get("queries")) != int or rec["queries"] < 0
+                    or not isinstance(rec.get("cameras"), list) or not rec["cameras"]):
+                raise ValueError("invalid closed-loop observation evidence")
+        return hashlib.sha256(json.dumps(log, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+    # Protocol v2.0 open-loop Partial-PC egress envelope vs legacy v1.2 flat mapping
+    if set(log) == {"policy", "tasks"} and log.get("policy") == POLICY_V2:
+        expected_policy = POLICY_V2
+        task_logs = log["tasks"]
+        if not isinstance(task_logs, dict) or set(task_logs) != keys:
+            raise ValueError("partial observation evidence must cover all 52 tasks")
+    else:
+        expected_policy = POLICY
+        task_logs = log
+        if set(task_logs) != keys:
+            raise ValueError("partial observation evidence must cover all 52 tasks")
+
     for t in tasks:
-        phases = log["%s__t%d" % (t["scene_name"], t["task_id"])]
+        phases = task_logs["%s__t%d" % (t["scene_name"], t["task_id"])]
+        if not isinstance(phases, dict):
+            raise ValueError("missing Partial-PC phase evidence")
         expected = {"approach", "retrieval"} if t["pure_approach_ok"] else {"approach"}
         if track == "grasp_planning" or (track == "joint_grasp_motion" and "propose_grasps" in phases):
             expected.add("propose_grasps")
         if set(phases) != expected:
             raise ValueError("missing Partial-PC phase evidence")
         for phase, record in phases.items():
-            solved = bool(t.get("grasp_candidates")) if phase == "propose_grasps" else t["pure_" + phase + "_ok"]
+            if phase == "propose_grasps":
+                solved = (bool(t.get("grasp_candidates"))
+                          or (isinstance(t.get("grasp_diag"), dict) and t["grasp_diag"].get("n_so3_valid", 0) > 0))
+            else:
+                solved = t["pure_" + phase + "_ok"]
             if record is None and not solved:
                 continue  # No request sent. Includes pre-dispatch timeout or invalid start.
-            if (not isinstance(record, dict) or set(record) != {"policy","scene_points","target_points","sha256"}
-                    or record["policy"] != POLICY or not re.fullmatch("[a-f0-9]{64}", record["sha256"])
+            if (not isinstance(record, dict) or set(record) != {"policy", "scene_points", "target_points", "sha256"}
+                    or record["policy"] != expected_policy or not re.fullmatch("[a-f0-9]{64}", record["sha256"])
                     or any(type(record[k]) != int or not 0 <= record[k] <= 1000000 for k in ("scene_points", "target_points"))
                     or (solved and (record["scene_points"] == 0 or phase == "retrieval" and record["target_points"] < 4))):
                 raise ValueError("invalid Partial-PC phase evidence")

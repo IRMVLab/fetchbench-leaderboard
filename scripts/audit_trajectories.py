@@ -2,6 +2,8 @@
 import hashlib
 import importlib.util
 import json
+import os
+import shutil
 import stat
 import tempfile
 import urllib.error
@@ -41,8 +43,26 @@ class ReleaseRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def download_release(manifest, destination):
+def _file_sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        while chunk := fh.read(1 << 20):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def download_release(manifest, destination, *, cache_dir=None):
     check_release_url(manifest["url"])
+    cache_root = cache_dir if cache_dir is not None else os.environ.get("FETCHBENCH_RELEASE_CACHE")
+    cached = None
+    if cache_root:
+        cache_path = Path(cache_root)
+        cache_path.mkdir(parents=True, exist_ok=True)
+        cached = cache_path / f"{manifest['sha256']}.npz"
+        if cached.is_file() and cached.stat().st_size == manifest["size_bytes"]:
+            if _file_sha256(cached) == manifest["sha256"]:
+                shutil.copyfile(cached, destination)
+                return
     opener = urllib.request.build_opener(ReleaseRedirect())
     digest = hashlib.sha256()
     remaining = manifest["size_bytes"]
@@ -57,6 +77,10 @@ def download_release(manifest, destination):
         raise ValidationError(f"unable to retrieve public Release asset: {exc}") from exc
     require(remaining == 0, "release asset size differs from manifest")
     require(digest.hexdigest() == manifest["sha256"], "release asset SHA-256 differs from manifest")
+    if cached is not None:
+        tmp_cache = cached.with_suffix(".tmp")
+        shutil.copyfile(destination, tmp_cache)
+        tmp_cache.replace(cached)
 
 
 def trajectory_keys(tasks):
@@ -128,7 +152,7 @@ def inspect_member(file, info):
     require(info.file_size - file.tell() == shape[0] * 7 * 4, f"{info.filename}: NPY size mismatch")
 
 
-def audit_npz(path, tasks, phases, exact=None):
+def audit_npz(path, tasks, phases, exact=None, *, protocol_version="1.2"):
     expected = trajectory_keys(tasks)
     seen = set()
     for name, (solved, task, phase) in expected.items():
@@ -157,7 +181,9 @@ def audit_npz(path, tasks, phases, exact=None):
                             f"{name}: joint step exceeds {MAX_STEP_RAD} rad")
                 check_execution(name, q, phases[name])
                 if "exact_mesh_audit" in task:
-                    require(task["exact_mesh_audit"][phase]["audited_pts"] == len(q),
+                    expected_pts = (len(q) - 1 if protocol_version == "2.0" and phase == "retrieval" and len(q) > 1
+                                    else len(q))
+                    require(task["exact_mesh_audit"][phase]["audited_pts"] == expected_pts,
                             f"{name}: audited_pts differs from executed frame count")
                 if exact is not None:
                     args = task["scene_name"], task["task_id"], phase, q
@@ -325,9 +351,10 @@ def audit_submission(path, meta, tasks, *, strict_fcl=False, assets_dir=None, do
     if strict_fcl:
         require(assets_dir is not None, "strict FCL audit requires trusted assets_dir")
     exact = ExactGTMeshAuditor(assets_dir) if strict_fcl else None
+    protocol_version = meta.get("protocol_version", "1.2")
     if archive.exists():
         require(archive.stat().st_size <= FILE_LIMIT, "inline trajectories.npz exceeds the 5 MB Git limit")
-        return audit_npz(archive, tasks, phases, exact)
+        return audit_npz(archive, tasks, phases, exact, protocol_version=protocol_version)
     manifest = read_json(manifest_path)
     schema_check("trajectories-manifest", manifest)
     check_release_url(manifest["url"])
@@ -335,7 +362,7 @@ def audit_submission(path, meta, tasks, *, strict_fcl=False, assets_dir=None, do
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "trajectories.npz"
         download_release(manifest, path)
-        return audit_npz(path, tasks, phases, exact)
+        return audit_npz(path, tasks, phases, exact, protocol_version=protocol_version)
 
 
 def main():

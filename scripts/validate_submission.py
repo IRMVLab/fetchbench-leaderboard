@@ -316,7 +316,8 @@ def check_meta_rules(meta, profile):
 def check_grasps(meta, tasks):
     grasp = meta["grasp_eval_meta"]
     has_full_candidates = any("grasp_candidates" in task for task in tasks)
-    if meta["verification_tier"] in (TIER1, TIER2) or has_full_candidates:
+    is_v2 = meta.get("protocol_version") == "2.0" and not meta.get("demo")
+    if (not is_v2 and meta["verification_tier"] in (TIER1, TIER2)) or has_full_candidates:
         require("so3_orthogonality_max_err" in grasp, "grasp_eval_meta.so3_orthogonality_max_err is required")
         worst_error = 0.0
         for task in tasks:
@@ -337,7 +338,7 @@ def check_grasps(meta, tasks):
     for task in tasks:
         label = f"{task['scene_name']}/t{task['task_id']}"
         diag = task.get("grasp_diag")
-        require(isinstance(diag, dict), f"{label}: Track B Tier 3 requires grasp_candidates or grasp_diag")
+        require(isinstance(diag, dict), f"{label}: Track B requires grasp_candidates or grasp_diag")
         require(0 <= diag["n_so3_valid"] <= diag["n_proposed"] <= grasp["max_grasp_candidates"],
                 f"{label}: grasp_diag counts exceed max_grasp_candidates")
         require(diag["n_so3_valid"] > 0 or not task["pure_approach_ok"],

@@ -115,13 +115,13 @@ const I18N = {
     budget_fast_5s: "Fast ≤5s",
     budget_custom: "Custom",
     tier_opts: {
-      tier1_docker_reproduced: "Tier 1 · Docker reproduced",
+      tier1_docker_reproduced: "Tier 1 · Official reproduced",
       tier2_traj_audited: "Tier 2 · Trajectory audited",
       tier3_log_verified: "Tier 3 · Log verified",
       tier4_paper_reported: "Tier 4 · Paper reported",
     },
     tier_pills: {
-      tier1_docker_reproduced: ["tier1", "🥇", "Tier 1", "Docker reproduced"],
+      tier1_docker_reproduced: ["tier1", "🥇", "Tier 1", "Official reproduced"],
       tier2_traj_audited: ["tier2", "🥈", "Tier 2", "Trajectory audited"],
       tier3_log_verified: ["tier3", "🥉", "Tier 3", "Log verified"],
       tier4_paper_reported: ["tier4", "⚪", "Tier 4", "Paper reported"],
@@ -378,13 +378,13 @@ const I18N = {
     budget_fast_5s: "快速 ≤5s",
     budget_custom: "自定义",
     tier_opts: {
-      tier1_docker_reproduced: "Tier 1 · 官方 Docker 复现",
+      tier1_docker_reproduced: "Tier 1 · 官方复现",
       tier2_traj_audited: "Tier 2 · 轨迹签名审计",
       tier3_log_verified: "Tier 3 · 全量日志校验",
       tier4_paper_reported: "Tier 4 · 论文报告值",
     },
     tier_pills: {
-      tier1_docker_reproduced: ["tier1", "🥇", "Tier 1", "官方 Docker 复现"],
+      tier1_docker_reproduced: ["tier1", "🥇", "Tier 1", "官方复现"],
       tier2_traj_audited: ["tier2", "🥈", "Tier 2", "轨迹签名审计"],
       tier3_log_verified: ["tier3", "🥉", "Tier 3", "全量日志校验"],
       tier4_paper_reported: ["tier4", "⚪", "Tier 4", "论文报告值"],

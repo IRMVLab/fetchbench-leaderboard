@@ -61,7 +61,7 @@ python -m pip install '.[protocol]'
      --repo-url "https://github.com/your-org/your-repo" \
      --commit-sha "<40-char-public-commit-sha>"
    ```
-   For **Tier 2** (`tier2_traj_audited`), include the evaluator-signed `execution_receipt.json` and either inline `trajectories.npz` (≤ 5 MB) or a verified GitHub Release `trajectories.manifest.json`. For Track B Tier 1–2, retain per-task `grasp_candidates`.
+   For **Tier 2** (`tier2_traj_audited`), include the evaluator-signed `execution_receipt.json` and either inline `trajectories.npz` (≤ 5 MB) or a verified GitHub Release `trajectories.manifest.json`. For Track B Tier 1–2 under Protocol v2.0, evaluator-signed `grasp_diag` counts (or full `grasp_candidates`) verify `SO(3)` validity and candidate caps.
 4. **Validate locally and open a data-only PR**:
    ```sh
    python3 scripts/validate_submission.py submissions/<track>/<submission_id>
