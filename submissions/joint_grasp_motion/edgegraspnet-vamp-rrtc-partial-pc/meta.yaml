@@ -19,23 +19,23 @@ paper_url: https://doi.org/10.1109/ICRA48891.2023.10160728
 repo_url: https://github.com/HaojHuang/Edge-Grasp-Network
 commit_sha: 4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47
 source_ref: refs/heads/main
-date: '2026-12-13'
+date: '2026-12-14'
 verification_tier: tier1_docker_reproduced
 budget_tier: official_60s
 timeout_s: 60
 hardware:
   gpu: NVIDIA GeForce RTX 4090
-  cpu: AMD EPYC 7352 24-Core Processor
-  num_threads: 48
-  ram_gb: 251.5
+  cpu: AMD Ryzen 9 7950X 16-Core Processor
+  num_threads: 32
+  ram_gb: 124.9
 fairness_declaration:
   online_ik_included: true
   zero_scene_cache: true
   partial_pc_no_gt_access: true
-  fixed_eval_client_version: fetchbench-protocol==2.0.0
+  fixed_eval_client_version: fetchbench-protocol==2.0.2
 timing_breakdown_ms:
-  build_med_ms: 229.0727785
-  ik_med_ms: 152.333
-  plan_med_ms: 130.707583
-  total_wall_med_ms: 521.9390195
+  build_med_ms: 128.602661
+  ik_med_ms: 606.219
+  plan_med_ms: 55.9776335
+  total_wall_med_ms: 819.276981
 notes: 'Exclusive RTX 4090 Track C1 joint pipeline: EdgeGraspNet + SIMD VAMP RRT-Connect.'

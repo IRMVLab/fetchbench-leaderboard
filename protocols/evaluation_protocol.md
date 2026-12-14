@@ -62,4 +62,4 @@ Per-task wall time is measured by a synchronized monotonic clock on the evaluato
 
 ## Backend physics parity & 52-task denominator
 
-Under **[fetchbench-protocol v2.0.0](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** with the aligned MuJoCo 35 N gripper backend (calibrated to upstream FetchBench's `700 × 0.05 = 35 N` effective clamp force), all 52 public tasks exhibit **0/52 settling drops** (`max target Δz = 0.31 mm`). Therefore, Protocol v2.0 reports **all leaderboard metrics over the full 52 tasks**.
+Under **[fetchbench-protocol v2.0.2](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** with the aligned MuJoCo 35 N gripper backend (calibrated to upstream FetchBench's `700 × 0.05 = 35 N` effective clamp force), all 52 public tasks exhibit **0/52 settling drops** (`max target Δz = 0.31 mm`). Therefore, Protocol v2.0 reports **all leaderboard metrics over the full 52 tasks**.

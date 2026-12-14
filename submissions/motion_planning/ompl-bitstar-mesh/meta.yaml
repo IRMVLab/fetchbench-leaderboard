@@ -18,24 +18,24 @@ paper_url: https://doi.org/10.1177/0278364919890396
 repo_url: https://github.com/ompl/ompl
 commit_sha: 9bf017da5118f570c5ae8260b61667d403d33021
 source_ref: refs/heads/main
-date: '2026-12-13'
+date: '2026-12-14'
 verification_tier: tier1_docker_reproduced
 budget_tier: official_60s
 timeout_s: 60
 hardware:
   gpu: NVIDIA GeForce RTX 4090
-  cpu: AMD EPYC 7352 24-Core Processor
-  num_threads: 48
-  ram_gb: 251.5
+  cpu: AMD Ryzen 9 7950X 16-Core Processor
+  num_threads: 32
+  ram_gb: 124.9
 fairness_declaration:
   online_ik_included: true
   zero_scene_cache: true
   partial_pc_no_gt_access: false
-  fixed_eval_client_version: fetchbench-protocol==2.0.0
+  fixed_eval_client_version: fetchbench-protocol==2.0.2
 timing_breakdown_ms:
-  build_med_ms: 401.2953785
-  ik_med_ms: 1493.6305
-  plan_med_ms: 1029.7754285
-  total_wall_med_ms: 3173.2633290000003
+  build_med_ms: 195.9153855
+  ik_med_ms: 640.5854999999999
+  plan_med_ms: 1019.9662185
+  total_wall_med_ms: 2065.1439295
 notes: 'Exclusive RTX 4090 Track A baseline: C++ OMPL BIT* asymptotically optimal
   planner.'

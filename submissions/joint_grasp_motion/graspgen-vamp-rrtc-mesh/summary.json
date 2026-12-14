@@ -2,48 +2,48 @@
   "n": 52,
   "metrics": {
     "official_success": {
-      "count": 14,
-      "pct": 26.923076923076923
+      "count": 18,
+      "pct": 34.61538461538461
     },
     "strict_cf_success": {
-      "count": 11,
-      "pct": 21.153846153846153
-    },
-    "pure_approach_ok": {
-      "count": 30,
-      "pct": 57.69230769230769
-    },
-    "pure_retrieval_ok": {
       "count": 14,
       "pct": 26.923076923076923
+    },
+    "pure_approach_ok": {
+      "count": 38,
+      "pct": 73.07692307692308
+    },
+    "pure_retrieval_ok": {
+      "count": 19,
+      "pct": 36.53846153846154
     },
     "app_gt_mesh_col": {
       "count": 3,
       "pct": 5.769230769230769
     },
     "ret_gt_mesh_col": {
-      "count": 1,
-      "pct": 1.9230769230769231
+      "count": 3,
+      "pct": 5.769230769230769
     },
     "official_zxe": {
-      "count": 12,
-      "pct": 23.076923076923077
+      "count": 17,
+      "pct": 32.69230769230769
     },
     "grasp_contact_ok": {
-      "count": 25,
-      "pct": 48.07692307692308
+      "count": 32,
+      "pct": 61.53846153846154
     },
     "retract_contact_ok": {
-      "count": 25,
-      "pct": 48.07692307692308
+      "count": 32,
+      "pct": 61.53846153846154
     }
   },
   "failure_buckets": {
-    "success": 11,
-    "physical_grasp_slip": 3,
-    "retrieval_plan_fail": 10,
-    "retrieval_collision": 3,
-    "approach_plan_fail": 22,
+    "success": 14,
+    "physical_grasp_slip": 4,
+    "retrieval_plan_fail": 13,
+    "retrieval_collision": 4,
+    "approach_plan_fail": 14,
     "approach_collision": 3,
     "start_invalid": 0
   },
@@ -62,42 +62,42 @@
     "in_drawer": {
       "n": 8,
       "official": {
-        "count": 3,
-        "pct": 37.5
-      },
-      "strict_cf": {
         "count": 2,
         "pct": 25.0
+      },
+      "strict_cf": {
+        "count": 1,
+        "pct": 12.5
       }
     },
     "on_shelf": {
       "n": 22,
       "official": {
-        "count": 7,
-        "pct": 31.818181818181817
+        "count": 9,
+        "pct": 40.90909090909091
       },
       "strict_cf": {
-        "count": 7,
-        "pct": 31.818181818181817
+        "count": 8,
+        "pct": 36.36363636363637
       }
     },
     "in_basket": {
       "n": 18,
       "official": {
-        "count": 3,
-        "pct": 16.666666666666668
+        "count": 6,
+        "pct": 33.333333333333336
       },
       "strict_cf": {
-        "count": 1,
-        "pct": 5.555555555555555
+        "count": 4,
+        "pct": 22.22222222222222
       }
     }
   },
   "timing_breakdown_ms": {
-    "build_med_ms": 224.31442349999998,
-    "ik_med_ms": 228.526,
-    "plan_med_ms": 293.745816,
-    "total_wall_med_ms": 749.9095515
+    "build_med_ms": 237.99094200000002,
+    "ik_med_ms": 1230.285,
+    "plan_med_ms": 236.63123050000002,
+    "total_wall_med_ms": 1757.9833055
   },
   "settle_diagnostics": {
     "n_checked": 52,

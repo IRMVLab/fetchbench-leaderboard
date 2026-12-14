@@ -6,45 +6,45 @@
       "pct": 34.61538461538461
     },
     "strict_cf_success": {
-      "count": 12,
-      "pct": 23.076923076923077
+      "count": 14,
+      "pct": 26.923076923076923
     },
     "pure_approach_ok": {
       "count": 37,
       "pct": 71.15384615384616
     },
     "pure_retrieval_ok": {
-      "count": 26,
-      "pct": 50.0
+      "count": 21,
+      "pct": 40.38461538461539
     },
     "app_gt_mesh_col": {
-      "count": 5,
-      "pct": 9.615384615384615
+      "count": 1,
+      "pct": 1.9230769230769231
     },
     "ret_gt_mesh_col": {
-      "count": 9,
-      "pct": 17.307692307692307
+      "count": 3,
+      "pct": 5.769230769230769
     },
     "official_zxe": {
-      "count": 15,
-      "pct": 28.846153846153847
+      "count": 17,
+      "pct": 32.69230769230769
     },
     "grasp_contact_ok": {
-      "count": 28,
-      "pct": 53.84615384615385
+      "count": 31,
+      "pct": 59.61538461538461
     },
     "retract_contact_ok": {
-      "count": 26,
-      "pct": 50.0
+      "count": 29,
+      "pct": 55.76923076923077
     }
   },
   "failure_buckets": {
-    "success": 12,
-    "physical_grasp_slip": 5,
-    "retrieval_plan_fail": 6,
-    "retrieval_collision": 9,
+    "success": 14,
+    "physical_grasp_slip": 9,
+    "retrieval_plan_fail": 8,
+    "retrieval_collision": 5,
     "approach_plan_fail": 15,
-    "approach_collision": 5,
+    "approach_collision": 1,
     "start_invalid": 0
   },
   "categories": {
@@ -66,15 +66,15 @@
         "pct": 50.0
       },
       "strict_cf": {
-        "count": 3,
-        "pct": 37.5
+        "count": 4,
+        "pct": 50.0
       }
     },
     "on_shelf": {
       "n": 22,
       "official": {
-        "count": 6,
-        "pct": 27.272727272727273
+        "count": 7,
+        "pct": 31.818181818181817
       },
       "strict_cf": {
         "count": 6,
@@ -84,20 +84,20 @@
     "in_basket": {
       "n": 18,
       "official": {
-        "count": 7,
-        "pct": 38.888888888888886
+        "count": 6,
+        "pct": 33.333333333333336
       },
       "strict_cf": {
-        "count": 2,
-        "pct": 11.11111111111111
+        "count": 3,
+        "pct": 16.666666666666668
       }
     }
   },
   "timing_breakdown_ms": {
-    "build_med_ms": 134.3994105,
-    "ik_med_ms": 1812.032,
-    "plan_med_ms": 794.7103885,
-    "total_wall_med_ms": 3400.9187365
+    "build_med_ms": 94.9424985,
+    "ik_med_ms": 2918.592,
+    "plan_med_ms": 702.030268,
+    "total_wall_med_ms": 4045.3850684999998
   },
   "settle_diagnostics": {
     "n_checked": 52,

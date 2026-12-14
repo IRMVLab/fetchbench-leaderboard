@@ -1,8 +1,8 @@
 # Evaluator RPC, SDK, and Docker contract (v2.0)
 
-## Reference runtime (`fetchbench-protocol v2.0.0`)
+## Reference runtime (`fetchbench-protocol v2.0.2`)
 
-Protocol v2.0 standardizes the evaluator, physics invariants, and exact-mesh audit in the open-source **[fetchbench-protocol](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** package (`v2.0.0`, commit `628207aa3a54e1b78f288ed4dc839d6c830d3ec6`):
+Protocol v2.0 standardizes the evaluator, physics invariants, and exact-mesh audit in the open-source **[fetchbench-protocol](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** package (`v2.0.2`, commit `44055ace009bb413dc04ac078fec6fc60c9d7f32`):
 
 - **One-line evaluation**: implement a thin `fb.Planner` (or `fb.GraspGenerator`) adapter and invoke `fb.evaluate(adapter, track=..., observation=..., assets_root=..., output_dir=...)`, or expose the method over TCP with `fb.serve(adapter, host=..., port=...)`.
 - **Dual simulation backends**:

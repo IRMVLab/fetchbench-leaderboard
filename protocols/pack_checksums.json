@@ -1,8 +1,8 @@
 {
   "protocol_version": "2.0",
   "protocol_repo": "https://github.com/ZhouYixuanRobtic/fetchbench-protocol",
-  "protocol_tag": "v2.0.1",
-  "protocol_commit": "cdf7de08975de57806750f6467bee1a4fa01be8e",
+  "protocol_tag": "v2.0.2",
+  "protocol_commit": "44055ace009bb413dc04ac078fec6fc60c9d7f32",
   "upstream_commit": "2ed02606aff62372e842d6238517ebc248500da6",
   "production": {
     "packs": {
@@ -11,10 +11,11 @@
       "frozen_ik_pack": null
     },
     "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-    "fixed_eval_client_version": "fetchbench-protocol==2.0.0",
+    "fixed_eval_client_version": "fetchbench-protocol==2.0.2",
     "fixed_eval_client_versions": [
       "fetchbench-protocol==2.0.0",
-      "fetchbench-protocol==2.0.1"
+      "fetchbench-protocol==2.0.1",
+      "fetchbench-protocol==2.0.2"
     ],
     "sim_backends": [
       "mujoco",
@@ -22,7 +23,7 @@
     ],
     "fixed_motion_planner": {
       "id": "ompl_rrtconnect",
-      "version": "fetchbench-protocol==2.0.0",
+      "version": "fetchbench-protocol==2.0.2",
       "ompl_planner": "RRTConnect",
       "max_grasp_candidates": 200
     },
@@ -54,7 +55,7 @@
       "demo-atlas": "82d5595dbaa9e53336728168b33635aaa948cab7292193ccb260940a24f6db09"
     }
   },
-  "generation": "Protocol v2.0 pins fetchbench-protocol==2.0.0 (tag v2.0.0), the open-source OMPL RRT-Connect (ompl_rrtconnect) Track B planner lock, and upstream FetchBench assets commit 2ed02606. Legacy tarball packs remain optional for v2.0 direct-mount runs and strictly verified when provided.",
+  "generation": "Protocol v2.0 pins fetchbench-protocol==2.0.2 (tag v2.0.2), the open-source OMPL RRT-Connect (ompl_rrtconnect) Track B planner lock, and upstream FetchBench assets commit 2ed02606. Legacy tarball packs remain optional for v2.0 direct-mount runs and strictly verified when provided.",
   "public_git_hosts": [
     "github.com",
     "gitlab.com",

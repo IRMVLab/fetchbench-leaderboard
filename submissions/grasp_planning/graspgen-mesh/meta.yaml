@@ -24,29 +24,29 @@ paper_url: https://doi.org/10.1109/ICRA57385.2026.11696426
 repo_url: https://github.com/NVlabs/GraspGen
 commit_sha: 2dd8852e1be60f5f9d277fafcc621835cdf59110
 source_ref: refs/heads/main
-date: '2026-12-13'
+date: '2026-12-14'
 verification_tier: tier1_docker_reproduced
 budget_tier: official_60s
 timeout_s: 60
 hardware:
   gpu: NVIDIA GeForce RTX 4090
-  cpu: AMD EPYC 7352 24-Core Processor
-  num_threads: 48
-  ram_gb: 251.5
+  cpu: AMD Ryzen 9 7950X 16-Core Processor
+  num_threads: 32
+  ram_gb: 124.9
 fairness_declaration:
   online_ik_included: true
   zero_scene_cache: true
   partial_pc_no_gt_access: false
-  fixed_eval_client_version: fetchbench-protocol==2.0.0
+  fixed_eval_client_version: fetchbench-protocol==2.0.2
 timing_breakdown_ms:
-  build_med_ms: 388.6648345
-  ik_med_ms: 1488.6515
-  plan_med_ms: 276.64711350000005
-  total_wall_med_ms: 2347.8851305
+  build_med_ms: 193.3736535
+  ik_med_ms: 635.9755
+  plan_med_ms: 146.34866
+  total_wall_med_ms: 1133.4588600000002
 notes: 'Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): GraspGen diffusion
   grasps.'
 grasp_eval_meta:
   fixed_motion_planner_id: ompl_rrtconnect
-  fixed_motion_planner_version: fetchbench-protocol==2.0.0
+  fixed_motion_planner_version: fetchbench-protocol==2.0.2
   max_grasp_candidates: 200
   ompl_planner: RRTConnect

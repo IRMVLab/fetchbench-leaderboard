@@ -26,24 +26,24 @@ paper_url: https://doi.org/10.1109/ICRA48891.2023.10160765
 repo_url: https://github.com/NVlabs/curobo
 commit_sha: 457b658dbb773bf0ea2215831a1946285563fd60
 source_ref: refs/heads/curobov2_release
-date: '2026-12-13'
+date: '2026-12-14'
 verification_tier: tier1_docker_reproduced
 budget_tier: official_60s
 timeout_s: 60
 hardware:
   gpu: NVIDIA GeForce RTX 4090
-  cpu: AMD EPYC 7352 24-Core Processor
-  num_threads: 48
-  ram_gb: 251.5
+  cpu: AMD Ryzen 9 7950X 16-Core Processor
+  num_threads: 32
+  ram_gb: 124.9
 fairness_declaration:
   online_ik_included: true
   zero_scene_cache: true
   partial_pc_no_gt_access: false
-  fixed_eval_client_version: fetchbench-protocol==2.0.0
+  fixed_eval_client_version: fetchbench-protocol==2.0.2
 timing_breakdown_ms:
-  build_med_ms: 164.882412
+  build_med_ms: 34.643045
   ik_med_ms: 0.0
-  plan_med_ms: 2099.0094655000003
-  total_wall_med_ms: 2267.8762344999996
+  plan_med_ms: 810.4330640000001
+  total_wall_med_ms: 845.5475349999999
 notes: 'Exclusive RTX 4090 Track A baseline: NVlabs cuRoboV2-Fast with 1,451-sphere
   conservative FR3.'

@@ -18,23 +18,23 @@ paper_url: https://proceedings.mlr.press/v229/yuan23a.html
 repo_url: https://github.com/NVlabs/M2T2
 commit_sha: be2e5f6feae2f961615ab0f7b643f0f98b0c3a50
 source_ref: refs/heads/master
-date: '2026-12-13'
+date: '2026-12-14'
 verification_tier: tier1_docker_reproduced
 budget_tier: official_60s
 timeout_s: 60
 hardware:
   gpu: NVIDIA GeForce RTX 4090
-  cpu: AMD EPYC 7352 24-Core Processor
-  num_threads: 48
-  ram_gb: 251.5
+  cpu: AMD Ryzen 9 7950X 16-Core Processor
+  num_threads: 32
+  ram_gb: 124.9
 fairness_declaration:
   online_ik_included: true
   zero_scene_cache: true
   partial_pc_no_gt_access: true
-  fixed_eval_client_version: fetchbench-protocol==2.0.0
+  fixed_eval_client_version: fetchbench-protocol==2.0.2
 timing_breakdown_ms:
-  build_med_ms: 205.887436
-  ik_med_ms: 98.547
-  plan_med_ms: 448.333743
-  total_wall_med_ms: 940.1085865
+  build_med_ms: 134.7710055
+  ik_med_ms: 548.8025
+  plan_med_ms: 448.0553995
+  total_wall_med_ms: 1326.8174505
 notes: 'Exclusive RTX 4090 Track C1 joint pipeline: M2T2 + SIMD VAMP RRT-Connect.'

@@ -17,23 +17,23 @@ paper_url: https://doi.org/10.1109/ICRA57147.2024.10611190
 repo_url: https://github.com/KavrakiLab/vamp
 commit_sha: 7a5052da0565ac17825af217ea82978ad46b28f6
 source_ref: refs/heads/main
-date: '2026-12-13'
+date: '2026-12-14'
 verification_tier: tier1_docker_reproduced
 budget_tier: official_60s
 timeout_s: 60
 hardware:
   gpu: NVIDIA GeForce RTX 4090
-  cpu: AMD EPYC 7352 24-Core Processor
-  num_threads: 48
-  ram_gb: 251.5
+  cpu: AMD Ryzen 9 7950X 16-Core Processor
+  num_threads: 32
+  ram_gb: 124.9
 fairness_declaration:
   online_ik_included: true
   zero_scene_cache: true
   partial_pc_no_gt_access: false
-  fixed_eval_client_version: fetchbench-protocol==2.0.0
+  fixed_eval_client_version: fetchbench-protocol==2.0.2
 timing_breakdown_ms:
-  build_med_ms: 213.98843
-  ik_med_ms: 213.341
-  plan_med_ms: 72.7811485
-  total_wall_med_ms: 493.261588
+  build_med_ms: 114.3466095
+  ik_med_ms: 773.9805
+  plan_med_ms: 28.7426415
+  total_wall_med_ms: 901.6511075000001
 notes: 'Exclusive RTX 4090 Track A baseline: SIMD-vectorized KavrakiLab VAMP RRT-Connect.'

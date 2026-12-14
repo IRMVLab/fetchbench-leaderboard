@@ -1,7 +1,7 @@
 window.FETCHBENCH_LOCAL_DATA = {
   "protocol_version": "2.0",
   "protocol_repo": "https://github.com/ZhouYixuanRobtic/fetchbench-protocol",
-  "protocol_tag": "v2.0.1",
+  "protocol_tag": "v2.0.2",
   "production_ready": true,
   "denominator": 52,
   "categories": {
@@ -1151,45 +1151,45 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/elchun/contact_graspnet_pytorch",
         "commit_sha": "2d71da4e50a04aa353352d1cae99f20f7022145b",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 124.631295,
-          "ik_med_ms": 156.27550000000002,
-          "plan_med_ms": 1585.2468079999999,
-          "total_wall_med_ms": 2451.3723285
+          "build_med_ms": 82.129305,
+          "ik_med_ms": 791.134,
+          "plan_med_ms": 1357.5677190000001,
+          "total_wall_med_ms": 2206.4081455
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): Contact-GraspNet.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 15,
-          "pct": 30.0,
+          "count": 19,
+          "pct": 38.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 11,
-          "pct": 22.916666666666668,
+          "count": 13,
+          "pct": 27.083333333333332,
           "denominator": 48
         }
       },
@@ -1197,61 +1197,61 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 16,
-            "pct": 30.76923076923077
+            "count": 19,
+            "pct": 36.53846153846154
           },
           "strict_cf_success": {
-            "count": 12,
-            "pct": 23.076923076923077
+            "count": 13,
+            "pct": 25.0
           },
           "pure_approach_ok": {
-            "count": 36,
-            "pct": 69.23076923076923
+            "count": 39,
+            "pct": 75.0
           },
           "pure_retrieval_ok": {
             "count": 24,
             "pct": 46.15384615384615
           },
           "app_gt_mesh_col": {
-            "count": 6,
-            "pct": 11.538461538461538
+            "count": 2,
+            "pct": 3.8461538461538463
           },
           "ret_gt_mesh_col": {
             "count": 7,
             "pct": 13.461538461538462
           },
           "official_zxe": {
-            "count": 15,
-            "pct": 28.846153846153847
+            "count": 18,
+            "pct": 34.61538461538461
           },
           "grasp_contact_ok": {
-            "count": 25,
-            "pct": 48.07692307692308
+            "count": 31,
+            "pct": 59.61538461538461
           },
           "retract_contact_ok": {
-            "count": 25,
-            "pct": 48.07692307692308
+            "count": 29,
+            "pct": 55.76923076923077
           }
         },
         "failure_buckets": {
-          "success": 12,
-          "physical_grasp_slip": 7,
-          "retrieval_plan_fail": 4,
-          "retrieval_collision": 7,
-          "approach_plan_fail": 16,
-          "approach_collision": 6,
+          "success": 13,
+          "physical_grasp_slip": 9,
+          "retrieval_plan_fail": 7,
+          "retrieval_collision": 8,
+          "approach_plan_fail": 13,
+          "approach_collision": 2,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 2,
-              "pct": 50.0
+              "count": 3,
+              "pct": 75.0
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 50.0
+              "count": 3,
+              "pct": 75.0
             }
           },
           "in_drawer": {
@@ -1268,8 +1268,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 6,
-              "pct": 27.272727272727273
+              "count": 8,
+              "pct": 36.36363636363637
             },
             "strict_cf": {
               "count": 5,
@@ -1289,10 +1289,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 124.631295,
-          "ik_med_ms": 156.27550000000002,
-          "plan_med_ms": 1585.2468079999999,
-          "total_wall_med_ms": 2451.3723285
+          "build_med_ms": 82.129305,
+          "ik_med_ms": 791.134,
+          "plan_med_ms": 1357.5677190000001,
+          "total_wall_med_ms": 2206.4081455
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -1303,16 +1303,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 7290.5850329999985,
-        "ik": 30244.361,
-        "plan": 126260.919919
+        "build": 4769.357069,
+        "ik": 64000.766000000025,
+        "plan": 117909.12150000001
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -1339,45 +1339,45 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/elchun/contact_graspnet_pytorch",
         "commit_sha": "2d71da4e50a04aa353352d1cae99f20f7022145b",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 392.91159600000003,
-          "ik_med_ms": 176.59750000000003,
-          "plan_med_ms": 1070.0250525000001,
-          "total_wall_med_ms": 1939.3280165
+          "build_med_ms": 192.200013,
+          "ik_med_ms": 151.584,
+          "plan_med_ms": 770.1898779999999,
+          "total_wall_med_ms": 1299.2180130000002
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): Contact-GraspNet.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 17,
-          "pct": 34.0,
+          "count": 22,
+          "pct": 44.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 15,
-          "pct": 31.25,
+          "count": 20,
+          "pct": 41.666666666666664,
           "denominator": 48
         }
       },
@@ -1385,47 +1385,47 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 18,
-            "pct": 34.61538461538461
+            "count": 23,
+            "pct": 44.23076923076923
           },
           "strict_cf_success": {
-            "count": 16,
-            "pct": 30.76923076923077
+            "count": 21,
+            "pct": 40.38461538461539
           },
           "pure_approach_ok": {
             "count": 37,
             "pct": 71.15384615384616
           },
           "pure_retrieval_ok": {
-            "count": 26,
-            "pct": 50.0
+            "count": 27,
+            "pct": 51.92307692307692
           },
           "app_gt_mesh_col": {
             "count": 0,
             "pct": 0.0
           },
           "ret_gt_mesh_col": {
-            "count": 4,
-            "pct": 7.6923076923076925
+            "count": 0,
+            "pct": 0.0
           },
           "official_zxe": {
-            "count": 17,
-            "pct": 32.69230769230769
+            "count": 21,
+            "pct": 40.38461538461539
           },
           "grasp_contact_ok": {
-            "count": 31,
-            "pct": 59.61538461538461
+            "count": 34,
+            "pct": 65.38461538461539
           },
           "retract_contact_ok": {
-            "count": 30,
-            "pct": 57.69230769230769
+            "count": 32,
+            "pct": 61.53846153846154
           }
         },
         "failure_buckets": {
-          "success": 16,
+          "success": 21,
           "physical_grasp_slip": 6,
-          "retrieval_plan_fail": 9,
-          "retrieval_collision": 6,
+          "retrieval_plan_fail": 8,
+          "retrieval_collision": 2,
           "approach_plan_fail": 15,
           "approach_collision": 0,
           "start_invalid": 0
@@ -1434,30 +1434,30 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 2,
-              "pct": 50.0
+              "count": 3,
+              "pct": 75.0
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 25.0
+              "count": 3,
+              "pct": 75.0
             }
           },
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 5,
-              "pct": 62.5
+              "count": 7,
+              "pct": 87.5
             },
             "strict_cf": {
-              "count": 5,
-              "pct": 62.5
+              "count": 7,
+              "pct": 87.5
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 9,
-              "pct": 40.90909090909091
+              "count": 10,
+              "pct": 45.45454545454545
             },
             "strict_cf": {
               "count": 9,
@@ -1467,20 +1467,20 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 2,
-              "pct": 11.11111111111111
+              "count": 3,
+              "pct": 16.666666666666668
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
+              "count": 2,
+              "pct": 11.11111111111111
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 392.91159600000003,
-          "ik_med_ms": 176.59750000000003,
-          "plan_med_ms": 1070.0250525000001,
-          "total_wall_med_ms": 1939.3280165
+          "build_med_ms": 192.200013,
+          "ik_med_ms": 151.584,
+          "plan_med_ms": 770.1898779999999,
+          "total_wall_med_ms": 1299.2180130000002
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -1491,16 +1491,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 22722.175078000007,
-        "ik": 26937.376999999997,
-        "plan": 91418.06200099997
+        "build": 11052.195782999997,
+        "ik": 12879.785000000002,
+        "plan": 79157.922375
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -1527,45 +1527,45 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/elchun/contact_graspnet_pytorch",
         "commit_sha": "2d71da4e50a04aa353352d1cae99f20f7022145b",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 183.673836,
-          "ik_med_ms": 232.034,
-          "plan_med_ms": 1178.5648824999998,
-          "total_wall_med_ms": 2168.4309304999997
+          "build_med_ms": 168.716636,
+          "ik_med_ms": 503.3775,
+          "plan_med_ms": 1189.9029845,
+          "total_wall_med_ms": 2013.4693075
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): Contact-GraspNet.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 15,
-          "pct": 30.0,
+          "count": 13,
+          "pct": 26.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 7,
-          "pct": 14.583333333333334,
+          "count": 4,
+          "pct": 8.333333333333334,
           "denominator": 48
         }
       },
@@ -1573,36 +1573,36 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 15,
-            "pct": 28.846153846153847
+            "count": 13,
+            "pct": 25.0
           },
           "strict_cf_success": {
-            "count": 7,
-            "pct": 13.461538461538462
+            "count": 5,
+            "pct": 9.615384615384615
           },
           "pure_approach_ok": {
-            "count": 37,
-            "pct": 71.15384615384616
+            "count": 39,
+            "pct": 75.0
           },
           "pure_retrieval_ok": {
             "count": 29,
             "pct": 55.76923076923077
           },
           "app_gt_mesh_col": {
-            "count": 3,
-            "pct": 5.769230769230769
+            "count": 5,
+            "pct": 9.615384615384615
           },
           "ret_gt_mesh_col": {
-            "count": 16,
-            "pct": 30.76923076923077
+            "count": 18,
+            "pct": 34.61538461538461
           },
           "official_zxe": {
-            "count": 13,
-            "pct": 25.0
+            "count": 11,
+            "pct": 21.153846153846153
           },
           "grasp_contact_ok": {
-            "count": 29,
-            "pct": 55.76923076923077
+            "count": 28,
+            "pct": 53.84615384615385
           },
           "retract_contact_ok": {
             "count": 24,
@@ -1610,35 +1610,35 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "failure_buckets": {
-          "success": 7,
-          "physical_grasp_slip": 8,
-          "retrieval_plan_fail": 2,
-          "retrieval_collision": 17,
-          "approach_plan_fail": 15,
-          "approach_collision": 3,
+          "success": 5,
+          "physical_grasp_slip": 10,
+          "retrieval_plan_fail": 4,
+          "retrieval_collision": 15,
+          "approach_plan_fail": 13,
+          "approach_collision": 5,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 1,
-              "pct": 25.0
+              "count": 0,
+              "pct": 0.0
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 25.0
+              "count": 0,
+              "pct": 0.0
             }
           },
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 4,
-              "pct": 50.0
+              "count": 3,
+              "pct": 37.5
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 12.5
+              "count": 0,
+              "pct": 0.0
             }
           },
           "on_shelf": {
@@ -1648,8 +1648,8 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 31.818181818181817
             },
             "strict_cf": {
-              "count": 5,
-              "pct": 22.727272727272727
+              "count": 4,
+              "pct": 18.181818181818183
             }
           },
           "in_basket": {
@@ -1659,16 +1659,16 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 16.666666666666668
             },
             "strict_cf": {
-              "count": 0,
-              "pct": 0.0
+              "count": 1,
+              "pct": 5.555555555555555
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 183.673836,
-          "ik_med_ms": 232.034,
-          "plan_med_ms": 1178.5648824999998,
-          "total_wall_med_ms": 2168.4309304999997
+          "build_med_ms": 168.716636,
+          "ik_med_ms": 503.3775,
+          "plan_med_ms": 1189.9029845,
+          "total_wall_med_ms": 2013.4693075
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -1679,16 +1679,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 11020.225433000001,
-        "ik": 37192.09000000001,
-        "plan": 87518.28501199998
+        "build": 9298.744678999998,
+        "ik": 38017.697,
+        "plan": 111676.61555999999
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -1716,45 +1716,45 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 145.556083,
-          "ik_med_ms": 1679.7285000000002,
-          "plan_med_ms": 745.415156,
-          "total_wall_med_ms": 2973.47383
+          "build_med_ms": 102.066541,
+          "ik_med_ms": 2170.5685000000003,
+          "plan_med_ms": 574.2024005,
+          "total_wall_med_ms": 3552.3342085
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): EdgeGraspNet.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 14,
-          "pct": 28.0,
+          "count": 16,
+          "pct": 32.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 9,
-          "pct": 18.75,
+          "count": 7,
+          "pct": 14.583333333333334,
           "denominator": 48
         }
       },
@@ -1762,49 +1762,49 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
+            "count": 17,
+            "pct": 32.69230769230769
+          },
+          "strict_cf_success": {
+            "count": 9,
+            "pct": 17.307692307692307
+          },
+          "pure_approach_ok": {
+            "count": 43,
+            "pct": 82.6923076923077
+          },
+          "pure_retrieval_ok": {
+            "count": 21,
+            "pct": 40.38461538461539
+          },
+          "app_gt_mesh_col": {
+            "count": 10,
+            "pct": 19.23076923076923
+          },
+          "ret_gt_mesh_col": {
+            "count": 8,
+            "pct": 15.384615384615385
+          },
+          "official_zxe": {
             "count": 15,
             "pct": 28.846153846153847
           },
-          "strict_cf_success": {
-            "count": 11,
-            "pct": 21.153846153846153
-          },
-          "pure_approach_ok": {
-            "count": 39,
-            "pct": 75.0
-          },
-          "pure_retrieval_ok": {
-            "count": 24,
-            "pct": 46.15384615384615
-          },
-          "app_gt_mesh_col": {
-            "count": 6,
-            "pct": 11.538461538461538
-          },
-          "ret_gt_mesh_col": {
-            "count": 6,
-            "pct": 11.538461538461538
-          },
-          "official_zxe": {
-            "count": 14,
-            "pct": 26.923076923076923
-          },
           "grasp_contact_ok": {
-            "count": 27,
-            "pct": 51.92307692307692
+            "count": 29,
+            "pct": 55.76923076923077
           },
           "retract_contact_ok": {
-            "count": 25,
-            "pct": 48.07692307692308
+            "count": 28,
+            "pct": 53.84615384615385
           }
         },
         "failure_buckets": {
-          "success": 11,
-          "physical_grasp_slip": 9,
+          "success": 9,
+          "physical_grasp_slip": 10,
           "retrieval_plan_fail": 5,
-          "retrieval_collision": 8,
-          "approach_plan_fail": 13,
-          "approach_collision": 6,
+          "retrieval_collision": 9,
+          "approach_plan_fail": 9,
+          "approach_collision": 10,
           "start_invalid": 0
         },
         "categories": {
@@ -1826,15 +1826,15 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 62.5
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 50.0
+              "count": 2,
+              "pct": 25.0
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 6,
-              "pct": 27.272727272727273
+              "count": 7,
+              "pct": 31.818181818181817
             },
             "strict_cf": {
               "count": 5,
@@ -1844,8 +1844,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 3,
-              "pct": 16.666666666666668
+              "count": 4,
+              "pct": 22.22222222222222
             },
             "strict_cf": {
               "count": 1,
@@ -1854,10 +1854,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 145.556083,
-          "ik_med_ms": 1679.7285000000002,
-          "plan_med_ms": 745.415156,
-          "total_wall_med_ms": 2973.47383
+          "build_med_ms": 102.066541,
+          "ik_med_ms": 2170.5685000000003,
+          "plan_med_ms": 574.2024005,
+          "total_wall_med_ms": 3552.3342085
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -1868,16 +1868,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 8876.809297000002,
-        "ik": 97737.64300000001,
-        "plan": 100428.04249799995
+        "build": 6068.568091,
+        "ik": 119746.94400000005,
+        "plan": 86893.58600000001
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -1905,40 +1905,40 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 411.326189,
-          "ik_med_ms": 1319.5659999999998,
-          "plan_med_ms": 215.327138,
-          "total_wall_med_ms": 2542.8828435
+          "build_med_ms": 201.698362,
+          "ik_med_ms": 593.7529999999999,
+          "plan_med_ms": 136.8963485,
+          "total_wall_med_ms": 1139.736953
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): EdgeGraspNet.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 27,
-          "pct": 54.0,
+          "count": 25,
+          "pct": 50.0,
           "denominator": 50
         },
         "strict_cf_success": {
@@ -1951,16 +1951,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 27,
-            "pct": 51.92307692307692
+            "count": 26,
+            "pct": 50.0
           },
           "strict_cf_success": {
-            "count": 22,
-            "pct": 42.30769230769231
+            "count": 23,
+            "pct": 44.23076923076923
           },
           "pure_approach_ok": {
-            "count": 44,
-            "pct": 84.61538461538461
+            "count": 48,
+            "pct": 92.3076923076923
           },
           "pure_retrieval_ok": {
             "count": 36,
@@ -1971,28 +1971,28 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 1.9230769230769231
           },
           "ret_gt_mesh_col": {
-            "count": 7,
-            "pct": 13.461538461538462
+            "count": 0,
+            "pct": 0.0
           },
           "official_zxe": {
-            "count": 26,
-            "pct": 50.0
+            "count": 23,
+            "pct": 44.23076923076923
           },
           "grasp_contact_ok": {
-            "count": 35,
-            "pct": 67.3076923076923
+            "count": 34,
+            "pct": 65.38461538461539
           },
           "retract_contact_ok": {
-            "count": 35,
-            "pct": 67.3076923076923
+            "count": 31,
+            "pct": 59.61538461538461
           }
         },
         "failure_buckets": {
-          "success": 22,
-          "physical_grasp_slip": 9,
+          "success": 23,
+          "physical_grasp_slip": 15,
           "retrieval_plan_fail": 5,
-          "retrieval_collision": 7,
-          "approach_plan_fail": 8,
+          "retrieval_collision": 4,
+          "approach_plan_fail": 4,
           "approach_collision": 1,
           "start_invalid": 0
         },
@@ -2000,53 +2000,53 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 3,
-              "pct": 75.0
+              "count": 2,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 3,
-              "pct": 75.0
+              "count": 2,
+              "pct": 50.0
             }
           },
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 7,
-              "pct": 87.5
+              "count": 3,
+              "pct": 37.5
             },
             "strict_cf": {
-              "count": 6,
-              "pct": 75.0
+              "count": 3,
+              "pct": 37.5
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 12,
-              "pct": 54.54545454545455
+              "count": 13,
+              "pct": 59.09090909090909
             },
             "strict_cf": {
-              "count": 11,
-              "pct": 50.0
+              "count": 13,
+              "pct": 59.09090909090909
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 5,
-              "pct": 27.77777777777778
+              "count": 8,
+              "pct": 44.44444444444444
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 11.11111111111111
+              "count": 5,
+              "pct": 27.77777777777778
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 411.326189,
-          "ik_med_ms": 1319.5659999999998,
-          "plan_med_ms": 215.327138,
-          "total_wall_med_ms": 2542.8828435
+          "build_med_ms": 201.698362,
+          "ik_med_ms": 593.7529999999999,
+          "plan_med_ms": 136.8963485,
+          "total_wall_med_ms": 1139.736953
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -2057,16 +2057,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 23987.074905999998,
-        "ik": 72107.281,
-        "plan": 46967.66350800001
+        "build": 12357.726165000004,
+        "ik": 30990.940000000002,
+        "plan": 52763.842564
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -2094,32 +2094,32 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 209.5697995,
-          "ik_med_ms": 898.4159999999999,
-          "plan_med_ms": 309.801923,
-          "total_wall_med_ms": 2061.750113
+          "build_med_ms": 148.898193,
+          "ik_med_ms": 1050.982,
+          "plan_med_ms": 246.6833435,
+          "total_wall_med_ms": 1554.4531925000001
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): EdgeGraspNet.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
@@ -2131,8 +2131,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 5,
-          "pct": 10.416666666666666,
+          "count": 7,
+          "pct": 14.583333333333334,
           "denominator": 48
         }
       },
@@ -2144,45 +2144,45 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 36.53846153846154
           },
           "strict_cf_success": {
-            "count": 7,
-            "pct": 13.461538461538462
+            "count": 9,
+            "pct": 17.307692307692307
           },
           "pure_approach_ok": {
-            "count": 44,
-            "pct": 84.61538461538461
+            "count": 43,
+            "pct": 82.6923076923077
           },
           "pure_retrieval_ok": {
-            "count": 32,
-            "pct": 61.53846153846154
+            "count": 30,
+            "pct": 57.69230769230769
           },
           "app_gt_mesh_col": {
-            "count": 4,
-            "pct": 7.6923076923076925
+            "count": 6,
+            "pct": 11.538461538461538
           },
           "ret_gt_mesh_col": {
-            "count": 19,
-            "pct": 36.53846153846154
+            "count": 13,
+            "pct": 25.0
           },
           "official_zxe": {
-            "count": 16,
-            "pct": 30.76923076923077
+            "count": 17,
+            "pct": 32.69230769230769
           },
           "grasp_contact_ok": {
-            "count": 33,
-            "pct": 63.46153846153846
+            "count": 35,
+            "pct": 67.3076923076923
           },
           "retract_contact_ok": {
-            "count": 32,
-            "pct": 61.53846153846154
+            "count": 35,
+            "pct": 67.3076923076923
           }
         },
         "failure_buckets": {
-          "success": 7,
+          "success": 9,
           "physical_grasp_slip": 8,
-          "retrieval_plan_fail": 9,
-          "retrieval_collision": 16,
-          "approach_plan_fail": 8,
-          "approach_collision": 4,
+          "retrieval_plan_fail": 8,
+          "retrieval_collision": 12,
+          "approach_plan_fail": 9,
+          "approach_collision": 6,
           "start_invalid": 0
         },
         "categories": {
@@ -2211,19 +2211,19 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 9,
-              "pct": 40.90909090909091
+              "count": 8,
+              "pct": 36.36363636363637
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 18.181818181818183
+              "count": 6,
+              "pct": 27.272727272727273
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 4,
-              "pct": 22.22222222222222
+              "count": 5,
+              "pct": 27.77777777777778
             },
             "strict_cf": {
               "count": 0,
@@ -2232,10 +2232,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 209.5697995,
-          "ik_med_ms": 898.4159999999999,
-          "plan_med_ms": 309.801923,
-          "total_wall_med_ms": 2061.750113
+          "build_med_ms": 148.898193,
+          "ik_med_ms": 1050.982,
+          "plan_med_ms": 246.6833435,
+          "total_wall_med_ms": 1554.4531925000001
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -2246,16 +2246,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 12447.560993999998,
-        "ik": 56972.275000000016,
-        "plan": 64227.40955499999
+        "build": 9413.426438999999,
+        "ik": 66074.406,
+        "plan": 43003.77975000001
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -2288,32 +2288,32 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/GraspGen",
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 134.3994105,
-          "ik_med_ms": 1812.032,
-          "plan_med_ms": 794.7103885,
-          "total_wall_med_ms": 3400.9187365
+          "build_med_ms": 94.9424985,
+          "ik_med_ms": 2918.592,
+          "plan_med_ms": 702.030268,
+          "total_wall_med_ms": 4045.3850684999998
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): GraspGen diffusion grasps.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
@@ -2325,8 +2325,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 11,
-          "pct": 22.916666666666668,
+          "count": 13,
+          "pct": 27.083333333333332,
           "denominator": 48
         }
       },
@@ -2338,45 +2338,45 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 34.61538461538461
           },
           "strict_cf_success": {
-            "count": 12,
-            "pct": 23.076923076923077
+            "count": 14,
+            "pct": 26.923076923076923
           },
           "pure_approach_ok": {
             "count": 37,
             "pct": 71.15384615384616
           },
           "pure_retrieval_ok": {
-            "count": 26,
-            "pct": 50.0
+            "count": 21,
+            "pct": 40.38461538461539
           },
           "app_gt_mesh_col": {
-            "count": 5,
-            "pct": 9.615384615384615
+            "count": 1,
+            "pct": 1.9230769230769231
           },
           "ret_gt_mesh_col": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 3,
+            "pct": 5.769230769230769
           },
           "official_zxe": {
-            "count": 15,
-            "pct": 28.846153846153847
+            "count": 17,
+            "pct": 32.69230769230769
           },
           "grasp_contact_ok": {
-            "count": 28,
-            "pct": 53.84615384615385
+            "count": 31,
+            "pct": 59.61538461538461
           },
           "retract_contact_ok": {
-            "count": 26,
-            "pct": 50.0
+            "count": 29,
+            "pct": 55.76923076923077
           }
         },
         "failure_buckets": {
-          "success": 12,
-          "physical_grasp_slip": 5,
-          "retrieval_plan_fail": 6,
-          "retrieval_collision": 9,
+          "success": 14,
+          "physical_grasp_slip": 9,
+          "retrieval_plan_fail": 8,
+          "retrieval_collision": 5,
           "approach_plan_fail": 15,
-          "approach_collision": 5,
+          "approach_collision": 1,
           "start_invalid": 0
         },
         "categories": {
@@ -2398,15 +2398,15 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 50.0
             },
             "strict_cf": {
-              "count": 3,
-              "pct": 37.5
+              "count": 4,
+              "pct": 50.0
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 6,
-              "pct": 27.272727272727273
+              "count": 7,
+              "pct": 31.818181818181817
             },
             "strict_cf": {
               "count": 6,
@@ -2416,20 +2416,20 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 7,
-              "pct": 38.888888888888886
+              "count": 6,
+              "pct": 33.333333333333336
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 11.11111111111111
+              "count": 3,
+              "pct": 16.666666666666668
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 134.3994105,
-          "ik_med_ms": 1812.032,
-          "plan_med_ms": 794.7103885,
-          "total_wall_med_ms": 3400.9187365
+          "build_med_ms": 94.9424985,
+          "ik_med_ms": 2918.592,
+          "plan_med_ms": 702.030268,
+          "total_wall_med_ms": 4045.3850684999998
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -2440,16 +2440,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 7314.008321999996,
-        "ik": 104166.227,
-        "plan": 99882.597631
+        "build": 6380.128435999998,
+        "ik": 146363.713,
+        "plan": 98772.70844000002
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -2482,45 +2482,45 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/GraspGen",
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 388.6648345,
-          "ik_med_ms": 1488.6515,
-          "plan_med_ms": 276.64711350000005,
-          "total_wall_med_ms": 2347.8851305
+          "build_med_ms": 193.3736535,
+          "ik_med_ms": 635.9755,
+          "plan_med_ms": 146.34866,
+          "total_wall_med_ms": 1133.4588600000002
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): GraspGen diffusion grasps.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 21,
-          "pct": 42.0,
+          "count": 23,
+          "pct": 46.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 14,
-          "pct": 29.166666666666668,
+          "count": 19,
+          "pct": 39.583333333333336,
           "denominator": 48
         }
       },
@@ -2528,48 +2528,48 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 22,
-            "pct": 42.30769230769231
+            "count": 24,
+            "pct": 46.15384615384615
           },
           "strict_cf_success": {
-            "count": 15,
-            "pct": 28.846153846153847
+            "count": 21,
+            "pct": 40.38461538461539
           },
           "pure_approach_ok": {
-            "count": 35,
-            "pct": 67.3076923076923
+            "count": 38,
+            "pct": 73.07692307692308
           },
           "pure_retrieval_ok": {
-            "count": 27,
-            "pct": 51.92307692307692
+            "count": 26,
+            "pct": 50.0
           },
           "app_gt_mesh_col": {
             "count": 0,
             "pct": 0.0
           },
           "ret_gt_mesh_col": {
-            "count": 7,
-            "pct": 13.461538461538462
+            "count": 1,
+            "pct": 1.9230769230769231
           },
           "official_zxe": {
-            "count": 20,
-            "pct": 38.46153846153846
+            "count": 21,
+            "pct": 40.38461538461539
           },
           "grasp_contact_ok": {
-            "count": 30,
-            "pct": 57.69230769230769
+            "count": 31,
+            "pct": 59.61538461538461
           },
           "retract_contact_ok": {
-            "count": 29,
-            "pct": 55.76923076923077
+            "count": 31,
+            "pct": 59.61538461538461
           }
         },
         "failure_buckets": {
-          "success": 15,
-          "physical_grasp_slip": 5,
+          "success": 21,
+          "physical_grasp_slip": 7,
           "retrieval_plan_fail": 6,
-          "retrieval_collision": 9,
-          "approach_plan_fail": 17,
+          "retrieval_collision": 4,
+          "approach_plan_fail": 14,
           "approach_collision": 0,
           "start_invalid": 0
         },
@@ -2588,42 +2588,42 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 3,
-              "pct": 37.5
+              "count": 4,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 25.0
+              "count": 4,
+              "pct": 50.0
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 9,
-              "pct": 40.90909090909091
+              "count": 11,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 8,
-              "pct": 36.36363636363637
+              "count": 11,
+              "pct": 50.0
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 8,
-              "pct": 44.44444444444444
+              "count": 7,
+              "pct": 38.888888888888886
             },
             "strict_cf": {
-              "count": 3,
-              "pct": 16.666666666666668
+              "count": 4,
+              "pct": 22.22222222222222
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 388.6648345,
-          "ik_med_ms": 1488.6515,
-          "plan_med_ms": 276.64711350000005,
-          "total_wall_med_ms": 2347.8851305
+          "build_med_ms": 193.3736535,
+          "ik_med_ms": 635.9755,
+          "plan_med_ms": 146.34866,
+          "total_wall_med_ms": 1133.4588600000002
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -2634,16 +2634,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 21903.918252999996,
-        "ik": 81123.774,
-        "plan": 21993.650752999987
+        "build": 11066.14661,
+        "ik": 35718.76699999999,
+        "plan": 24486.885326
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -2676,45 +2676,45 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/GraspGen",
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 203.11489,
-          "ik_med_ms": 1323.3145,
-          "plan_med_ms": 407.86596899999995,
-          "total_wall_med_ms": 2075.213297
+          "build_med_ms": 141.135245,
+          "ik_med_ms": 1356.429,
+          "plan_med_ms": 344.3795495,
+          "total_wall_med_ms": 1934.695118
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): GraspGen diffusion grasps.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 17,
-          "pct": 34.0,
+          "count": 14,
+          "pct": 28.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 8,
-          "pct": 16.666666666666668,
+          "count": 5,
+          "pct": 10.416666666666666,
           "denominator": 48
         }
       },
@@ -2722,68 +2722,68 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 18,
-            "pct": 34.61538461538461
+            "count": 15,
+            "pct": 28.846153846153847
           },
           "strict_cf_success": {
-            "count": 8,
-            "pct": 15.384615384615385
+            "count": 6,
+            "pct": 11.538461538461538
           },
           "pure_approach_ok": {
             "count": 41,
             "pct": 78.84615384615384
           },
           "pure_retrieval_ok": {
-            "count": 23,
-            "pct": 44.23076923076923
+            "count": 26,
+            "pct": 50.0
           },
           "app_gt_mesh_col": {
-            "count": 4,
-            "pct": 7.6923076923076925
+            "count": 5,
+            "pct": 9.615384615384615
           },
           "ret_gt_mesh_col": {
             "count": 14,
             "pct": 26.923076923076923
           },
           "official_zxe": {
-            "count": 16,
-            "pct": 30.76923076923077
+            "count": 11,
+            "pct": 21.153846153846153
           },
           "grasp_contact_ok": {
-            "count": 31,
-            "pct": 59.61538461538461
+            "count": 28,
+            "pct": 53.84615384615385
           },
           "retract_contact_ok": {
-            "count": 32,
-            "pct": 61.53846153846154
+            "count": 26,
+            "pct": 50.0
           }
         },
         "failure_buckets": {
-          "success": 8,
-          "physical_grasp_slip": 4,
-          "retrieval_plan_fail": 11,
-          "retrieval_collision": 14,
+          "success": 6,
+          "physical_grasp_slip": 7,
+          "retrieval_plan_fail": 8,
+          "retrieval_collision": 15,
           "approach_plan_fail": 11,
-          "approach_collision": 4,
+          "approach_collision": 5,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 2,
-              "pct": 50.0
+              "count": 1,
+              "pct": 25.0
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 50.0
+              "count": 1,
+              "pct": 25.0
             }
           },
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 4,
-              "pct": 50.0
+              "count": 2,
+              "pct": 25.0
             },
             "strict_cf": {
               "count": 1,
@@ -2793,19 +2793,19 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 9,
-              "pct": 40.90909090909091
+              "count": 6,
+              "pct": 27.272727272727273
             },
             "strict_cf": {
-              "count": 5,
-              "pct": 22.727272727272727
+              "count": 4,
+              "pct": 18.181818181818183
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 3,
-              "pct": 16.666666666666668
+              "count": 6,
+              "pct": 33.333333333333336
             },
             "strict_cf": {
               "count": 0,
@@ -2814,10 +2814,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 203.11489,
-          "ik_med_ms": 1323.3145,
-          "plan_med_ms": 407.86596899999995,
-          "total_wall_med_ms": 2075.213297
+          "build_med_ms": 141.135245,
+          "ik_med_ms": 1356.429,
+          "plan_med_ms": 344.3795495,
+          "total_wall_med_ms": 1934.695118
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -2828,16 +2828,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 12143.570274,
-        "ik": 78027.093,
-        "plan": 58089.13904900002
+        "build": 8664.268776999997,
+        "ik": 83339.02399999999,
+        "plan": 57046.20099600001
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -2864,45 +2864,45 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/M2T2",
         "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
         "source_ref": "refs/heads/master",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 121.76215149999999,
-          "ik_med_ms": 386.5795,
-          "plan_med_ms": 958.3593655,
-          "total_wall_med_ms": 1935.8166695
+          "build_med_ms": 67.276408,
+          "ik_med_ms": 471.47,
+          "plan_med_ms": 1174.4209205000002,
+          "total_wall_med_ms": 2819.5438784999997
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): M2T2 masked transformer.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 19,
-          "pct": 38.0,
+          "count": 17,
+          "pct": 34.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 8,
-          "pct": 16.666666666666668,
+          "count": 12,
+          "pct": 25.0,
           "denominator": 48
         }
       },
@@ -2910,49 +2910,49 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 20,
-            "pct": 38.46153846153846
+            "count": 17,
+            "pct": 32.69230769230769
           },
           "strict_cf_success": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 12,
+            "pct": 23.076923076923077
           },
           "pure_approach_ok": {
-            "count": 31,
-            "pct": 59.61538461538461
+            "count": 30,
+            "pct": 57.69230769230769
           },
           "pure_retrieval_ok": {
             "count": 20,
             "pct": 38.46153846153846
           },
           "app_gt_mesh_col": {
-            "count": 6,
-            "pct": 11.538461538461538
+            "count": 3,
+            "pct": 5.769230769230769
           },
           "ret_gt_mesh_col": {
-            "count": 8,
-            "pct": 15.384615384615385
+            "count": 2,
+            "pct": 3.8461538461538463
           },
           "official_zxe": {
-            "count": 18,
-            "pct": 34.61538461538461
+            "count": 14,
+            "pct": 26.923076923076923
           },
           "grasp_contact_ok": {
             "count": 28,
             "pct": 53.84615384615385
           },
           "retract_contact_ok": {
-            "count": 28,
-            "pct": 53.84615384615385
+            "count": 27,
+            "pct": 51.92307692307692
           }
         },
         "failure_buckets": {
-          "success": 9,
-          "physical_grasp_slip": 2,
-          "retrieval_plan_fail": 5,
-          "retrieval_collision": 8,
-          "approach_plan_fail": 21,
-          "approach_collision": 7,
+          "success": 12,
+          "physical_grasp_slip": 4,
+          "retrieval_plan_fail": 7,
+          "retrieval_collision": 4,
+          "approach_plan_fail": 22,
+          "approach_collision": 3,
           "start_invalid": 0
         },
         "categories": {
@@ -2974,26 +2974,26 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 87.5
             },
             "strict_cf": {
-              "count": 3,
-              "pct": 37.5
+              "count": 7,
+              "pct": 87.5
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 6,
-              "pct": 27.272727272727273
+              "count": 5,
+              "pct": 22.727272727272727
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 18.181818181818183
+              "count": 3,
+              "pct": 13.636363636363637
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 5,
-              "pct": 27.77777777777778
+              "count": 3,
+              "pct": 16.666666666666668
             },
             "strict_cf": {
               "count": 0,
@@ -3002,10 +3002,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 121.76215149999999,
-          "ik_med_ms": 386.5795,
-          "plan_med_ms": 958.3593655,
-          "total_wall_med_ms": 1935.8166695
+          "build_med_ms": 67.276408,
+          "ik_med_ms": 471.47,
+          "plan_med_ms": 1174.4209205000002,
+          "total_wall_med_ms": 2819.5438784999997
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -3016,16 +3016,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 8115.116215999999,
-        "ik": 60009.83,
-        "plan": 91784.73815399998
+        "build": 5080.957771999999,
+        "ik": 63850.425,
+        "plan": 125740.38779400001
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -3052,45 +3052,45 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/M2T2",
         "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
         "source_ref": "refs/heads/master",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 383.81413799999996,
-          "ik_med_ms": 256.449,
-          "plan_med_ms": 511.8949355,
-          "total_wall_med_ms": 1574.0466099999999
+          "build_med_ms": 187.337194,
+          "ik_med_ms": 238.386,
+          "plan_med_ms": 393.128146,
+          "total_wall_med_ms": 1077.0966199999998
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): M2T2 masked transformer.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 19,
-          "pct": 38.0,
+          "count": 23,
+          "pct": 46.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 16,
-          "pct": 33.333333333333336,
+          "count": 20,
+          "pct": 41.666666666666664,
           "denominator": 48
         }
       },
@@ -3098,48 +3098,48 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 19,
-            "pct": 36.53846153846154
-          },
-          "strict_cf_success": {
-            "count": 16,
-            "pct": 30.76923076923077
-          },
-          "pure_approach_ok": {
-            "count": 30,
-            "pct": 57.69230769230769
-          },
-          "pure_retrieval_ok": {
             "count": 23,
             "pct": 44.23076923076923
+          },
+          "strict_cf_success": {
+            "count": 21,
+            "pct": 40.38461538461539
+          },
+          "pure_approach_ok": {
+            "count": 34,
+            "pct": 65.38461538461539
+          },
+          "pure_retrieval_ok": {
+            "count": 28,
+            "pct": 53.84615384615385
           },
           "app_gt_mesh_col": {
             "count": 0,
             "pct": 0.0
           },
           "ret_gt_mesh_col": {
-            "count": 6,
-            "pct": 11.538461538461538
+            "count": 1,
+            "pct": 1.9230769230769231
           },
           "official_zxe": {
-            "count": 19,
-            "pct": 36.53846153846154
+            "count": 21,
+            "pct": 40.38461538461539
           },
           "grasp_contact_ok": {
-            "count": 23,
-            "pct": 44.23076923076923
+            "count": 31,
+            "pct": 59.61538461538461
           },
           "retract_contact_ok": {
-            "count": 23,
-            "pct": 44.23076923076923
+            "count": 31,
+            "pct": 59.61538461538461
           }
         },
         "failure_buckets": {
-          "success": 16,
-          "physical_grasp_slip": 3,
+          "success": 21,
+          "physical_grasp_slip": 6,
           "retrieval_plan_fail": 4,
-          "retrieval_collision": 7,
-          "approach_plan_fail": 22,
+          "retrieval_collision": 3,
+          "approach_plan_fail": 18,
           "approach_collision": 0,
           "start_invalid": 0
         },
@@ -3162,38 +3162,38 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 87.5
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 50.0
+              "count": 7,
+              "pct": 87.5
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 5,
-              "pct": 22.727272727272727
+              "count": 6,
+              "pct": 27.272727272727273
             },
             "strict_cf": {
-              "count": 5,
-              "pct": 22.727272727272727
+              "count": 6,
+              "pct": 27.272727272727273
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 4,
-              "pct": 22.22222222222222
+              "count": 7,
+              "pct": 38.888888888888886
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 22.22222222222222
+              "count": 5,
+              "pct": 27.77777777777778
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 383.81413799999996,
-          "ik_med_ms": 256.449,
-          "plan_med_ms": 511.8949355,
-          "total_wall_med_ms": 1574.0466099999999
+          "build_med_ms": 187.337194,
+          "ik_med_ms": 238.386,
+          "plan_med_ms": 393.128146,
+          "total_wall_med_ms": 1077.0966199999998
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -3204,16 +3204,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 20222.966358000005,
-        "ik": 50260.08099999999,
-        "plan": 56017.17515499999
+        "build": 10175.812901999998,
+        "ik": 20795.269000000008,
+        "plan": 46566.459409999996
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -3240,45 +3240,45 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/M2T2",
         "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
         "source_ref": "refs/heads/master",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 183.35057899999998,
-          "ik_med_ms": 115.9145,
-          "plan_med_ms": 520.5109735000001,
-          "total_wall_med_ms": 1154.5783135
+          "build_med_ms": 151.9264365,
+          "ik_med_ms": 346.75149999999996,
+          "plan_med_ms": 823.932805,
+          "total_wall_med_ms": 2024.6835375
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): M2T2 masked transformer.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 16,
-          "pct": 32.0,
+          "count": 11,
+          "pct": 22.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 6,
-          "pct": 12.5,
+          "count": 4,
+          "pct": 8.333333333333334,
           "denominator": 48
         }
       },
@@ -3286,102 +3286,102 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 17,
-            "pct": 32.69230769230769
+            "count": 11,
+            "pct": 21.153846153846153
           },
           "strict_cf_success": {
-            "count": 7,
-            "pct": 13.461538461538462
-          },
-          "pure_approach_ok": {
-            "count": 33,
-            "pct": 63.46153846153846
-          },
-          "pure_retrieval_ok": {
-            "count": 23,
-            "pct": 44.23076923076923
-          },
-          "app_gt_mesh_col": {
             "count": 4,
             "pct": 7.6923076923076925
           },
+          "pure_approach_ok": {
+            "count": 29,
+            "pct": 55.76923076923077
+          },
+          "pure_retrieval_ok": {
+            "count": 17,
+            "pct": 32.69230769230769
+          },
+          "app_gt_mesh_col": {
+            "count": 3,
+            "pct": 5.769230769230769
+          },
           "ret_gt_mesh_col": {
-            "count": 13,
-            "pct": 25.0
+            "count": 12,
+            "pct": 23.076923076923077
           },
           "official_zxe": {
-            "count": 15,
-            "pct": 28.846153846153847
+            "count": 10,
+            "pct": 19.23076923076923
           },
           "grasp_contact_ok": {
-            "count": 26,
-            "pct": 50.0
+            "count": 25,
+            "pct": 48.07692307692308
           },
           "retract_contact_ok": {
-            "count": 26,
-            "pct": 50.0
+            "count": 23,
+            "pct": 44.23076923076923
           }
         },
         "failure_buckets": {
-          "success": 7,
-          "physical_grasp_slip": 4,
-          "retrieval_plan_fail": 6,
-          "retrieval_collision": 12,
-          "approach_plan_fail": 19,
-          "approach_collision": 4,
+          "success": 4,
+          "physical_grasp_slip": 5,
+          "retrieval_plan_fail": 8,
+          "retrieval_collision": 9,
+          "approach_plan_fail": 23,
+          "approach_collision": 3,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 2,
-              "pct": 50.0
+              "count": 1,
+              "pct": 25.0
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 50.0
+              "count": 1,
+              "pct": 25.0
             }
           },
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 5,
-              "pct": 62.5
+              "count": 4,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 0,
-              "pct": 0.0
+              "count": 1,
+              "pct": 12.5
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 5,
-              "pct": 22.727272727272727
+              "count": 3,
+              "pct": 13.636363636363637
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 18.181818181818183
+              "count": 2,
+              "pct": 9.090909090909092
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 5,
-              "pct": 27.77777777777778
+              "count": 3,
+              "pct": 16.666666666666668
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
+              "count": 0,
+              "pct": 0.0
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 183.35057899999998,
-          "ik_med_ms": 115.9145,
-          "plan_med_ms": 520.5109735000001,
-          "total_wall_med_ms": 1154.5783135
+          "build_med_ms": 151.9264365,
+          "ik_med_ms": 346.75149999999996,
+          "plan_med_ms": 823.932805,
+          "total_wall_med_ms": 2024.6835375
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -3392,16 +3392,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 17116.011765,
-        "ik": 44921.42499999999,
-        "plan": 48134.484606000005
+        "build": 7989.441228000002,
+        "ik": 40233.125000000015,
+        "plan": 76083.79491799997
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -3429,45 +3429,45 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 153.09477700000002,
-          "ik_med_ms": 1618.5285,
-          "plan_med_ms": 687.398293,
-          "total_wall_med_ms": 3011.7897384999997
+          "build_med_ms": 103.3447495,
+          "ik_med_ms": 2321.174,
+          "plan_med_ms": 724.8738945,
+          "total_wall_med_ms": 3975.405052
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): VN-EdgeGraspNet.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 18,
-          "pct": 36.0,
+          "count": 19,
+          "pct": 38.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 10,
-          "pct": 20.833333333333332,
+          "count": 12,
+          "pct": 25.0,
           "denominator": 48
         }
       },
@@ -3475,49 +3475,49 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 19,
-            "pct": 36.53846153846154
+            "count": 20,
+            "pct": 38.46153846153846
           },
           "strict_cf_success": {
-            "count": 12,
-            "pct": 23.076923076923077
+            "count": 13,
+            "pct": 25.0
           },
           "pure_approach_ok": {
             "count": 43,
             "pct": 82.6923076923077
           },
           "pure_retrieval_ok": {
-            "count": 28,
-            "pct": 53.84615384615385
+            "count": 25,
+            "pct": 48.07692307692308
           },
           "app_gt_mesh_col": {
-            "count": 8,
-            "pct": 15.384615384615385
+            "count": 7,
+            "pct": 13.461538461538462
           },
           "ret_gt_mesh_col": {
-            "count": 10,
-            "pct": 19.23076923076923
+            "count": 7,
+            "pct": 13.461538461538462
           },
           "official_zxe": {
-            "count": 18,
-            "pct": 34.61538461538461
+            "count": 17,
+            "pct": 32.69230769230769
           },
           "grasp_contact_ok": {
-            "count": 32,
-            "pct": 61.53846153846154
+            "count": 34,
+            "pct": 65.38461538461539
           },
           "retract_contact_ok": {
-            "count": 31,
-            "pct": 59.61538461538461
+            "count": 33,
+            "pct": 63.46153846153846
           }
         },
         "failure_buckets": {
-          "success": 12,
-          "physical_grasp_slip": 8,
+          "success": 13,
+          "physical_grasp_slip": 9,
           "retrieval_plan_fail": 7,
-          "retrieval_collision": 8,
+          "retrieval_collision": 7,
           "approach_plan_fail": 9,
-          "approach_collision": 8,
+          "approach_collision": 7,
           "start_invalid": 0
         },
         "categories": {
@@ -3539,26 +3539,26 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 62.5
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 25.0
+              "count": 5,
+              "pct": 62.5
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 9,
-              "pct": 40.90909090909091
-            },
-            "strict_cf": {
               "count": 8,
               "pct": 36.36363636363637
+            },
+            "strict_cf": {
+              "count": 6,
+              "pct": 27.272727272727273
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 4,
-              "pct": 22.22222222222222
+              "count": 6,
+              "pct": 33.333333333333336
             },
             "strict_cf": {
               "count": 1,
@@ -3567,10 +3567,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 153.09477700000002,
-          "ik_med_ms": 1618.5285,
-          "plan_med_ms": 687.398293,
-          "total_wall_med_ms": 3011.7897384999997
+          "build_med_ms": 103.3447495,
+          "ik_med_ms": 2321.174,
+          "plan_med_ms": 724.8738945,
+          "total_wall_med_ms": 3975.405052
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -3581,16 +3581,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 9014.079762999998,
-        "ik": 85468.485,
-        "plan": 106546.128709
+        "build": 6116.844368999997,
+        "ik": 124381.55700000003,
+        "plan": 110719.95703199999
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -3618,45 +3618,45 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 415.08227150000005,
-          "ik_med_ms": 1141.395,
-          "plan_med_ms": 309.1900025,
-          "total_wall_med_ms": 2438.333235
+          "build_med_ms": 201.30546249999998,
+          "ik_med_ms": 590.22,
+          "plan_med_ms": 198.1881575,
+          "total_wall_med_ms": 1194.031778
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): VN-EdgeGraspNet.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 23,
-          "pct": 46.0,
+          "count": 28,
+          "pct": 56.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 18,
-          "pct": 37.5,
+          "count": 24,
+          "pct": 50.0,
           "denominator": 48
         }
       },
@@ -3664,36 +3664,36 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 24,
-            "pct": 46.15384615384615
+            "count": 29,
+            "pct": 55.76923076923077
           },
           "strict_cf_success": {
-            "count": 21,
-            "pct": 40.38461538461539
+            "count": 25,
+            "pct": 48.07692307692308
           },
           "pure_approach_ok": {
-            "count": 45,
-            "pct": 86.53846153846153
+            "count": 48,
+            "pct": 92.3076923076923
           },
           "pure_retrieval_ok": {
             "count": 37,
             "pct": 71.15384615384616
           },
           "app_gt_mesh_col": {
-            "count": 0,
-            "pct": 0.0
+            "count": 1,
+            "pct": 1.9230769230769231
           },
           "ret_gt_mesh_col": {
-            "count": 4,
-            "pct": 7.6923076923076925
+            "count": 3,
+            "pct": 5.769230769230769
           },
           "official_zxe": {
-            "count": 22,
-            "pct": 42.30769230769231
+            "count": 26,
+            "pct": 50.0
           },
           "grasp_contact_ok": {
-            "count": 32,
-            "pct": 61.53846153846154
+            "count": 35,
+            "pct": 67.3076923076923
           },
           "retract_contact_ok": {
             "count": 33,
@@ -3701,35 +3701,35 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "failure_buckets": {
-          "success": 21,
+          "success": 25,
           "physical_grasp_slip": 13,
           "retrieval_plan_fail": 5,
-          "retrieval_collision": 6,
-          "approach_plan_fail": 7,
-          "approach_collision": 0,
+          "retrieval_collision": 4,
+          "approach_plan_fail": 4,
+          "approach_collision": 1,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 1,
-              "pct": 25.0
+              "count": 2,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 25.0
+              "count": 2,
+              "pct": 50.0
             }
           },
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 5,
-              "pct": 62.5
+              "count": 6,
+              "pct": 75.0
             },
             "strict_cf": {
-              "count": 5,
-              "pct": 62.5
+              "count": 6,
+              "pct": 75.0
             }
           },
           "on_shelf": {
@@ -3746,20 +3746,20 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 7,
-              "pct": 38.888888888888886
+              "count": 10,
+              "pct": 55.55555555555556
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 22.22222222222222
+              "count": 6,
+              "pct": 33.333333333333336
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 415.08227150000005,
-          "ik_med_ms": 1141.395,
-          "plan_med_ms": 309.1900025,
-          "total_wall_med_ms": 2438.333235
+          "build_med_ms": 201.30546249999998,
+          "ik_med_ms": 590.22,
+          "plan_med_ms": 198.1881575,
+          "total_wall_med_ms": 1194.031778
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -3770,16 +3770,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 24785.817601,
-        "ik": 65218.11800000002,
-        "plan": 62036.59853800001
+        "build": 12266.057282,
+        "ik": 28450.09000000001,
+        "plan": 61777.175287000005
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -3807,45 +3807,45 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 205.2167675,
-          "ik_med_ms": 777.654,
-          "plan_med_ms": 363.1777745,
-          "total_wall_med_ms": 1923.781744
+          "build_med_ms": 127.48760999999999,
+          "ik_med_ms": 1014.9215,
+          "plan_med_ms": 286.01050599999996,
+          "total_wall_med_ms": 1586.0015275
         },
         "notes": "Exclusive RTX 4090 Track B (locked OMPL RRT-Connect, cap 200): VN-EdgeGraspNet.",
         "grasp_eval_meta": {
           "fixed_motion_planner_id": "ompl_rrtconnect",
-          "fixed_motion_planner_version": "fetchbench-protocol==2.0.0",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.0.2",
           "max_grasp_candidates": 200,
           "ompl_planner": "RRTConnect"
         }
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 13,
-          "pct": 26.0,
+          "count": 19,
+          "pct": 38.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 2,
-          "pct": 4.166666666666667,
+          "count": 8,
+          "pct": 16.666666666666668,
           "denominator": 48
         }
       },
@@ -3853,83 +3853,83 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 13,
-            "pct": 25.0
+            "count": 20,
+            "pct": 38.46153846153846
           },
           "strict_cf_success": {
-            "count": 3,
-            "pct": 5.769230769230769
+            "count": 9,
+            "pct": 17.307692307692307
           },
           "pure_approach_ok": {
             "count": 43,
             "pct": 82.6923076923077
           },
           "pure_retrieval_ok": {
-            "count": 27,
-            "pct": 51.92307692307692
-          },
-          "app_gt_mesh_col": {
-            "count": 5,
-            "pct": 9.615384615384615
-          },
-          "ret_gt_mesh_col": {
-            "count": 18,
-            "pct": 34.61538461538461
-          },
-          "official_zxe": {
-            "count": 10,
-            "pct": 19.23076923076923
-          },
-          "grasp_contact_ok": {
-            "count": 32,
-            "pct": 61.53846153846154
-          },
-          "retract_contact_ok": {
             "count": 30,
             "pct": 57.69230769230769
+          },
+          "app_gt_mesh_col": {
+            "count": 3,
+            "pct": 5.769230769230769
+          },
+          "ret_gt_mesh_col": {
+            "count": 17,
+            "pct": 32.69230769230769
+          },
+          "official_zxe": {
+            "count": 19,
+            "pct": 36.53846153846154
+          },
+          "grasp_contact_ok": {
+            "count": 35,
+            "pct": 67.3076923076923
+          },
+          "retract_contact_ok": {
+            "count": 35,
+            "pct": 67.3076923076923
           }
         },
         "failure_buckets": {
-          "success": 3,
-          "physical_grasp_slip": 9,
-          "retrieval_plan_fail": 11,
-          "retrieval_collision": 14,
+          "success": 9,
+          "physical_grasp_slip": 5,
+          "retrieval_plan_fail": 8,
+          "retrieval_collision": 18,
           "approach_plan_fail": 9,
-          "approach_collision": 6,
+          "approach_collision": 3,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 1,
-              "pct": 25.0
+              "count": 3,
+              "pct": 75.0
             },
             "strict_cf": {
-              "count": 0,
-              "pct": 0.0
+              "count": 3,
+              "pct": 75.0
             }
           },
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 3,
-              "pct": 37.5
+              "count": 4,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 0,
-              "pct": 0.0
+              "count": 1,
+              "pct": 12.5
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 5,
-              "pct": 22.727272727272727
+              "count": 9,
+              "pct": 40.90909090909091
             },
             "strict_cf": {
-              "count": 3,
-              "pct": 13.636363636363637
+              "count": 5,
+              "pct": 22.727272727272727
             }
           },
           "in_basket": {
@@ -3945,10 +3945,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 205.2167675,
-          "ik_med_ms": 777.654,
-          "plan_med_ms": 363.1777745,
-          "total_wall_med_ms": 1923.781744
+          "build_med_ms": 127.48760999999999,
+          "ik_med_ms": 1014.9215,
+          "plan_med_ms": 286.01050599999996,
+          "total_wall_med_ms": 1586.0015275
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -3959,16 +3959,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 11034.111202000002,
-        "ik": 58579.481000000014,
-        "plan": 82171.64330399998
+        "build": 8310.622851999999,
+        "ik": 59768.248,
+        "plan": 37205.49700200001
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -3996,34 +3996,34 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 111.99873500000001,
+          "build_med_ms": 21.8424555,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1776.166799,
-          "total_wall_med_ms": 1908.2954169999998
+          "plan_med_ms": 864.48954,
+          "total_wall_med_ms": 888.185189
         },
         "notes": "Exclusive RTX 4090 Track C1 joint pipeline: EdgeGraspNet + 1,451-sphere cuRoboV2-Fast."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 14,
-          "pct": 28.0,
+          "count": 13,
+          "pct": 26.0,
           "denominator": 50
         },
         "strict_cf_success": {
@@ -4036,24 +4036,24 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 15,
-            "pct": 28.846153846153847
+            "count": 14,
+            "pct": 26.923076923076923
           },
           "strict_cf_success": {
             "count": 13,
             "pct": 25.0
           },
           "pure_approach_ok": {
-            "count": 36,
-            "pct": 69.23076923076923
+            "count": 32,
+            "pct": 61.53846153846154
           },
           "pure_retrieval_ok": {
-            "count": 19,
-            "pct": 36.53846153846154
+            "count": 17,
+            "pct": 32.69230769230769
           },
           "app_gt_mesh_col": {
-            "count": 1,
-            "pct": 1.9230769230769231
+            "count": 0,
+            "pct": 0.0
           },
           "ret_gt_mesh_col": {
             "count": 4,
@@ -4064,21 +4064,204 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 26.923076923076923
           },
           "grasp_contact_ok": {
-            "count": 29,
-            "pct": 55.76923076923077
+            "count": 25,
+            "pct": 48.07692307692308
           },
           "retract_contact_ok": {
-            "count": 28,
-            "pct": 53.84615384615385
+            "count": 22,
+            "pct": 42.30769230769231
           }
         },
         "failure_buckets": {
           "success": 13,
-          "physical_grasp_slip": 9,
+          "physical_grasp_slip": 10,
+          "retrieval_plan_fail": 5,
+          "retrieval_collision": 4,
+          "approach_plan_fail": 20,
+          "approach_collision": 0,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 1,
+              "pct": 25.0
+            },
+            "strict_cf": {
+              "count": 1,
+              "pct": 25.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 3,
+              "pct": 37.5
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 37.5
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 8,
+              "pct": 36.36363636363637
+            },
+            "strict_cf": {
+              "count": 7,
+              "pct": 31.818181818181817
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 2,
+              "pct": 11.11111111111111
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 11.11111111111111
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 21.8424555,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 864.48954,
+          "total_wall_med_ms": 888.185189
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 1158.690852,
+        "ik": 0.0,
+        "plan": 72329.944438
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "edgegraspnet-curobo-v2-fast-1451-mesh",
+        "method_name": "EdgeGraspNet + curobo_v2_fast (1451-sph)",
+        "track": "joint_grasp_motion",
+        "mode": "exact-mesh",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Haojie Huang",
+          "Dian Wang",
+          "Xupeng Zhu",
+          "Robin Walters",
+          "Robert Platt"
+        ],
+        "affiliation": "Northeastern University (ICRA 2023, locked OMPL RRT-Connect Track B)",
+        "paper_url": "https://doi.org/10.1109/ICRA48891.2023.10160728",
+        "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
+        "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": false,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 35.4728385,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 883.971292,
+          "total_wall_med_ms": 944.627835
+        },
+        "notes": "Exclusive RTX 4090 Track C1 joint pipeline: EdgeGraspNet + 1,451-sphere cuRoboV2-Fast."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 17,
+          "pct": 34.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 15,
+          "pct": 31.25,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 17,
+            "pct": 32.69230769230769
+          },
+          "strict_cf_success": {
+            "count": 15,
+            "pct": 28.846153846153847
+          },
+          "pure_approach_ok": {
+            "count": 35,
+            "pct": 67.3076923076923
+          },
+          "pure_retrieval_ok": {
+            "count": 19,
+            "pct": 36.53846153846154
+          },
+          "app_gt_mesh_col": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "ret_gt_mesh_col": {
+            "count": 3,
+            "pct": 5.769230769230769
+          },
+          "official_zxe": {
+            "count": 16,
+            "pct": 30.76923076923077
+          },
+          "grasp_contact_ok": {
+            "count": 30,
+            "pct": 57.69230769230769
+          },
+          "retract_contact_ok": {
+            "count": 26,
+            "pct": 50.0
+          }
+        },
+        "failure_buckets": {
+          "success": 15,
+          "physical_grasp_slip": 8,
           "retrieval_plan_fail": 8,
-          "retrieval_collision": 5,
-          "approach_plan_fail": 16,
-          "approach_collision": 1,
+          "retrieval_collision": 4,
+          "approach_plan_fail": 17,
+          "approach_collision": 0,
           "start_invalid": 0
         },
         "categories": {
@@ -4118,189 +4301,6 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 2,
-              "pct": 11.11111111111111
-            },
-            "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 111.99873500000001,
-          "ik_med_ms": 0.0,
-          "plan_med_ms": 1776.166799,
-          "total_wall_med_ms": 1908.2954169999998
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 5636.653851,
-        "ik": 0.0,
-        "plan": 131317.072441
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "edgegraspnet-curobo-v2-fast-1451-mesh",
-        "method_name": "EdgeGraspNet + curobo_v2_fast (1451-sph)",
-        "track": "joint_grasp_motion",
-        "mode": "exact-mesh",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "in_process",
-        "compute_device": "gpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Haojie Huang",
-          "Dian Wang",
-          "Xupeng Zhu",
-          "Robin Walters",
-          "Robert Platt"
-        ],
-        "affiliation": "Northeastern University (ICRA 2023, locked OMPL RRT-Connect Track B)",
-        "paper_url": "https://doi.org/10.1109/ICRA48891.2023.10160728",
-        "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
-        "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
-        "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 145.8940365,
-          "ik_med_ms": 0.0,
-          "plan_med_ms": 1881.9369995,
-          "total_wall_med_ms": 2039.371234
-        },
-        "notes": "Exclusive RTX 4090 Track C1 joint pipeline: EdgeGraspNet + 1,451-sphere cuRoboV2-Fast."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 17,
-          "pct": 34.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 14,
-          "pct": 29.166666666666668,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 17,
-            "pct": 32.69230769230769
-          },
-          "strict_cf_success": {
-            "count": 14,
-            "pct": 26.923076923076923
-          },
-          "pure_approach_ok": {
-            "count": 35,
-            "pct": 67.3076923076923
-          },
-          "pure_retrieval_ok": {
-            "count": 18,
-            "pct": 34.61538461538461
-          },
-          "app_gt_mesh_col": {
-            "count": 0,
-            "pct": 0.0
-          },
-          "ret_gt_mesh_col": {
-            "count": 2,
-            "pct": 3.8461538461538463
-          },
-          "official_zxe": {
-            "count": 16,
-            "pct": 30.76923076923077
-          },
-          "grasp_contact_ok": {
-            "count": 28,
-            "pct": 53.84615384615385
-          },
-          "retract_contact_ok": {
-            "count": 27,
-            "pct": 51.92307692307692
-          }
-        },
-        "failure_buckets": {
-          "success": 14,
-          "physical_grasp_slip": 9,
-          "retrieval_plan_fail": 9,
-          "retrieval_collision": 3,
-          "approach_plan_fail": 17,
-          "approach_collision": 0,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 1,
-              "pct": 25.0
-            },
-            "strict_cf": {
-              "count": 1,
-              "pct": 25.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 3,
-              "pct": 37.5
-            },
-            "strict_cf": {
-              "count": 3,
-              "pct": 37.5
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
-              "count": 9,
-              "pct": 40.90909090909091
-            },
-            "strict_cf": {
-              "count": 7,
-              "pct": 31.818181818181817
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
               "count": 4,
               "pct": 22.22222222222222
             },
@@ -4311,10 +4311,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 145.8940365,
+          "build_med_ms": 35.4728385,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1881.9369995,
-          "total_wall_med_ms": 2039.371234
+          "plan_med_ms": 883.971292,
+          "total_wall_med_ms": 944.627835
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -4325,16 +4325,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 7475.834121,
+        "build": 1904.1132750000002,
         "ik": 0.0,
-        "plan": 105709.84483399997
+        "plan": 46198.705289000005
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -4362,27 +4362,27 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 234.019307,
+          "build_med_ms": 129.314065,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1841.3901495,
-          "total_wall_med_ms": 2082.189241
+          "plan_med_ms": 883.060249,
+          "total_wall_med_ms": 1036.9612345
         },
         "notes": "Exclusive RTX 4090 Track C1 joint pipeline: EdgeGraspNet + 1,451-sphere cuRoboV2-Fast."
       },
@@ -4393,8 +4393,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 7,
-          "pct": 14.583333333333334,
+          "count": 9,
+          "pct": 18.75,
           "denominator": 48
         }
       },
@@ -4402,48 +4402,48 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 17,
-            "pct": 32.69230769230769
+            "count": 16,
+            "pct": 30.76923076923077
           },
           "strict_cf_success": {
-            "count": 8,
-            "pct": 15.384615384615385
+            "count": 9,
+            "pct": 17.307692307692307
           },
           "pure_approach_ok": {
-            "count": 43,
-            "pct": 82.6923076923077
+            "count": 45,
+            "pct": 86.53846153846153
           },
           "pure_retrieval_ok": {
-            "count": 28,
-            "pct": 53.84615384615385
+            "count": 29,
+            "pct": 55.76923076923077
           },
           "app_gt_mesh_col": {
             "count": 2,
             "pct": 3.8461538461538463
           },
           "ret_gt_mesh_col": {
-            "count": 13,
-            "pct": 25.0
+            "count": 18,
+            "pct": 34.61538461538461
           },
           "official_zxe": {
             "count": 16,
             "pct": 30.76923076923077
           },
           "grasp_contact_ok": {
-            "count": 37,
-            "pct": 71.15384615384616
+            "count": 41,
+            "pct": 78.84615384615384
           },
           "retract_contact_ok": {
-            "count": 35,
-            "pct": 67.3076923076923
+            "count": 39,
+            "pct": 75.0
           }
         },
         "failure_buckets": {
-          "success": 8,
-          "physical_grasp_slip": 7,
-          "retrieval_plan_fail": 13,
-          "retrieval_collision": 13,
-          "approach_plan_fail": 9,
+          "success": 9,
+          "physical_grasp_slip": 3,
+          "retrieval_plan_fail": 15,
+          "retrieval_collision": 16,
+          "approach_plan_fail": 7,
           "approach_collision": 2,
           "start_invalid": 0
         },
@@ -4451,12 +4451,12 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 2,
-              "pct": 50.0
+              "count": 3,
+              "pct": 75.0
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 25.0
+              "count": 2,
+              "pct": 50.0
             }
           },
           "in_drawer": {
@@ -4473,31 +4473,31 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 9,
-              "pct": 40.90909090909091
+              "count": 6,
+              "pct": 27.272727272727273
             },
             "strict_cf": {
-              "count": 5,
-              "pct": 22.727272727272727
+              "count": 6,
+              "pct": 27.272727272727273
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 3,
-              "pct": 16.666666666666668
+              "count": 4,
+              "pct": 22.22222222222222
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
+              "count": 0,
+              "pct": 0.0
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 234.019307,
+          "build_med_ms": 129.314065,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1841.3901495,
-          "total_wall_med_ms": 2082.189241
+          "plan_med_ms": 883.060249,
+          "total_wall_med_ms": 1036.9612345
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -4508,16 +4508,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 12760.854298999999,
+        "build": 7602.149594000004,
         "ik": 0.0,
-        "plan": 111766.971108
+        "plan": 112464.476001
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -4545,27 +4545,27 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 190.44140449999998,
-          "ik_med_ms": 217.6605,
-          "plan_med_ms": 154.35049700000002,
-          "total_wall_med_ms": 556.3898275
+          "build_med_ms": 100.35552,
+          "ik_med_ms": 913.992,
+          "plan_med_ms": 111.881325,
+          "total_wall_med_ms": 1147.3040015000001
         },
         "notes": "Exclusive RTX 4090 Track C1 joint pipeline: EdgeGraspNet + SIMD VAMP RRT-Connect."
       },
@@ -4576,8 +4576,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 11,
-          "pct": 22.916666666666668,
+          "count": 9,
+          "pct": 18.75,
           "denominator": 48
         }
       },
@@ -4585,61 +4585,61 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 14,
-            "pct": 26.923076923076923
+            "count": 15,
+            "pct": 28.846153846153847
           },
           "strict_cf_success": {
             "count": 11,
             "pct": 21.153846153846153
           },
           "pure_approach_ok": {
-            "count": 33,
-            "pct": 63.46153846153846
+            "count": 42,
+            "pct": 80.76923076923077
           },
           "pure_retrieval_ok": {
-            "count": 16,
-            "pct": 30.76923076923077
+            "count": 18,
+            "pct": 34.61538461538461
           },
           "app_gt_mesh_col": {
+            "count": 7,
+            "pct": 13.461538461538462
+          },
+          "ret_gt_mesh_col": {
             "count": 5,
             "pct": 9.615384615384615
           },
-          "ret_gt_mesh_col": {
-            "count": 3,
-            "pct": 5.769230769230769
-          },
           "official_zxe": {
-            "count": 12,
-            "pct": 23.076923076923077
+            "count": 14,
+            "pct": 26.923076923076923
           },
           "grasp_contact_ok": {
-            "count": 22,
-            "pct": 42.30769230769231
+            "count": 31,
+            "pct": 59.61538461538461
           },
           "retract_contact_ok": {
-            "count": 20,
-            "pct": 38.46153846153846
+            "count": 29,
+            "pct": 55.76923076923077
           }
         },
         "failure_buckets": {
           "success": 11,
-          "physical_grasp_slip": 10,
-          "retrieval_plan_fail": 4,
-          "retrieval_collision": 3,
-          "approach_plan_fail": 19,
-          "approach_collision": 5,
+          "physical_grasp_slip": 7,
+          "retrieval_plan_fail": 12,
+          "retrieval_collision": 5,
+          "approach_plan_fail": 10,
+          "approach_collision": 7,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 0,
-              "pct": 0.0
+              "count": 1,
+              "pct": 25.0
             },
             "strict_cf": {
-              "count": 0,
-              "pct": 0.0
+              "count": 1,
+              "pct": 25.0
             }
           },
           "in_drawer": {
@@ -4656,8 +4656,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 5,
-              "pct": 22.727272727272727
+              "count": 6,
+              "pct": 27.272727272727273
             },
             "strict_cf": {
               "count": 4,
@@ -4667,20 +4667,20 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 4,
-              "pct": 22.22222222222222
+              "count": 3,
+              "pct": 16.666666666666668
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 11.11111111111111
+              "count": 1,
+              "pct": 5.555555555555555
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 190.44140449999998,
-          "ik_med_ms": 217.6605,
-          "plan_med_ms": 154.35049700000002,
-          "total_wall_med_ms": 556.3898275
+          "build_med_ms": 100.35552,
+          "ik_med_ms": 913.992,
+          "plan_med_ms": 111.881325,
+          "total_wall_med_ms": 1147.3040015000001
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -4691,16 +4691,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 10060.536425,
-        "ik": 10959.692000000003,
-        "plan": 9975.496020000002
+        "build": 5262.858640000001,
+        "ik": 48482.368,
+        "plan": 6475.559535000001
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -4728,39 +4728,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 228.388497,
-          "ik_med_ms": 202.94850000000002,
-          "plan_med_ms": 200.37910449999998,
-          "total_wall_med_ms": 635.74465
+          "build_med_ms": 273.8894715,
+          "ik_med_ms": 1161.5675,
+          "plan_med_ms": 237.243129,
+          "total_wall_med_ms": 1644.3321744999998
         },
         "notes": "Exclusive RTX 4090 Track C1 joint pipeline: EdgeGraspNet + SIMD VAMP RRT-Connect."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 17,
-          "pct": 34.0,
+          "count": 21,
+          "pct": 42.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 13,
-          "pct": 27.083333333333332,
+          "count": 11,
+          "pct": 22.916666666666668,
           "denominator": 48
         }
       },
@@ -4768,49 +4768,49 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 17,
-            "pct": 32.69230769230769
+            "count": 22,
+            "pct": 42.30769230769231
           },
           "strict_cf_success": {
-            "count": 14,
-            "pct": 26.923076923076923
+            "count": 11,
+            "pct": 21.153846153846153
           },
           "pure_approach_ok": {
-            "count": 35,
-            "pct": 67.3076923076923
+            "count": 46,
+            "pct": 88.46153846153847
           },
           "pure_retrieval_ok": {
-            "count": 19,
-            "pct": 36.53846153846154
-          },
-          "app_gt_mesh_col": {
-            "count": 3,
-            "pct": 5.769230769230769
-          },
-          "ret_gt_mesh_col": {
-            "count": 4,
-            "pct": 7.6923076923076925
-          },
-          "official_zxe": {
-            "count": 17,
-            "pct": 32.69230769230769
-          },
-          "grasp_contact_ok": {
-            "count": 24,
-            "pct": 46.15384615384615
-          },
-          "retract_contact_ok": {
             "count": 23,
             "pct": 44.23076923076923
+          },
+          "app_gt_mesh_col": {
+            "count": 6,
+            "pct": 11.538461538461538
+          },
+          "ret_gt_mesh_col": {
+            "count": 6,
+            "pct": 11.538461538461538
+          },
+          "official_zxe": {
+            "count": 18,
+            "pct": 34.61538461538461
+          },
+          "grasp_contact_ok": {
+            "count": 37,
+            "pct": 71.15384615384616
+          },
+          "retract_contact_ok": {
+            "count": 36,
+            "pct": 69.23076923076923
           }
         },
         "failure_buckets": {
-          "success": 14,
-          "physical_grasp_slip": 9,
-          "retrieval_plan_fail": 5,
-          "retrieval_collision": 4,
-          "approach_plan_fail": 17,
-          "approach_collision": 3,
+          "success": 11,
+          "physical_grasp_slip": 8,
+          "retrieval_plan_fail": 13,
+          "retrieval_collision": 8,
+          "approach_plan_fail": 6,
+          "approach_collision": 6,
           "start_invalid": 0
         },
         "categories": {
@@ -4828,42 +4828,42 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 6,
-              "pct": 75.0
+              "count": 4,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 6,
-              "pct": 75.0
+              "count": 4,
+              "pct": 50.0
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 5,
-              "pct": 22.727272727272727
+              "count": 10,
+              "pct": 45.45454545454545
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 18.181818181818183
+              "count": 5,
+              "pct": 22.727272727272727
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 4,
-              "pct": 22.22222222222222
+              "count": 6,
+              "pct": 33.333333333333336
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 11.11111111111111
+              "count": 0,
+              "pct": 0.0
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 228.388497,
-          "ik_med_ms": 202.94850000000002,
-          "plan_med_ms": 200.37910449999998,
-          "total_wall_med_ms": 635.74465
+          "build_med_ms": 273.8894715,
+          "ik_med_ms": 1161.5675,
+          "plan_med_ms": 237.243129,
+          "total_wall_med_ms": 1644.3321744999998
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -4874,16 +4874,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 11450.547702000002,
-        "ik": 10839.023999999994,
-        "plan": 13379.715768
+        "build": 14781.419507000004,
+        "ik": 65473.52499999999,
+        "plan": 15749.369784
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -4911,39 +4911,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/HaojHuang/Edge-Grasp-Network",
         "commit_sha": "4a38e4a08a00fc61bc4d51098eb0e01c4a28cd47",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 229.0727785,
-          "ik_med_ms": 152.333,
-          "plan_med_ms": 130.707583,
-          "total_wall_med_ms": 521.9390195
+          "build_med_ms": 128.602661,
+          "ik_med_ms": 606.219,
+          "plan_med_ms": 55.9776335,
+          "total_wall_med_ms": 819.276981
         },
         "notes": "Exclusive RTX 4090 Track C1 joint pipeline: EdgeGraspNet + SIMD VAMP RRT-Connect."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 16,
-          "pct": 32.0,
+          "count": 18,
+          "pct": 36.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 8,
-          "pct": 16.666666666666668,
+          "count": 9,
+          "pct": 18.75,
           "denominator": 48
         }
       },
@@ -4951,83 +4951,83 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 16,
-            "pct": 30.76923076923077
+            "count": 19,
+            "pct": 36.53846153846154
           },
           "strict_cf_success": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 10,
+            "pct": 19.23076923076923
           },
           "pure_approach_ok": {
-            "count": 34,
-            "pct": 65.38461538461539
+            "count": 43,
+            "pct": 82.6923076923077
           },
           "pure_retrieval_ok": {
-            "count": 21,
-            "pct": 40.38461538461539
+            "count": 33,
+            "pct": 63.46153846153846
           },
           "app_gt_mesh_col": {
-            "count": 1,
-            "pct": 1.9230769230769231
+            "count": 3,
+            "pct": 5.769230769230769
           },
           "ret_gt_mesh_col": {
-            "count": 8,
-            "pct": 15.384615384615385
+            "count": 17,
+            "pct": 32.69230769230769
           },
           "official_zxe": {
-            "count": 15,
-            "pct": 28.846153846153847
+            "count": 17,
+            "pct": 32.69230769230769
           },
           "grasp_contact_ok": {
-            "count": 29,
-            "pct": 55.76923076923077
+            "count": 37,
+            "pct": 71.15384615384616
           },
           "retract_contact_ok": {
-            "count": 28,
-            "pct": 53.84615384615385
+            "count": 36,
+            "pct": 69.23076923076923
           }
         },
         "failure_buckets": {
-          "success": 9,
+          "success": 10,
           "physical_grasp_slip": 7,
           "retrieval_plan_fail": 8,
-          "retrieval_collision": 9,
-          "approach_plan_fail": 18,
-          "approach_collision": 1,
+          "retrieval_collision": 15,
+          "approach_plan_fail": 9,
+          "approach_collision": 3,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 1,
-              "pct": 25.0
+              "count": 2,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 25.0
+              "count": 2,
+              "pct": 50.0
             }
           },
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 4,
-              "pct": 50.0
+              "count": 3,
+              "pct": 37.5
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 12.5
+              "count": 2,
+              "pct": 25.0
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 7,
-              "pct": 31.818181818181817
+              "count": 10,
+              "pct": 45.45454545454545
             },
             "strict_cf": {
-              "count": 5,
-              "pct": 22.727272727272727
+              "count": 6,
+              "pct": 27.272727272727273
             }
           },
           "in_basket": {
@@ -5037,16 +5037,16 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 22.22222222222222
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 11.11111111111111
+              "count": 0,
+              "pct": 0.0
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 229.0727785,
-          "ik_med_ms": 152.333,
-          "plan_med_ms": 130.707583,
-          "total_wall_med_ms": 521.9390195
+          "build_med_ms": 128.602661,
+          "ik_med_ms": 606.219,
+          "plan_med_ms": 55.9776335,
+          "total_wall_med_ms": 819.276981
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -5057,16 +5057,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 12986.763472000002,
-        "ik": 8432.644,
-        "plan": 7511.9243050000005
+        "build": 7673.764199999998,
+        "ik": 32172.497999999992,
+        "plan": 3164.6015930000012
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -5099,39 +5099,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/GraspGen",
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 109.9301875,
+          "build_med_ms": 22.869965,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1892.43077,
-          "total_wall_med_ms": 2017.0309204999999
+          "plan_med_ms": 881.5866960000001,
+          "total_wall_med_ms": 906.7529145
         },
         "notes": "Exclusive RTX 4090 Track C1 joint pipeline: GraspGen + 1,451-sphere cuRoboV2-Fast."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 12,
-          "pct": 24.0,
+          "count": 20,
+          "pct": 40.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 10,
-          "pct": 20.833333333333332,
+          "count": 14,
+          "pct": 29.166666666666668,
           "denominator": 48
         }
       },
@@ -5139,102 +5139,102 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 13,
-            "pct": 25.0
+            "count": 21,
+            "pct": 40.38461538461539
           },
           "strict_cf_success": {
-            "count": 11,
-            "pct": 21.153846153846153
+            "count": 16,
+            "pct": 30.76923076923077
           },
           "pure_approach_ok": {
             "count": 37,
             "pct": 71.15384615384616
           },
           "pure_retrieval_ok": {
-            "count": 17,
-            "pct": 32.69230769230769
+            "count": 23,
+            "pct": 44.23076923076923
           },
           "app_gt_mesh_col": {
-            "count": 3,
-            "pct": 5.769230769230769
+            "count": 0,
+            "pct": 0.0
           },
           "ret_gt_mesh_col": {
-            "count": 5,
-            "pct": 9.615384615384615
+            "count": 4,
+            "pct": 7.6923076923076925
           },
           "official_zxe": {
-            "count": 13,
-            "pct": 25.0
+            "count": 19,
+            "pct": 36.53846153846154
           },
           "grasp_contact_ok": {
-            "count": 27,
-            "pct": 51.92307692307692
+            "count": 32,
+            "pct": 61.53846153846154
           },
           "retract_contact_ok": {
-            "count": 26,
-            "pct": 50.0
+            "count": 28,
+            "pct": 53.84615384615385
           }
         },
         "failure_buckets": {
-          "success": 11,
+          "success": 16,
           "physical_grasp_slip": 8,
-          "retrieval_plan_fail": 11,
-          "retrieval_collision": 4,
+          "retrieval_plan_fail": 7,
+          "retrieval_collision": 6,
           "approach_plan_fail": 15,
-          "approach_collision": 3,
+          "approach_collision": 0,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 2,
-              "pct": 50.0
+              "count": 1,
+              "pct": 25.0
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 50.0
+              "count": 1,
+              "pct": 25.0
             }
           },
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 1,
-              "pct": 12.5
+              "count": 3,
+              "pct": 37.5
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 12.5
+              "count": 3,
+              "pct": 37.5
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 9,
-              "pct": 40.90909090909091
+              "count": 11,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 7,
-              "pct": 31.818181818181817
+              "count": 9,
+              "pct": 40.90909090909091
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 1,
-              "pct": 5.555555555555555
+              "count": 6,
+              "pct": 33.333333333333336
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
+              "count": 3,
+              "pct": 16.666666666666668
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 109.9301875,
+          "build_med_ms": 22.869965,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1892.43077,
-          "total_wall_med_ms": 2017.0309204999999
+          "plan_med_ms": 881.5866960000001,
+          "total_wall_med_ms": 906.7529145
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -5245,16 +5245,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 5658.279746999999,
+        "build": 1190.9820150000003,
         "ik": 0.0,
-        "plan": 116046.587011
+        "plan": 74128.89554699998
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -5287,39 +5287,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/GraspGen",
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 147.4362435,
+          "build_med_ms": 34.700565499999996,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1876.2780855,
-          "total_wall_med_ms": 1995.6795120000002
+          "plan_med_ms": 961.2883425,
+          "total_wall_med_ms": 1000.5012345
         },
         "notes": "Exclusive RTX 4090 Track C1 joint pipeline: GraspGen + 1,451-sphere cuRoboV2-Fast."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 19,
-          "pct": 38.0,
+          "count": 13,
+          "pct": 26.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 17,
-          "pct": 35.416666666666664,
+          "count": 10,
+          "pct": 20.833333333333332,
           "denominator": 48
         }
       },
@@ -5327,61 +5327,61 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 19,
-            "pct": 36.53846153846154
+            "count": 13,
+            "pct": 25.0
           },
           "strict_cf_success": {
-            "count": 17,
-            "pct": 32.69230769230769
+            "count": 10,
+            "pct": 19.23076923076923
           },
           "pure_approach_ok": {
-            "count": 34,
-            "pct": 65.38461538461539
+            "count": 35,
+            "pct": 67.3076923076923
           },
           "pure_retrieval_ok": {
-            "count": 20,
-            "pct": 38.46153846153846
+            "count": 15,
+            "pct": 28.846153846153847
           },
           "app_gt_mesh_col": {
-            "count": 0,
-            "pct": 0.0
+            "count": 1,
+            "pct": 1.9230769230769231
           },
           "ret_gt_mesh_col": {
-            "count": 0,
-            "pct": 0.0
+            "count": 1,
+            "pct": 1.9230769230769231
           },
           "official_zxe": {
-            "count": 17,
-            "pct": 32.69230769230769
+            "count": 11,
+            "pct": 21.153846153846153
           },
           "grasp_contact_ok": {
-            "count": 25,
-            "pct": 48.07692307692308
+            "count": 24,
+            "pct": 46.15384615384615
           },
           "retract_contact_ok": {
-            "count": 26,
-            "pct": 50.0
+            "count": 23,
+            "pct": 44.23076923076923
           }
         },
         "failure_buckets": {
-          "success": 17,
-          "physical_grasp_slip": 10,
-          "retrieval_plan_fail": 5,
-          "retrieval_collision": 2,
-          "approach_plan_fail": 18,
-          "approach_collision": 0,
+          "success": 10,
+          "physical_grasp_slip": 12,
+          "retrieval_plan_fail": 9,
+          "retrieval_collision": 3,
+          "approach_plan_fail": 17,
+          "approach_collision": 1,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 2,
-              "pct": 50.0
+              "count": 1,
+              "pct": 25.0
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 50.0
+              "count": 1,
+              "pct": 25.0
             }
           },
           "in_drawer": {
@@ -5398,31 +5398,31 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 7,
-              "pct": 31.818181818181817
+              "count": 3,
+              "pct": 13.636363636363637
             },
             "strict_cf": {
-              "count": 7,
-              "pct": 31.818181818181817
+              "count": 2,
+              "pct": 9.090909090909092
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 6,
-              "pct": 33.333333333333336
+              "count": 5,
+              "pct": 27.77777777777778
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 22.22222222222222
+              "count": 3,
+              "pct": 16.666666666666668
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 147.4362435,
+          "build_med_ms": 34.700565499999996,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1876.2780855,
-          "total_wall_med_ms": 1995.6795120000002
+          "plan_med_ms": 961.2883425,
+          "total_wall_med_ms": 1000.5012345
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -5433,16 +5433,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 7466.325777,
+        "build": 1885.0330119999996,
         "ik": 0.0,
-        "plan": 108544.058055
+        "plan": 49809.163333
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -5475,39 +5475,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/GraspGen",
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 245.863206,
+          "build_med_ms": 125.4464295,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1874.0810095000002,
-          "total_wall_med_ms": 2137.3742065
+          "plan_med_ms": 920.0265405,
+          "total_wall_med_ms": 1067.7023395
         },
         "notes": "Exclusive RTX 4090 Track C1 joint pipeline: GraspGen + 1,451-sphere cuRoboV2-Fast."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 15,
-          "pct": 30.0,
+          "count": 14,
+          "pct": 28.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 7,
-          "pct": 14.583333333333334,
+          "count": 8,
+          "pct": 16.666666666666668,
           "denominator": 48
         }
       },
@@ -5515,12 +5515,12 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 16,
-            "pct": 30.76923076923077
+            "count": 14,
+            "pct": 26.923076923076923
           },
           "strict_cf_success": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 8,
+            "pct": 15.384615384615385
           },
           "pure_approach_ok": {
             "count": 50,
@@ -5531,45 +5531,45 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 61.53846153846154
           },
           "app_gt_mesh_col": {
-            "count": 1,
-            "pct": 1.9230769230769231
+            "count": 2,
+            "pct": 3.8461538461538463
           },
           "ret_gt_mesh_col": {
-            "count": 17,
-            "pct": 32.69230769230769
+            "count": 21,
+            "pct": 40.38461538461539
           },
           "official_zxe": {
-            "count": 15,
-            "pct": 28.846153846153847
+            "count": 13,
+            "pct": 25.0
           },
           "grasp_contact_ok": {
             "count": 34,
             "pct": 65.38461538461539
           },
           "retract_contact_ok": {
-            "count": 33,
-            "pct": 63.46153846153846
+            "count": 32,
+            "pct": 61.53846153846154
           }
         },
         "failure_buckets": {
-          "success": 9,
-          "physical_grasp_slip": 10,
-          "retrieval_plan_fail": 11,
-          "retrieval_collision": 19,
+          "success": 8,
+          "physical_grasp_slip": 6,
+          "retrieval_plan_fail": 13,
+          "retrieval_collision": 21,
           "approach_plan_fail": 2,
-          "approach_collision": 1,
+          "approach_collision": 2,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 1,
-              "pct": 25.0
+              "count": 0,
+              "pct": 0.0
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 25.0
+              "count": 0,
+              "pct": 0.0
             }
           },
           "in_drawer": {
@@ -5579,19 +5579,19 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 50.0
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 12.5
+              "count": 2,
+              "pct": 25.0
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 9,
-              "pct": 40.90909090909091
+              "count": 8,
+              "pct": 36.36363636363637
             },
             "strict_cf": {
-              "count": 7,
-              "pct": 31.818181818181817
+              "count": 6,
+              "pct": 27.272727272727273
             }
           },
           "in_basket": {
@@ -5607,10 +5607,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 245.863206,
+          "build_med_ms": 125.4464295,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1874.0810095000002,
-          "total_wall_med_ms": 2137.3742065
+          "plan_med_ms": 920.0265405,
+          "total_wall_med_ms": 1067.7023395
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -5621,16 +5621,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 13646.596096000007,
+        "build": 7315.143567999999,
         "ik": 0.0,
-        "plan": 211081.84835600003
+        "plan": 55010.740024
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -5663,39 +5663,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/GraspGen",
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 187.97593999999998,
-          "ik_med_ms": 251.47899999999998,
-          "plan_med_ms": 265.32827050000003,
-          "total_wall_med_ms": 702.1587515
+          "build_med_ms": 99.765503,
+          "ik_med_ms": 962.7570000000001,
+          "plan_med_ms": 133.942687,
+          "total_wall_med_ms": 1193.8882749999998
         },
         "notes": "Exclusive RTX 4090 Track C1 joint pipeline: GraspGen + SIMD VAMP RRT-Connect."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 15,
-          "pct": 30.0,
+          "count": 21,
+          "pct": 42.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 8,
-          "pct": 16.666666666666668,
+          "count": 11,
+          "pct": 22.916666666666668,
           "denominator": 48
         }
       },
@@ -5703,49 +5703,49 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 16,
-            "pct": 30.76923076923077
+            "count": 22,
+            "pct": 42.30769230769231
           },
           "strict_cf_success": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 13,
+            "pct": 25.0
           },
           "pure_approach_ok": {
-            "count": 29,
-            "pct": 55.76923076923077
+            "count": 37,
+            "pct": 71.15384615384616
           },
           "pure_retrieval_ok": {
-            "count": 17,
-            "pct": 32.69230769230769
-          },
-          "app_gt_mesh_col": {
-            "count": 7,
-            "pct": 13.461538461538462
-          },
-          "ret_gt_mesh_col": {
-            "count": 5,
-            "pct": 9.615384615384615
-          },
-          "official_zxe": {
-            "count": 14,
-            "pct": 26.923076923076923
-          },
-          "grasp_contact_ok": {
             "count": 23,
             "pct": 44.23076923076923
           },
+          "app_gt_mesh_col": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "ret_gt_mesh_col": {
+            "count": 7,
+            "pct": 13.461538461538462
+          },
+          "official_zxe": {
+            "count": 19,
+            "pct": 36.53846153846154
+          },
+          "grasp_contact_ok": {
+            "count": 32,
+            "pct": 61.53846153846154
+          },
           "retract_contact_ok": {
-            "count": 22,
-            "pct": 42.30769230769231
+            "count": 31,
+            "pct": 59.61538461538461
           }
         },
         "failure_buckets": {
-          "success": 9,
-          "physical_grasp_slip": 2,
-          "retrieval_plan_fail": 5,
-          "retrieval_collision": 6,
-          "approach_plan_fail": 23,
-          "approach_collision": 7,
+          "success": 13,
+          "physical_grasp_slip": 4,
+          "retrieval_plan_fail": 9,
+          "retrieval_collision": 10,
+          "approach_plan_fail": 15,
+          "approach_collision": 1,
           "start_invalid": 0
         },
         "categories": {
@@ -5763,8 +5763,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 3,
-              "pct": 37.5
+              "count": 4,
+              "pct": 50.0
             },
             "strict_cf": {
               "count": 3,
@@ -5774,12 +5774,12 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 6,
-              "pct": 27.272727272727273
+              "count": 11,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 18.181818181818183
+              "count": 7,
+              "pct": 31.818181818181817
             }
           },
           "in_basket": {
@@ -5789,16 +5789,16 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 33.333333333333336
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
+              "count": 2,
+              "pct": 11.11111111111111
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 187.97593999999998,
-          "ik_med_ms": 251.47899999999998,
-          "plan_med_ms": 265.32827050000003,
-          "total_wall_med_ms": 702.1587515
+          "build_med_ms": 99.765503,
+          "ik_med_ms": 962.7570000000001,
+          "plan_med_ms": 133.942687,
+          "total_wall_med_ms": 1193.8882749999998
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -5809,16 +5809,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 9860.473266999998,
-        "ik": 12739.072,
-        "plan": 14616.940048999999
+        "build": 5081.220602999999,
+        "ik": 50117.56300000001,
+        "plan": 7627.116485000001
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -5851,39 +5851,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/GraspGen",
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 224.31442349999998,
-          "ik_med_ms": 228.526,
-          "plan_med_ms": 293.745816,
-          "total_wall_med_ms": 749.9095515
+          "build_med_ms": 237.99094200000002,
+          "ik_med_ms": 1230.285,
+          "plan_med_ms": 236.63123050000002,
+          "total_wall_med_ms": 1757.9833055
         },
         "notes": "Exclusive RTX 4090 Track C1 joint pipeline: GraspGen + SIMD VAMP RRT-Connect."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 13,
-          "pct": 26.0,
+          "count": 17,
+          "pct": 34.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 10,
-          "pct": 20.833333333333332,
+          "count": 13,
+          "pct": 27.083333333333332,
           "denominator": 48
         }
       },
@@ -5891,48 +5891,48 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 14,
-            "pct": 26.923076923076923
+            "count": 18,
+            "pct": 34.61538461538461
           },
           "strict_cf_success": {
-            "count": 11,
-            "pct": 21.153846153846153
-          },
-          "pure_approach_ok": {
-            "count": 30,
-            "pct": 57.69230769230769
-          },
-          "pure_retrieval_ok": {
             "count": 14,
             "pct": 26.923076923076923
+          },
+          "pure_approach_ok": {
+            "count": 38,
+            "pct": 73.07692307692308
+          },
+          "pure_retrieval_ok": {
+            "count": 19,
+            "pct": 36.53846153846154
           },
           "app_gt_mesh_col": {
             "count": 3,
             "pct": 5.769230769230769
           },
           "ret_gt_mesh_col": {
-            "count": 1,
-            "pct": 1.9230769230769231
+            "count": 3,
+            "pct": 5.769230769230769
           },
           "official_zxe": {
-            "count": 12,
-            "pct": 23.076923076923077
+            "count": 17,
+            "pct": 32.69230769230769
           },
           "grasp_contact_ok": {
-            "count": 25,
-            "pct": 48.07692307692308
+            "count": 32,
+            "pct": 61.53846153846154
           },
           "retract_contact_ok": {
-            "count": 25,
-            "pct": 48.07692307692308
+            "count": 32,
+            "pct": 61.53846153846154
           }
         },
         "failure_buckets": {
-          "success": 11,
-          "physical_grasp_slip": 3,
-          "retrieval_plan_fail": 10,
-          "retrieval_collision": 3,
-          "approach_plan_fail": 22,
+          "success": 14,
+          "physical_grasp_slip": 4,
+          "retrieval_plan_fail": 13,
+          "retrieval_collision": 4,
+          "approach_plan_fail": 14,
           "approach_collision": 3,
           "start_invalid": 0
         },
@@ -5951,42 +5951,42 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 3,
-              "pct": 37.5
-            },
-            "strict_cf": {
               "count": 2,
               "pct": 25.0
+            },
+            "strict_cf": {
+              "count": 1,
+              "pct": 12.5
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 7,
-              "pct": 31.818181818181817
+              "count": 9,
+              "pct": 40.90909090909091
             },
             "strict_cf": {
-              "count": 7,
-              "pct": 31.818181818181817
+              "count": 8,
+              "pct": 36.36363636363637
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 3,
-              "pct": 16.666666666666668
+              "count": 6,
+              "pct": 33.333333333333336
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
+              "count": 4,
+              "pct": 22.22222222222222
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 224.31442349999998,
-          "ik_med_ms": 228.526,
-          "plan_med_ms": 293.745816,
-          "total_wall_med_ms": 749.9095515
+          "build_med_ms": 237.99094200000002,
+          "ik_med_ms": 1230.285,
+          "plan_med_ms": 236.63123050000002,
+          "total_wall_med_ms": 1757.9833055
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -5997,16 +5997,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 11432.163533999998,
-        "ik": 12566.435000000003,
-        "plan": 20181.45610399999
+        "build": 13695.205387,
+        "ik": 68512.88299999999,
+        "plan": 17367.921009999995
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -6039,39 +6039,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/GraspGen",
         "commit_sha": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 230.02772499999998,
-          "ik_med_ms": 207.755,
-          "plan_med_ms": 229.78751599999998,
-          "total_wall_med_ms": 685.0918245
+          "build_med_ms": 124.276568,
+          "ik_med_ms": 766.7864999999999,
+          "plan_med_ms": 101.19731250000001,
+          "total_wall_med_ms": 1026.6321005
         },
         "notes": "Exclusive RTX 4090 Track C1 joint pipeline: GraspGen + SIMD VAMP RRT-Connect."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 15,
-          "pct": 30.0,
+          "count": 22,
+          "pct": 44.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 9,
-          "pct": 18.75,
+          "count": 10,
+          "pct": 20.833333333333332,
           "denominator": 48
         }
       },
@@ -6079,79 +6079,79 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 16,
-            "pct": 30.76923076923077
-          },
-          "strict_cf_success": {
-            "count": 10,
-            "pct": 19.23076923076923
-          },
-          "pure_approach_ok": {
-            "count": 34,
-            "pct": 65.38461538461539
-          },
-          "pure_retrieval_ok": {
             "count": 22,
             "pct": 42.30769230769231
           },
+          "strict_cf_success": {
+            "count": 11,
+            "pct": 21.153846153846153
+          },
+          "pure_approach_ok": {
+            "count": 42,
+            "pct": 80.76923076923077
+          },
+          "pure_retrieval_ok": {
+            "count": 30,
+            "pct": 57.69230769230769
+          },
           "app_gt_mesh_col": {
-            "count": 3,
-            "pct": 5.769230769230769
+            "count": 1,
+            "pct": 1.9230769230769231
           },
           "ret_gt_mesh_col": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 18,
+            "pct": 34.61538461538461
           },
           "official_zxe": {
-            "count": 13,
-            "pct": 25.0
+            "count": 18,
+            "pct": 34.61538461538461
           },
           "grasp_contact_ok": {
-            "count": 27,
-            "pct": 51.92307692307692
+            "count": 35,
+            "pct": 67.3076923076923
           },
           "retract_contact_ok": {
-            "count": 27,
-            "pct": 51.92307692307692
+            "count": 34,
+            "pct": 65.38461538461539
           }
         },
         "failure_buckets": {
-          "success": 10,
-          "physical_grasp_slip": 2,
-          "retrieval_plan_fail": 8,
-          "retrieval_collision": 11,
-          "approach_plan_fail": 18,
-          "approach_collision": 3,
+          "success": 11,
+          "physical_grasp_slip": 3,
+          "retrieval_plan_fail": 9,
+          "retrieval_collision": 18,
+          "approach_plan_fail": 10,
+          "approach_collision": 1,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 1,
-              "pct": 25.0
+              "count": 2,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 25.0
+              "count": 2,
+              "pct": 50.0
             }
           },
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 2,
-              "pct": 25.0
+              "count": 4,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 12.5
+              "count": 2,
+              "pct": 25.0
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 7,
-              "pct": 31.818181818181817
+              "count": 10,
+              "pct": 45.45454545454545
             },
             "strict_cf": {
               "count": 6,
@@ -6165,16 +6165,16 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 33.333333333333336
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 11.11111111111111
+              "count": 1,
+              "pct": 5.555555555555555
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 230.02772499999998,
-          "ik_med_ms": 207.755,
-          "plan_med_ms": 229.78751599999998,
-          "total_wall_med_ms": 685.0918245
+          "build_med_ms": 124.276568,
+          "ik_med_ms": 766.7864999999999,
+          "plan_med_ms": 101.19731250000001,
+          "total_wall_med_ms": 1026.6321005
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -6185,16 +6185,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 12298.874040000002,
-        "ik": 11237.025999999998,
-        "plan": 12543.221973
+        "build": 7498.785892000001,
+        "ik": 39387.37,
+        "plan": 5977.850066000002
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -6221,398 +6221,34 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/M2T2",
         "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
         "source_ref": "refs/heads/master",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 184.8129955,
-          "ik_med_ms": 114.0485,
-          "plan_med_ms": 547.3872395000001,
-          "total_wall_med_ms": 942.7301185
+          "build_med_ms": 88.86347900000001,
+          "ik_med_ms": 435.99850000000004,
+          "plan_med_ms": 610.9837515,
+          "total_wall_med_ms": 1226.354495
         },
         "notes": "Exclusive RTX 4090 Track C1 joint pipeline: M2T2 + SIMD VAMP RRT-Connect."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 11,
-          "pct": 22.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 6,
-          "pct": 12.5,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 11,
-            "pct": 21.153846153846153
-          },
-          "strict_cf_success": {
-            "count": 6,
-            "pct": 11.538461538461538
-          },
-          "pure_approach_ok": {
-            "count": 29,
-            "pct": 55.76923076923077
-          },
-          "pure_retrieval_ok": {
-            "count": 13,
-            "pct": 25.0
-          },
-          "app_gt_mesh_col": {
-            "count": 4,
-            "pct": 7.6923076923076925
-          },
-          "ret_gt_mesh_col": {
-            "count": 6,
-            "pct": 11.538461538461538
-          },
-          "official_zxe": {
-            "count": 10,
-            "pct": 19.23076923076923
-          },
-          "grasp_contact_ok": {
-            "count": 24,
-            "pct": 46.15384615384615
-          },
-          "retract_contact_ok": {
-            "count": 24,
-            "pct": 46.15384615384615
-          }
-        },
-        "failure_buckets": {
-          "success": 6,
-          "physical_grasp_slip": 3,
-          "retrieval_plan_fail": 9,
-          "retrieval_collision": 7,
-          "approach_plan_fail": 23,
-          "approach_collision": 4,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 2,
-              "pct": 50.0
-            },
-            "strict_cf": {
-              "count": 2,
-              "pct": 50.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 5,
-              "pct": 62.5
-            },
-            "strict_cf": {
-              "count": 4,
-              "pct": 50.0
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
-              "count": 1,
-              "pct": 4.545454545454546
-            },
-            "strict_cf": {
-              "count": 0,
-              "pct": 0.0
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
-              "count": 3,
-              "pct": 16.666666666666668
-            },
-            "strict_cf": {
-              "count": 0,
-              "pct": 0.0
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 184.8129955,
-          "ik_med_ms": 114.0485,
-          "plan_med_ms": 547.3872395000001,
-          "total_wall_med_ms": 942.7301185
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 9802.610788000002,
-        "ik": 9691.039,
-        "plan": 35715.576482000004
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "m2t2-vamp-rrtc-mesh",
-        "method_name": "M2T2 + VAMP RRT-Connect",
-        "track": "joint_grasp_motion",
-        "mode": "exact-mesh",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "subprocess",
-        "compute_device": "gpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Wentao Yuan",
-          "Adithyavairavan Murali",
-          "Arsalan Mousavian",
-          "Dieter Fox"
-        ],
-        "affiliation": "NVIDIA Research / University of Washington (CoRL 2023, Track B)",
-        "paper_url": "https://proceedings.mlr.press/v229/yuan23a.html",
-        "repo_url": "https://github.com/NVlabs/M2T2",
-        "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
-        "source_ref": "refs/heads/master",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 211.33705750000001,
-          "ik_med_ms": 94.21350000000001,
-          "plan_med_ms": 706.4174445,
-          "total_wall_med_ms": 1089.6263745
-        },
-        "notes": "Exclusive RTX 4090 Track C1 joint pipeline: M2T2 + SIMD VAMP RRT-Connect."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 13,
-          "pct": 26.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 12,
-          "pct": 25.0,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 13,
-            "pct": 25.0
-          },
-          "strict_cf_success": {
-            "count": 12,
-            "pct": 23.076923076923077
-          },
-          "pure_approach_ok": {
-            "count": 30,
-            "pct": 57.69230769230769
-          },
-          "pure_retrieval_ok": {
-            "count": 13,
-            "pct": 25.0
-          },
-          "app_gt_mesh_col": {
-            "count": 3,
-            "pct": 5.769230769230769
-          },
-          "ret_gt_mesh_col": {
-            "count": 1,
-            "pct": 1.9230769230769231
-          },
-          "official_zxe": {
-            "count": 13,
-            "pct": 25.0
-          },
-          "grasp_contact_ok": {
-            "count": 25,
-            "pct": 48.07692307692308
-          },
-          "retract_contact_ok": {
-            "count": 24,
-            "pct": 46.15384615384615
-          }
-        },
-        "failure_buckets": {
-          "success": 12,
-          "physical_grasp_slip": 6,
-          "retrieval_plan_fail": 8,
-          "retrieval_collision": 1,
-          "approach_plan_fail": 22,
-          "approach_collision": 3,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 2,
-              "pct": 50.0
-            },
-            "strict_cf": {
-              "count": 2,
-              "pct": 50.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 6,
-              "pct": 75.0
-            },
-            "strict_cf": {
-              "count": 6,
-              "pct": 75.0
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
-              "count": 4,
-              "pct": 18.181818181818183
-            },
-            "strict_cf": {
-              "count": 3,
-              "pct": 13.636363636363637
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
-              "count": 1,
-              "pct": 5.555555555555555
-            },
-            "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 211.33705750000001,
-          "ik_med_ms": 94.21350000000001,
-          "plan_med_ms": 706.4174445,
-          "total_wall_med_ms": 1089.6263745
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 11431.286603,
-        "ik": 8950.554,
-        "plan": 55675.65927599999
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "m2t2-vamp-rrtc-partial-pc",
-        "method_name": "M2T2 + VAMP RRT-Connect",
-        "track": "joint_grasp_motion",
-        "mode": "partial-pc",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "subprocess",
-        "compute_device": "gpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Wentao Yuan",
-          "Adithyavairavan Murali",
-          "Arsalan Mousavian",
-          "Dieter Fox"
-        ],
-        "affiliation": "NVIDIA Research / University of Washington (CoRL 2023, Track B)",
-        "paper_url": "https://proceedings.mlr.press/v229/yuan23a.html",
-        "repo_url": "https://github.com/NVlabs/M2T2",
-        "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
-        "source_ref": "refs/heads/master",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 205.887436,
-          "ik_med_ms": 98.547,
-          "plan_med_ms": 448.333743,
-          "total_wall_med_ms": 940.1085865
-        },
-        "notes": "Exclusive RTX 4090 Track C1 joint pipeline: M2T2 + SIMD VAMP RRT-Connect."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 16,
-          "pct": 32.0,
+          "count": 14,
+          "pct": 28.0,
           "denominator": 50
         },
         "strict_cf_success": {
@@ -6625,49 +6261,49 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 17,
-            "pct": 32.69230769230769
-          },
-          "strict_cf_success": {
-            "count": 9,
-            "pct": 17.307692307692307
-          },
-          "pure_approach_ok": {
-            "count": 23,
-            "pct": 44.23076923076923
-          },
-          "pure_retrieval_ok": {
-            "count": 21,
-            "pct": 40.38461538461539
-          },
-          "app_gt_mesh_col": {
-            "count": 1,
-            "pct": 1.9230769230769231
-          },
-          "ret_gt_mesh_col": {
-            "count": 8,
-            "pct": 15.384615384615385
-          },
-          "official_zxe": {
             "count": 14,
             "pct": 26.923076923076923
           },
+          "strict_cf_success": {
+            "count": 8,
+            "pct": 15.384615384615385
+          },
+          "pure_approach_ok": {
+            "count": 33,
+            "pct": 63.46153846153846
+          },
+          "pure_retrieval_ok": {
+            "count": 15,
+            "pct": 28.846153846153847
+          },
+          "app_gt_mesh_col": {
+            "count": 3,
+            "pct": 5.769230769230769
+          },
+          "ret_gt_mesh_col": {
+            "count": 5,
+            "pct": 9.615384615384615
+          },
+          "official_zxe": {
+            "count": 12,
+            "pct": 23.076923076923077
+          },
           "grasp_contact_ok": {
-            "count": 19,
-            "pct": 36.53846153846154
+            "count": 27,
+            "pct": 51.92307692307692
           },
           "retract_contact_ok": {
-            "count": 19,
-            "pct": 36.53846153846154
+            "count": 26,
+            "pct": 50.0
           }
         },
         "failure_buckets": {
-          "success": 9,
-          "physical_grasp_slip": 3,
-          "retrieval_plan_fail": 1,
-          "retrieval_collision": 9,
-          "approach_plan_fail": 29,
-          "approach_collision": 1,
+          "success": 8,
+          "physical_grasp_slip": 6,
+          "retrieval_plan_fail": 11,
+          "retrieval_collision": 5,
+          "approach_plan_fail": 19,
+          "approach_collision": 3,
           "start_invalid": 0
         },
         "categories": {
@@ -6696,19 +6332,19 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 5,
-              "pct": 22.727272727272727
-            },
-            "strict_cf": {
               "count": 3,
               "pct": 13.636363636363637
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 9.090909090909092
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 5,
-              "pct": 27.77777777777778
+              "count": 4,
+              "pct": 22.22222222222222
             },
             "strict_cf": {
               "count": 1,
@@ -6717,10 +6353,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 205.887436,
-          "ik_med_ms": 98.547,
-          "plan_med_ms": 448.333743,
-          "total_wall_med_ms": 940.1085865
+          "build_med_ms": 88.86347900000001,
+          "ik_med_ms": 435.99850000000004,
+          "plan_med_ms": 610.9837515,
+          "total_wall_med_ms": 1226.354495
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -6731,16 +6367,380 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 12605.881882000005,
-        "ik": 8756.529999999995,
-        "plan": 29186.126800999995
+        "build": 4800.389697,
+        "ik": 30382.448000000008,
+        "plan": 34505.956568
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "m2t2-vamp-rrtc-mesh",
+        "method_name": "M2T2 + VAMP RRT-Connect",
+        "track": "joint_grasp_motion",
+        "mode": "exact-mesh",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "subprocess",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Wentao Yuan",
+          "Adithyavairavan Murali",
+          "Arsalan Mousavian",
+          "Dieter Fox"
+        ],
+        "affiliation": "NVIDIA Research / University of Washington (CoRL 2023, Track B)",
+        "paper_url": "https://proceedings.mlr.press/v229/yuan23a.html",
+        "repo_url": "https://github.com/NVlabs/M2T2",
+        "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
+        "source_ref": "refs/heads/master",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": false,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 223.7919425,
+          "ik_med_ms": 976.825,
+          "plan_med_ms": 749.049657,
+          "total_wall_med_ms": 1820.880531
+        },
+        "notes": "Exclusive RTX 4090 Track C1 joint pipeline: M2T2 + SIMD VAMP RRT-Connect."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 13,
+          "pct": 26.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 8,
+          "pct": 16.666666666666668,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 14,
+            "pct": 26.923076923076923
+          },
+          "strict_cf_success": {
+            "count": 9,
+            "pct": 17.307692307692307
+          },
+          "pure_approach_ok": {
+            "count": 32,
+            "pct": 61.53846153846154
+          },
+          "pure_retrieval_ok": {
+            "count": 14,
+            "pct": 26.923076923076923
+          },
+          "app_gt_mesh_col": {
+            "count": 3,
+            "pct": 5.769230769230769
+          },
+          "ret_gt_mesh_col": {
+            "count": 3,
+            "pct": 5.769230769230769
+          },
+          "official_zxe": {
+            "count": 12,
+            "pct": 23.076923076923077
+          },
+          "grasp_contact_ok": {
+            "count": 28,
+            "pct": 53.84615384615385
+          },
+          "retract_contact_ok": {
+            "count": 26,
+            "pct": 50.0
+          }
+        },
+        "failure_buckets": {
+          "success": 9,
+          "physical_grasp_slip": 5,
+          "retrieval_plan_fail": 9,
+          "retrieval_collision": 5,
+          "approach_plan_fail": 20,
+          "approach_collision": 4,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 1,
+              "pct": 25.0
+            },
+            "strict_cf": {
+              "count": 1,
+              "pct": 25.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 7,
+              "pct": 87.5
+            },
+            "strict_cf": {
+              "count": 6,
+              "pct": 75.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 3,
+              "pct": 13.636363636363637
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 9.090909090909092
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 3,
+              "pct": 16.666666666666668
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 223.7919425,
+          "ik_med_ms": 976.825,
+          "plan_med_ms": 749.049657,
+          "total_wall_med_ms": 1820.880531
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 12572.525246999998,
+        "ik": 51463.179999999986,
+        "plan": 61711.748665
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "m2t2-vamp-rrtc-partial-pc",
+        "method_name": "M2T2 + VAMP RRT-Connect",
+        "track": "joint_grasp_motion",
+        "mode": "partial-pc",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "subprocess",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Wentao Yuan",
+          "Adithyavairavan Murali",
+          "Arsalan Mousavian",
+          "Dieter Fox"
+        ],
+        "affiliation": "NVIDIA Research / University of Washington (CoRL 2023, Track B)",
+        "paper_url": "https://proceedings.mlr.press/v229/yuan23a.html",
+        "repo_url": "https://github.com/NVlabs/M2T2",
+        "commit_sha": "be2e5f6feae2f961615ab0f7b643f0f98b0c3a50",
+        "source_ref": "refs/heads/master",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 134.7710055,
+          "ik_med_ms": 548.8025,
+          "plan_med_ms": 448.0553995,
+          "total_wall_med_ms": 1326.8174505
+        },
+        "notes": "Exclusive RTX 4090 Track C1 joint pipeline: M2T2 + SIMD VAMP RRT-Connect."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 14,
+          "pct": 28.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 8,
+          "pct": 16.666666666666668,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 15,
+            "pct": 28.846153846153847
+          },
+          "strict_cf_success": {
+            "count": 10,
+            "pct": 19.23076923076923
+          },
+          "pure_approach_ok": {
+            "count": 28,
+            "pct": 53.84615384615385
+          },
+          "pure_retrieval_ok": {
+            "count": 20,
+            "pct": 38.46153846153846
+          },
+          "app_gt_mesh_col": {
+            "count": 4,
+            "pct": 7.6923076923076925
+          },
+          "ret_gt_mesh_col": {
+            "count": 8,
+            "pct": 15.384615384615385
+          },
+          "official_zxe": {
+            "count": 12,
+            "pct": 23.076923076923077
+          },
+          "grasp_contact_ok": {
+            "count": 22,
+            "pct": 42.30769230769231
+          },
+          "retract_contact_ok": {
+            "count": 22,
+            "pct": 42.30769230769231
+          }
+        },
+        "failure_buckets": {
+          "success": 10,
+          "physical_grasp_slip": 3,
+          "retrieval_plan_fail": 6,
+          "retrieval_collision": 5,
+          "approach_plan_fail": 24,
+          "approach_collision": 4,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 2,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 50.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 4,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 37.5
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 6,
+              "pct": 27.272727272727273
+            },
+            "strict_cf": {
+              "count": 5,
+              "pct": 22.727272727272727
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 3,
+              "pct": 16.666666666666668
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 134.7710055,
+          "ik_med_ms": 548.8025,
+          "plan_med_ms": 448.0553995,
+          "total_wall_med_ms": 1326.8174505
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 7669.779290999999,
+        "ik": 28546.847999999994,
+        "plan": 29816.919101999996
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -6775,39 +6775,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/curobo",
         "commit_sha": "457b658dbb773bf0ea2215831a1946285563fd60",
         "source_ref": "refs/heads/curobov2_release",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 138.449095,
+          "build_med_ms": 22.4712605,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 2078.494325,
-          "total_wall_med_ms": 2215.133064
+          "plan_med_ms": 813.815998,
+          "total_wall_med_ms": 841.773412
         },
         "notes": "Exclusive RTX 4090 Track A baseline: NVlabs cuRoboV2-Fast with 1,451-sphere conservative FR3."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 13,
-          "pct": 26.0,
+          "count": 16,
+          "pct": 32.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 9,
-          "pct": 18.75,
+          "count": 12,
+          "pct": 25.0,
           "denominator": 48
         }
       },
@@ -6815,20 +6815,20 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 13,
-            "pct": 25.0
+            "count": 17,
+            "pct": 32.69230769230769
           },
           "strict_cf_success": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 14,
+            "pct": 26.923076923076923
           },
           "pure_approach_ok": {
-            "count": 33,
-            "pct": 63.46153846153846
+            "count": 35,
+            "pct": 67.3076923076923
           },
           "pure_retrieval_ok": {
-            "count": 16,
-            "pct": 30.76923076923077
+            "count": 19,
+            "pct": 36.53846153846154
           },
           "app_gt_mesh_col": {
             "count": 1,
@@ -6839,24 +6839,24 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 7.6923076923076925
           },
           "official_zxe": {
-            "count": 12,
-            "pct": 23.076923076923077
+            "count": 15,
+            "pct": 28.846153846153847
           },
           "grasp_contact_ok": {
-            "count": 29,
-            "pct": 55.76923076923077
+            "count": 31,
+            "pct": 59.61538461538461
           },
           "retract_contact_ok": {
-            "count": 28,
-            "pct": 53.84615384615385
+            "count": 31,
+            "pct": 59.61538461538461
           }
         },
         "failure_buckets": {
-          "success": 9,
-          "physical_grasp_slip": 5,
+          "success": 14,
+          "physical_grasp_slip": 3,
           "retrieval_plan_fail": 13,
-          "retrieval_collision": 5,
-          "approach_plan_fail": 19,
+          "retrieval_collision": 4,
+          "approach_plan_fail": 17,
           "approach_collision": 1,
           "start_invalid": 0
         },
@@ -6886,12 +6886,12 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 7,
-              "pct": 31.818181818181817
+              "count": 11,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 18.181818181818183
+              "count": 9,
+              "pct": 40.90909090909091
             }
           },
           "in_basket": {
@@ -6907,10 +6907,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 138.449095,
+          "build_med_ms": 22.4712605,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 2078.494325,
-          "total_wall_med_ms": 2215.133064
+          "plan_med_ms": 813.815998,
+          "total_wall_med_ms": 841.773412
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -6921,16 +6921,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 6510.357194,
+        "build": 1186.47618,
         "ik": 0.0,
-        "plan": 152111.29562999998
+        "plan": 90435.26052599998
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -6965,27 +6965,27 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/curobo",
         "commit_sha": "457b658dbb773bf0ea2215831a1946285563fd60",
         "source_ref": "refs/heads/curobov2_release",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 164.882412,
+          "build_med_ms": 34.643045,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 2099.0094655000003,
-          "total_wall_med_ms": 2267.8762344999996
+          "plan_med_ms": 810.4330640000001,
+          "total_wall_med_ms": 845.5475349999999
         },
         "notes": "Exclusive RTX 4090 Track A baseline: NVlabs cuRoboV2-Fast with 1,451-sphere conservative FR3."
       },
@@ -6996,8 +6996,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 13,
-          "pct": 27.083333333333332,
+          "count": 16,
+          "pct": 33.333333333333336,
           "denominator": 48
         }
       },
@@ -7009,32 +7009,32 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 34.61538461538461
           },
           "strict_cf_success": {
-            "count": 13,
-            "pct": 25.0
+            "count": 16,
+            "pct": 30.76923076923077
           },
           "pure_approach_ok": {
-            "count": 31,
-            "pct": 59.61538461538461
+            "count": 32,
+            "pct": 61.53846153846154
           },
           "pure_retrieval_ok": {
-            "count": 18,
-            "pct": 34.61538461538461
+            "count": 19,
+            "pct": 36.53846153846154
           },
           "app_gt_mesh_col": {
-            "count": 1,
-            "pct": 1.9230769230769231
+            "count": 0,
+            "pct": 0.0
           },
           "ret_gt_mesh_col": {
-            "count": 2,
-            "pct": 3.8461538461538463
+            "count": 0,
+            "pct": 0.0
           },
           "official_zxe": {
             "count": 16,
             "pct": 30.76923076923077
           },
           "grasp_contact_ok": {
-            "count": 28,
-            "pct": 53.84615384615385
+            "count": 27,
+            "pct": 51.92307692307692
           },
           "retract_contact_ok": {
             "count": 28,
@@ -7042,12 +7042,12 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "failure_buckets": {
-          "success": 13,
-          "physical_grasp_slip": 3,
-          "retrieval_plan_fail": 10,
-          "retrieval_collision": 4,
-          "approach_plan_fail": 21,
-          "approach_collision": 1,
+          "success": 16,
+          "physical_grasp_slip": 4,
+          "retrieval_plan_fail": 9,
+          "retrieval_collision": 3,
+          "approach_plan_fail": 20,
+          "approach_collision": 0,
           "start_invalid": 0
         },
         "categories": {
@@ -7076,31 +7076,31 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 11,
-              "pct": 50.0
+              "count": 10,
+              "pct": 45.45454545454545
             },
             "strict_cf": {
-              "count": 8,
-              "pct": 36.36363636363637
+              "count": 10,
+              "pct": 45.45454545454545
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 3,
-              "pct": 16.666666666666668
+              "count": 4,
+              "pct": 22.22222222222222
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
+              "count": 2,
+              "pct": 11.11111111111111
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 164.882412,
+          "build_med_ms": 34.643045,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 2099.0094655000003,
-          "total_wall_med_ms": 2267.8762344999996
+          "plan_med_ms": 810.4330640000001,
+          "total_wall_med_ms": 845.5475349999999
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -7111,16 +7111,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 8314.010151,
+        "build": 1811.2052210000002,
         "ik": 0.0,
-        "plan": 126033.02111799996
+        "plan": 66570.56397799999
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -7155,39 +7155,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/curobo",
         "commit_sha": "457b658dbb773bf0ea2215831a1946285563fd60",
         "source_ref": "refs/heads/curobov2_release",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 265.929204,
+          "build_med_ms": 123.6508065,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 2293.5406505,
-          "total_wall_med_ms": 2560.0591305
+          "plan_med_ms": 905.151793,
+          "total_wall_med_ms": 1030.9761635
         },
         "notes": "Exclusive RTX 4090 Track A baseline: NVlabs cuRoboV2-Fast with 1,451-sphere conservative FR3."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 19,
-          "pct": 38.0,
+          "count": 14,
+          "pct": 28.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 8,
-          "pct": 16.666666666666668,
+          "count": 7,
+          "pct": 14.583333333333334,
           "denominator": 48
         }
       },
@@ -7195,48 +7195,48 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 19,
-            "pct": 36.53846153846154
+            "count": 14,
+            "pct": 26.923076923076923
           },
           "strict_cf_success": {
-            "count": 8,
-            "pct": 15.384615384615385
+            "count": 7,
+            "pct": 13.461538461538462
           },
           "pure_approach_ok": {
-            "count": 48,
-            "pct": 92.3076923076923
+            "count": 47,
+            "pct": 90.38461538461539
           },
           "pure_retrieval_ok": {
-            "count": 34,
-            "pct": 65.38461538461539
+            "count": 26,
+            "pct": 50.0
           },
           "app_gt_mesh_col": {
             "count": 2,
             "pct": 3.8461538461538463
           },
           "ret_gt_mesh_col": {
-            "count": 21,
-            "pct": 40.38461538461539
+            "count": 15,
+            "pct": 28.846153846153847
           },
           "official_zxe": {
-            "count": 17,
-            "pct": 32.69230769230769
+            "count": 12,
+            "pct": 23.076923076923077
           },
           "grasp_contact_ok": {
-            "count": 39,
-            "pct": 75.0
+            "count": 42,
+            "pct": 80.76923076923077
           },
           "retract_contact_ok": {
-            "count": 38,
-            "pct": 73.07692307692308
+            "count": 41,
+            "pct": 78.84615384615384
           }
         },
         "failure_buckets": {
-          "success": 8,
-          "physical_grasp_slip": 6,
-          "retrieval_plan_fail": 11,
-          "retrieval_collision": 21,
-          "approach_plan_fail": 4,
+          "success": 7,
+          "physical_grasp_slip": 4,
+          "retrieval_plan_fail": 17,
+          "retrieval_collision": 17,
+          "approach_plan_fail": 5,
           "approach_collision": 2,
           "start_invalid": 0
         },
@@ -7244,34 +7244,34 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 3,
-              "pct": 75.0
+              "count": 1,
+              "pct": 25.0
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 50.0
+              "count": 1,
+              "pct": 25.0
             }
           },
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 5,
-              "pct": 62.5
+              "count": 3,
+              "pct": 37.5
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 25.0
+              "count": 1,
+              "pct": 12.5
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 8,
-              "pct": 36.36363636363637
+              "count": 7,
+              "pct": 31.818181818181817
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 18.181818181818183
+              "count": 5,
+              "pct": 22.727272727272727
             }
           },
           "in_basket": {
@@ -7287,10 +7287,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 265.929204,
+          "build_med_ms": 123.6508065,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 2293.5406505,
-          "total_wall_med_ms": 2560.0591305
+          "plan_med_ms": 905.151793,
+          "total_wall_med_ms": 1030.9761635
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -7301,16 +7301,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 14231.540422999995,
+        "build": 7823.1857979999995,
         "ik": 0.0,
-        "plan": 221085.465721
+        "plan": 139194.89686699997
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -7345,39 +7345,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/curobo",
         "commit_sha": "457b658dbb773bf0ea2215831a1946285563fd60",
         "source_ref": "refs/heads/curobov2_release",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 156.7037245,
+          "build_med_ms": 25.014099,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1604.800138,
-          "total_wall_med_ms": 1750.157201
+          "plan_med_ms": 176.24829599999998,
+          "total_wall_med_ms": 199.726778
         },
         "notes": "Exclusive RTX 4090 Track A baseline: NVlabs cuRoboV2-Fast with default 61-sphere FR3."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 21,
-          "pct": 42.0,
+          "count": 22,
+          "pct": 44.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 15,
-          "pct": 31.25,
+          "count": 9,
+          "pct": 18.75,
           "denominator": 48
         }
       },
@@ -7385,36 +7385,36 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 22,
-            "pct": 42.30769230769231
+            "count": 23,
+            "pct": 44.23076923076923
           },
           "strict_cf_success": {
-            "count": 15,
-            "pct": 28.846153846153847
+            "count": 9,
+            "pct": 17.307692307692307
           },
           "pure_approach_ok": {
             "count": 50,
             "pct": 96.15384615384616
           },
           "pure_retrieval_ok": {
-            "count": 28,
-            "pct": 53.84615384615385
+            "count": 26,
+            "pct": 50.0
           },
           "app_gt_mesh_col": {
-            "count": 6,
-            "pct": 11.538461538461538
+            "count": 11,
+            "pct": 21.153846153846153
           },
           "ret_gt_mesh_col": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 11,
+            "pct": 21.153846153846153
           },
           "official_zxe": {
-            "count": 20,
-            "pct": 38.46153846153846
+            "count": 22,
+            "pct": 42.30769230769231
           },
           "grasp_contact_ok": {
-            "count": 40,
-            "pct": 76.92307692307692
+            "count": 38,
+            "pct": 73.07692307692308
           },
           "retract_contact_ok": {
             "count": 38,
@@ -7422,12 +7422,12 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "failure_buckets": {
-          "success": 15,
-          "physical_grasp_slip": 7,
+          "success": 9,
+          "physical_grasp_slip": 9,
           "retrieval_plan_fail": 12,
-          "retrieval_collision": 10,
+          "retrieval_collision": 9,
           "approach_plan_fail": 2,
-          "approach_collision": 6,
+          "approach_collision": 11,
           "start_invalid": 0
         },
         "categories": {
@@ -7438,19 +7438,19 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 50.0
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 50.0
+              "count": 1,
+              "pct": 25.0
             }
           },
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 7,
-              "pct": 87.5
+              "count": 5,
+              "pct": 62.5
             },
             "strict_cf": {
-              "count": 6,
-              "pct": 75.0
+              "count": 4,
+              "pct": 50.0
             }
           },
           "on_shelf": {
@@ -7460,27 +7460,27 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 40.90909090909091
             },
             "strict_cf": {
-              "count": 5,
-              "pct": 22.727272727272727
+              "count": 4,
+              "pct": 18.181818181818183
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 4,
-              "pct": 22.22222222222222
+              "count": 7,
+              "pct": 38.888888888888886
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 11.11111111111111
+              "count": 0,
+              "pct": 0.0
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 156.7037245,
+          "build_med_ms": 25.014099,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1604.800138,
-          "total_wall_med_ms": 1750.157201
+          "plan_med_ms": 176.24829599999998,
+          "total_wall_med_ms": 199.726778
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -7491,16 +7491,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 8374.185909000002,
+        "build": 1438.83743,
         "ik": 0.0,
-        "plan": 117854.04418199998
+        "plan": 15107.565562000005
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -7535,27 +7535,27 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/curobo",
         "commit_sha": "457b658dbb773bf0ea2215831a1946285563fd60",
         "source_ref": "refs/heads/curobov2_release",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 190.477776,
+          "build_med_ms": 42.4987865,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1604.6830694999999,
-          "total_wall_med_ms": 1785.107479
+          "plan_med_ms": 184.94852400000002,
+          "total_wall_med_ms": 233.5450515
         },
         "notes": "Exclusive RTX 4090 Track A baseline: NVlabs cuRoboV2-Fast with default 61-sphere FR3."
       },
@@ -7566,8 +7566,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 15,
-          "pct": 31.25,
+          "count": 13,
+          "pct": 27.083333333333332,
           "denominator": 48
         }
       },
@@ -7579,12 +7579,12 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 44.23076923076923
           },
           "strict_cf_success": {
-            "count": 17,
-            "pct": 32.69230769230769
+            "count": 14,
+            "pct": 26.923076923076923
           },
           "pure_approach_ok": {
-            "count": 49,
-            "pct": 94.23076923076923
+            "count": 50,
+            "pct": 96.15384615384616
           },
           "pure_retrieval_ok": {
             "count": 26,
@@ -7595,28 +7595,28 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 17.307692307692307
           },
           "ret_gt_mesh_col": {
-            "count": 6,
-            "pct": 11.538461538461538
+            "count": 7,
+            "pct": 13.461538461538462
           },
           "official_zxe": {
-            "count": 22,
-            "pct": 42.30769230769231
+            "count": 21,
+            "pct": 40.38461538461539
           },
           "grasp_contact_ok": {
-            "count": 42,
-            "pct": 80.76923076923077
-          },
-          "retract_contact_ok": {
             "count": 41,
             "pct": 78.84615384615384
+          },
+          "retract_contact_ok": {
+            "count": 40,
+            "pct": 76.92307692307692
           }
         },
         "failure_buckets": {
-          "success": 17,
+          "success": 14,
           "physical_grasp_slip": 7,
           "retrieval_plan_fail": 12,
-          "retrieval_collision": 4,
-          "approach_plan_fail": 3,
+          "retrieval_collision": 8,
+          "approach_plan_fail": 2,
           "approach_collision": 9,
           "start_invalid": 0
         },
@@ -7635,19 +7635,19 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 6,
-              "pct": 75.0
+              "count": 5,
+              "pct": 62.5
             },
             "strict_cf": {
-              "count": 6,
-              "pct": 75.0
+              "count": 5,
+              "pct": 62.5
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 8,
-              "pct": 36.36363636363637
+              "count": 10,
+              "pct": 45.45454545454545
             },
             "strict_cf": {
               "count": 7,
@@ -7657,20 +7657,20 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 7,
-              "pct": 38.888888888888886
+              "count": 6,
+              "pct": 33.333333333333336
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 11.11111111111111
+              "count": 0,
+              "pct": 0.0
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 190.477776,
+          "build_med_ms": 42.4987865,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1604.6830694999999,
-          "total_wall_med_ms": 1785.107479
+          "plan_med_ms": 184.94852400000002,
+          "total_wall_med_ms": 233.5450515
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -7681,16 +7681,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 10240.010659000003,
+        "build": 2388.7689619999996,
         "ik": 0.0,
-        "plan": 93552.63495900003
+        "plan": 11215.306020999999
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -7725,39 +7725,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/curobo",
         "commit_sha": "457b658dbb773bf0ea2215831a1946285563fd60",
         "source_ref": "refs/heads/curobov2_release",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 271.2757375,
+          "build_med_ms": 86.925689,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1615.555707,
-          "total_wall_med_ms": 1893.567538
+          "plan_med_ms": 153.720759,
+          "total_wall_med_ms": 258.9156795
         },
         "notes": "Exclusive RTX 4090 Track A baseline: NVlabs cuRoboV2-Fast with default 61-sphere FR3."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 17,
-          "pct": 34.0,
+          "count": 21,
+          "pct": 42.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 8,
-          "pct": 16.666666666666668,
+          "count": 12,
+          "pct": 25.0,
           "denominator": 48
         }
       },
@@ -7765,12 +7765,12 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 18,
-            "pct": 34.61538461538461
+            "count": 21,
+            "pct": 40.38461538461539
           },
           "strict_cf_success": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 12,
+            "pct": 23.076923076923077
           },
           "pure_approach_ok": {
             "count": 52,
@@ -7781,45 +7781,45 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 76.92307692307692
           },
           "app_gt_mesh_col": {
-            "count": 12,
-            "pct": 23.076923076923077
+            "count": 8,
+            "pct": 15.384615384615385
           },
           "ret_gt_mesh_col": {
-            "count": 27,
-            "pct": 51.92307692307692
+            "count": 23,
+            "pct": 44.23076923076923
           },
           "official_zxe": {
-            "count": 18,
-            "pct": 34.61538461538461
+            "count": 21,
+            "pct": 40.38461538461539
           },
           "grasp_contact_ok": {
-            "count": 42,
-            "pct": 80.76923076923077
+            "count": 41,
+            "pct": 78.84615384615384
           },
           "retract_contact_ok": {
-            "count": 42,
-            "pct": 80.76923076923077
+            "count": 40,
+            "pct": 76.92307692307692
           }
         },
         "failure_buckets": {
-          "success": 9,
-          "physical_grasp_slip": 3,
-          "retrieval_plan_fail": 9,
+          "success": 12,
+          "physical_grasp_slip": 7,
+          "retrieval_plan_fail": 6,
           "retrieval_collision": 19,
           "approach_plan_fail": 0,
-          "approach_collision": 12,
+          "approach_collision": 8,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 2,
-              "pct": 50.0
+              "count": 4,
+              "pct": 100.0
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 50.0
+              "count": 3,
+              "pct": 75.0
             }
           },
           "in_drawer": {
@@ -7836,19 +7836,19 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 7,
-              "pct": 31.818181818181817
+              "count": 10,
+              "pct": 45.45454545454545
             },
             "strict_cf": {
-              "count": 5,
-              "pct": 22.727272727272727
+              "count": 7,
+              "pct": 31.818181818181817
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 5,
-              "pct": 27.77777777777778
+              "count": 3,
+              "pct": 16.666666666666668
             },
             "strict_cf": {
               "count": 1,
@@ -7857,10 +7857,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 271.2757375,
+          "build_med_ms": 86.925689,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 1615.555707,
-          "total_wall_med_ms": 1893.567538
+          "plan_med_ms": 153.720759,
+          "total_wall_med_ms": 258.9156795
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -7871,16 +7871,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 15083.381877,
+        "build": 5139.752624000002,
         "ik": 0.0,
-        "plan": 109725.707335
+        "plan": 13274.777885999998
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -7909,27 +7909,27 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/motion-policy-networks",
         "commit_sha": "42ff07bb95bd75f7c7752bf4300eb53698ae099d",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 26.6784825,
+          "build_med_ms": 9.843944,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 3096.2943914999996,
-          "total_wall_med_ms": 3121.9311115
+          "plan_med_ms": 2288.819203,
+          "total_wall_med_ms": 2299.9293105
         },
         "notes": "Exclusive RTX 4090 Track A neural motion planner: M\u03c0Nets (CoRL 2022) with 128-pt EE goal cloud."
       },
@@ -7957,16 +7957,16 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 0.0
           },
           "pure_approach_ok": {
-            "count": 2,
-            "pct": 3.8461538461538463
+            "count": 9,
+            "pct": 17.307692307692307
           },
           "pure_retrieval_ok": {
             "count": 0,
             "pct": 0.0
           },
           "app_gt_mesh_col": {
-            "count": 2,
-            "pct": 3.8461538461538463
+            "count": 4,
+            "pct": 7.6923076923076925
           },
           "ret_gt_mesh_col": {
             "count": 0,
@@ -7977,21 +7977,21 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 0.0
           },
           "grasp_contact_ok": {
-            "count": 1,
-            "pct": 1.9230769230769231
+            "count": 6,
+            "pct": 11.538461538461538
           },
           "retract_contact_ok": {
-            "count": 1,
-            "pct": 1.9230769230769231
+            "count": 5,
+            "pct": 9.615384615384615
           }
         },
         "failure_buckets": {
           "success": 0,
-          "physical_grasp_slip": 0,
-          "retrieval_plan_fail": 0,
+          "physical_grasp_slip": 1,
+          "retrieval_plan_fail": 4,
           "retrieval_collision": 0,
-          "approach_plan_fail": 50,
-          "approach_collision": 2,
+          "approach_plan_fail": 43,
+          "approach_collision": 4,
           "start_invalid": 0
         },
         "categories": {
@@ -8041,10 +8041,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 26.6784825,
+          "build_med_ms": 9.843944,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 3096.2943914999996,
-          "total_wall_med_ms": 3121.9311115
+          "plan_med_ms": 2288.819203,
+          "total_wall_med_ms": 2299.9293105
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -8055,16 +8055,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 1623.507394,
+        "build": 645.212764,
         "ik": 0.0,
-        "plan": 169143.62883100004
+        "plan": 127315.55729699998
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -8093,27 +8093,27 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/motion-policy-networks",
         "commit_sha": "42ff07bb95bd75f7c7752bf4300eb53698ae099d",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 111.775318,
+          "build_med_ms": 33.695558500000004,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 3053.342129,
-          "total_wall_med_ms": 3160.6388925
+          "plan_med_ms": 2257.7084585000002,
+          "total_wall_med_ms": 2305.8368760000003
         },
         "notes": "Exclusive RTX 4090 Track A neural motion planner: M\u03c0Nets (CoRL 2022) with 128-pt EE goal cloud."
       },
@@ -8141,16 +8141,16 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 0.0
           },
           "pure_approach_ok": {
-            "count": 2,
-            "pct": 3.8461538461538463
+            "count": 9,
+            "pct": 17.307692307692307
           },
           "pure_retrieval_ok": {
             "count": 0,
             "pct": 0.0
           },
           "app_gt_mesh_col": {
-            "count": 2,
-            "pct": 3.8461538461538463
+            "count": 3,
+            "pct": 5.769230769230769
           },
           "ret_gt_mesh_col": {
             "count": 0,
@@ -8161,21 +8161,21 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 0.0
           },
           "grasp_contact_ok": {
-            "count": 1,
-            "pct": 1.9230769230769231
+            "count": 6,
+            "pct": 11.538461538461538
           },
           "retract_contact_ok": {
-            "count": 1,
-            "pct": 1.9230769230769231
+            "count": 5,
+            "pct": 9.615384615384615
           }
         },
         "failure_buckets": {
           "success": 0,
-          "physical_grasp_slip": 0,
-          "retrieval_plan_fail": 0,
+          "physical_grasp_slip": 2,
+          "retrieval_plan_fail": 4,
           "retrieval_collision": 0,
-          "approach_plan_fail": 50,
-          "approach_collision": 2,
+          "approach_plan_fail": 43,
+          "approach_collision": 3,
           "start_invalid": 0
         },
         "categories": {
@@ -8225,10 +8225,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 111.775318,
+          "build_med_ms": 33.695558500000004,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 3053.342129,
-          "total_wall_med_ms": 3160.6388925
+          "plan_med_ms": 2257.7084585000002,
+          "total_wall_med_ms": 2305.8368760000003
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -8239,16 +8239,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 6556.303318999999,
+        "build": 2777.1467309999994,
         "ik": 0.0,
-        "plan": 167433.26746400003
+        "plan": 127534.520955
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -8277,27 +8277,27 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/NVlabs/motion-policy-networks",
         "commit_sha": "42ff07bb95bd75f7c7752bf4300eb53698ae099d",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 137.5537985,
+          "build_med_ms": 80.2390635,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 3166.287246,
-          "total_wall_med_ms": 3291.6507149999998
+          "plan_med_ms": 2289.6700170000004,
+          "total_wall_med_ms": 2367.0581035
         },
         "notes": "Exclusive RTX 4090 Track A neural motion planner: M\u03c0Nets (CoRL 2022) with 128-pt EE goal cloud."
       },
@@ -8325,16 +8325,16 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 0.0
           },
           "pure_approach_ok": {
-            "count": 0,
-            "pct": 0.0
+            "count": 10,
+            "pct": 19.23076923076923
           },
           "pure_retrieval_ok": {
             "count": 0,
             "pct": 0.0
           },
           "app_gt_mesh_col": {
-            "count": 0,
-            "pct": 0.0
+            "count": 4,
+            "pct": 7.6923076923076925
           },
           "ret_gt_mesh_col": {
             "count": 0,
@@ -8345,21 +8345,21 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 0.0
           },
           "grasp_contact_ok": {
-            "count": 0,
-            "pct": 0.0
+            "count": 7,
+            "pct": 13.461538461538462
           },
           "retract_contact_ok": {
-            "count": 0,
-            "pct": 0.0
+            "count": 6,
+            "pct": 11.538461538461538
           }
         },
         "failure_buckets": {
           "success": 0,
-          "physical_grasp_slip": 0,
-          "retrieval_plan_fail": 0,
+          "physical_grasp_slip": 2,
+          "retrieval_plan_fail": 4,
           "retrieval_collision": 0,
-          "approach_plan_fail": 52,
-          "approach_collision": 0,
+          "approach_plan_fail": 42,
+          "approach_collision": 4,
           "start_invalid": 0
         },
         "categories": {
@@ -8409,10 +8409,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 137.5537985,
+          "build_med_ms": 80.2390635,
           "ik_med_ms": 0.0,
-          "plan_med_ms": 3166.287246,
-          "total_wall_med_ms": 3291.6507149999998
+          "plan_med_ms": 2289.6700170000004,
+          "total_wall_med_ms": 2367.0581035
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -8423,16 +8423,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 8460.655949,
+        "build": 4454.216217999999,
         "ik": 0.0,
-        "plan": 168245.31507300003
+        "plan": 131013.97573499996
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -8461,1302 +8461,29 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/mihdalal/neuralmotionplanner",
         "commit_sha": "5b1e7095c8031b4f011806ac2a58bbe80a2292e6",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 43.6238535,
-          "ik_med_ms": 662.2771775,
-          "plan_med_ms": 6670.2773685,
-          "total_wall_med_ms": 7372.4402705
+          "build_med_ms": 18.627839,
+          "ik_med_ms": 378.136098,
+          "plan_med_ms": 1509.6350425,
+          "total_wall_med_ms": 1971.6563455
         },
         "notes": "Exclusive RTX 4090 Track A neural motion planner: Neural MP (IROS 2025) with TTO + in-hand retrieval."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 6,
-          "pct": 12.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 3,
-          "pct": 6.25,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 7,
-            "pct": 13.461538461538462
-          },
-          "strict_cf_success": {
-            "count": 4,
-            "pct": 7.6923076923076925
-          },
-          "pure_approach_ok": {
-            "count": 43,
-            "pct": 82.6923076923077
-          },
-          "pure_retrieval_ok": {
-            "count": 38,
-            "pct": 73.07692307692308
-          },
-          "app_gt_mesh_col": {
-            "count": 32,
-            "pct": 61.53846153846154
-          },
-          "ret_gt_mesh_col": {
-            "count": 31,
-            "pct": 59.61538461538461
-          },
-          "official_zxe": {
-            "count": 7,
-            "pct": 13.461538461538462
-          },
-          "grasp_contact_ok": {
-            "count": 20,
-            "pct": 38.46153846153846
-          },
-          "retract_contact_ok": {
-            "count": 19,
-            "pct": 36.53846153846154
-          }
-        },
-        "failure_buckets": {
-          "success": 4,
-          "physical_grasp_slip": 0,
-          "retrieval_plan_fail": 1,
-          "retrieval_collision": 5,
-          "approach_plan_fail": 9,
-          "approach_collision": 33,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 0,
-              "pct": 0.0
-            },
-            "strict_cf": {
-              "count": 0,
-              "pct": 0.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 1,
-              "pct": 12.5
-            },
-            "strict_cf": {
-              "count": 0,
-              "pct": 0.0
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
-              "count": 6,
-              "pct": 27.272727272727273
-            },
-            "strict_cf": {
-              "count": 4,
-              "pct": 18.181818181818183
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
-              "count": 0,
-              "pct": 0.0
-            },
-            "strict_cf": {
-              "count": 0,
-              "pct": 0.0
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 43.6238535,
-          "ik_med_ms": 662.2771775,
-          "plan_med_ms": 6670.2773685,
-          "total_wall_med_ms": 7372.4402705
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 2423.330861,
-        "ik": 34785.57723600001,
-        "plan": 347708.22600200004
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "neural-mp-mesh",
-        "method_name": "Neural MP (TTO + In-Hand)",
-        "track": "motion_planning",
-        "mode": "exact-mesh",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "in_process",
-        "compute_device": "gpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Murtaza Dalal",
-          "Jiahui Yang",
-          "Russell Mendonca",
-          "Youssef Khaky",
-          "Ruslan Salakhutdinov",
-          "Deepak Pathak"
-        ],
-        "affiliation": "Carnegie Mellon University (IROS 2025, evaluated via fetchbench-protocol v2.0)",
-        "paper_url": "https://doi.org/10.1109/IROS60139.2025.11246908",
-        "repo_url": "https://github.com/mihdalal/neuralmotionplanner",
-        "commit_sha": "5b1e7095c8031b4f011806ac2a58bbe80a2292e6",
-        "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 163.88708350000002,
-          "ik_med_ms": 636.9257210000001,
-          "plan_med_ms": 5968.272667499999,
-          "total_wall_med_ms": 7175.858344
-        },
-        "notes": "Exclusive RTX 4090 Track A neural motion planner: Neural MP (IROS 2025) with TTO + in-hand retrieval."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 3,
-          "pct": 6.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 1,
-          "pct": 2.0833333333333335,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 3,
-            "pct": 5.769230769230769
-          },
-          "strict_cf_success": {
-            "count": 1,
-            "pct": 1.9230769230769231
-          },
-          "pure_approach_ok": {
-            "count": 41,
-            "pct": 78.84615384615384
-          },
-          "pure_retrieval_ok": {
-            "count": 35,
-            "pct": 67.3076923076923
-          },
-          "app_gt_mesh_col": {
-            "count": 31,
-            "pct": 59.61538461538461
-          },
-          "ret_gt_mesh_col": {
-            "count": 33,
-            "pct": 63.46153846153846
-          },
-          "official_zxe": {
-            "count": 3,
-            "pct": 5.769230769230769
-          },
-          "grasp_contact_ok": {
-            "count": 16,
-            "pct": 30.76923076923077
-          },
-          "retract_contact_ok": {
-            "count": 15,
-            "pct": 28.846153846153847
-          }
-        },
-        "failure_buckets": {
-          "success": 1,
-          "physical_grasp_slip": 0,
-          "retrieval_plan_fail": 1,
-          "retrieval_collision": 7,
-          "approach_plan_fail": 11,
-          "approach_collision": 32,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 0,
-              "pct": 0.0
-            },
-            "strict_cf": {
-              "count": 0,
-              "pct": 0.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 1,
-              "pct": 12.5
-            },
-            "strict_cf": {
-              "count": 0,
-              "pct": 0.0
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
-              "count": 2,
-              "pct": 9.090909090909092
-            },
-            "strict_cf": {
-              "count": 1,
-              "pct": 4.545454545454546
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
-              "count": 0,
-              "pct": 0.0
-            },
-            "strict_cf": {
-              "count": 0,
-              "pct": 0.0
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 163.88708350000002,
-          "ik_med_ms": 636.9257210000001,
-          "plan_med_ms": 5968.272667499999,
-          "total_wall_med_ms": 7175.858344
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 9628.015320999999,
-        "ik": 34597.51322999999,
-        "plan": 334704.8370119999
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "neural-mp-partial-pc",
-        "method_name": "Neural MP (TTO + In-Hand)",
-        "track": "motion_planning",
-        "mode": "partial-pc",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "in_process",
-        "compute_device": "gpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Murtaza Dalal",
-          "Jiahui Yang",
-          "Russell Mendonca",
-          "Youssef Khaky",
-          "Ruslan Salakhutdinov",
-          "Deepak Pathak"
-        ],
-        "affiliation": "Carnegie Mellon University (IROS 2025, evaluated via fetchbench-protocol v2.0)",
-        "paper_url": "https://doi.org/10.1109/IROS60139.2025.11246908",
-        "repo_url": "https://github.com/mihdalal/neuralmotionplanner",
-        "commit_sha": "5b1e7095c8031b4f011806ac2a58bbe80a2292e6",
-        "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 135.171686,
-          "ik_med_ms": 676.4613850000001,
-          "plan_med_ms": 6631.573256,
-          "total_wall_med_ms": 7540.4187425
-        },
-        "notes": "Exclusive RTX 4090 Track A neural motion planner: Neural MP (IROS 2025) with TTO + in-hand retrieval."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 8,
-          "pct": 16.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 0,
-          "pct": 0.0,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 9,
-            "pct": 17.307692307692307
-          },
-          "strict_cf_success": {
-            "count": 1,
-            "pct": 1.9230769230769231
-          },
-          "pure_approach_ok": {
-            "count": 36,
-            "pct": 69.23076923076923
-          },
-          "pure_retrieval_ok": {
-            "count": 33,
-            "pct": 63.46153846153846
-          },
-          "app_gt_mesh_col": {
-            "count": 20,
-            "pct": 38.46153846153846
-          },
-          "ret_gt_mesh_col": {
-            "count": 31,
-            "pct": 59.61538461538461
-          },
-          "official_zxe": {
-            "count": 8,
-            "pct": 15.384615384615385
-          },
-          "grasp_contact_ok": {
-            "count": 20,
-            "pct": 38.46153846153846
-          },
-          "retract_contact_ok": {
-            "count": 19,
-            "pct": 36.53846153846154
-          }
-        },
-        "failure_buckets": {
-          "success": 1,
-          "physical_grasp_slip": 0,
-          "retrieval_plan_fail": 1,
-          "retrieval_collision": 13,
-          "approach_plan_fail": 16,
-          "approach_collision": 21,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 1,
-              "pct": 25.0
-            },
-            "strict_cf": {
-              "count": 0,
-              "pct": 0.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 2,
-              "pct": 25.0
-            },
-            "strict_cf": {
-              "count": 0,
-              "pct": 0.0
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
-              "count": 4,
-              "pct": 18.181818181818183
-            },
-            "strict_cf": {
-              "count": 1,
-              "pct": 4.545454545454546
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
-              "count": 2,
-              "pct": 11.11111111111111
-            },
-            "strict_cf": {
-              "count": 0,
-              "pct": 0.0
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 135.171686,
-          "ik_med_ms": 676.4613850000001,
-          "plan_med_ms": 6631.573256,
-          "total_wall_med_ms": 7540.4187425
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 8423.114615,
-        "ik": 34991.293836,
-        "plan": 320300.01479600003
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "ompl-bitstar-full-pc",
-        "method_name": "OMPL BIT*",
-        "track": "motion_planning",
-        "mode": "full-pc",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "in_process",
-        "compute_device": "cpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Jonathan D. Gammell",
-          "Timothy D. Barfoot",
-          "Siddhartha S. Srinivasa"
-        ],
-        "affiliation": "University of Oxford / UTIAS / UW (evaluated via fetchbench-protocol v2.0)",
-        "paper_url": "https://doi.org/10.1177/0278364919890396",
-        "repo_url": "https://github.com/ompl/ompl",
-        "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
-        "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 147.265841,
-          "ik_med_ms": 1452.62,
-          "plan_med_ms": 1579.52566,
-          "total_wall_med_ms": 3289.6257855
-        },
-        "notes": "Exclusive RTX 4090 Track A baseline: C++ OMPL BIT* asymptotically optimal planner."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 16,
-          "pct": 32.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 9,
-          "pct": 18.75,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 17,
-            "pct": 32.69230769230769
-          },
-          "strict_cf_success": {
-            "count": 10,
-            "pct": 19.23076923076923
-          },
-          "pure_approach_ok": {
-            "count": 42,
-            "pct": 80.76923076923077
-          },
-          "pure_retrieval_ok": {
-            "count": 18,
-            "pct": 34.61538461538461
-          },
-          "app_gt_mesh_col": {
-            "count": 6,
-            "pct": 11.538461538461538
-          },
-          "ret_gt_mesh_col": {
-            "count": 6,
-            "pct": 11.538461538461538
-          },
-          "official_zxe": {
-            "count": 15,
-            "pct": 28.846153846153847
-          },
-          "grasp_contact_ok": {
-            "count": 37,
-            "pct": 71.15384615384616
-          },
-          "retract_contact_ok": {
-            "count": 37,
-            "pct": 71.15384615384616
-          }
-        },
-        "failure_buckets": {
-          "success": 10,
-          "physical_grasp_slip": 4,
-          "retrieval_plan_fail": 16,
-          "retrieval_collision": 6,
-          "approach_plan_fail": 10,
-          "approach_collision": 6,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 2,
-              "pct": 50.0
-            },
-            "strict_cf": {
-              "count": 2,
-              "pct": 50.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 5,
-              "pct": 62.5
-            },
-            "strict_cf": {
-              "count": 3,
-              "pct": 37.5
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
-              "count": 7,
-              "pct": 31.818181818181817
-            },
-            "strict_cf": {
-              "count": 4,
-              "pct": 18.181818181818183
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
-              "count": 3,
-              "pct": 16.666666666666668
-            },
-            "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 147.265841,
-          "ik_med_ms": 1452.62,
-          "plan_med_ms": 1579.52566,
-          "total_wall_med_ms": 3289.6257855
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 11989.315879000003,
-        "ik": 76610.942,
-        "plan": 98826.089954
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "ompl-bitstar-mesh",
-        "method_name": "OMPL BIT*",
-        "track": "motion_planning",
-        "mode": "exact-mesh",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "in_process",
-        "compute_device": "cpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Jonathan D. Gammell",
-          "Timothy D. Barfoot",
-          "Siddhartha S. Srinivasa"
-        ],
-        "affiliation": "University of Oxford / UTIAS / UW (evaluated via fetchbench-protocol v2.0)",
-        "paper_url": "https://doi.org/10.1177/0278364919890396",
-        "repo_url": "https://github.com/ompl/ompl",
-        "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
-        "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 401.2953785,
-          "ik_med_ms": 1493.6305,
-          "plan_med_ms": 1029.7754285,
-          "total_wall_med_ms": 3173.2633290000003
-        },
-        "notes": "Exclusive RTX 4090 Track A baseline: C++ OMPL BIT* asymptotically optimal planner."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 24,
-          "pct": 48.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 21,
-          "pct": 43.75,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 24,
-            "pct": 46.15384615384615
-          },
-          "strict_cf_success": {
-            "count": 22,
-            "pct": 42.30769230769231
-          },
-          "pure_approach_ok": {
-            "count": 43,
-            "pct": 82.6923076923077
-          },
-          "pure_retrieval_ok": {
-            "count": 26,
-            "pct": 50.0
-          },
-          "app_gt_mesh_col": {
-            "count": 0,
-            "pct": 0.0
-          },
-          "ret_gt_mesh_col": {
-            "count": 1,
-            "pct": 1.9230769230769231
-          },
-          "official_zxe": {
-            "count": 22,
-            "pct": 42.30769230769231
-          },
-          "grasp_contact_ok": {
-            "count": 37,
-            "pct": 71.15384615384616
-          },
-          "retract_contact_ok": {
-            "count": 38,
-            "pct": 73.07692307692308
-          }
-        },
-        "failure_buckets": {
-          "success": 22,
-          "physical_grasp_slip": 6,
-          "retrieval_plan_fail": 12,
-          "retrieval_collision": 3,
-          "approach_plan_fail": 9,
-          "approach_collision": 0,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 3,
-              "pct": 75.0
-            },
-            "strict_cf": {
-              "count": 3,
-              "pct": 75.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 6,
-              "pct": 75.0
-            },
-            "strict_cf": {
-              "count": 6,
-              "pct": 75.0
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
-              "count": 11,
-              "pct": 50.0
-            },
-            "strict_cf": {
-              "count": 11,
-              "pct": 50.0
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
-              "count": 4,
-              "pct": 22.22222222222222
-            },
-            "strict_cf": {
-              "count": 2,
-              "pct": 11.11111111111111
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 401.2953785,
-          "ik_med_ms": 1493.6305,
-          "plan_med_ms": 1029.7754285,
-          "total_wall_med_ms": 3173.2633290000003
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 28756.670929999993,
-        "ik": 76863.178,
-        "plan": 60306.645078000016
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "ompl-bitstar-partial-pc",
-        "method_name": "OMPL BIT*",
-        "track": "motion_planning",
-        "mode": "partial-pc",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "in_process",
-        "compute_device": "cpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Jonathan D. Gammell",
-          "Timothy D. Barfoot",
-          "Siddhartha S. Srinivasa"
-        ],
-        "affiliation": "University of Oxford / UTIAS / UW (evaluated via fetchbench-protocol v2.0)",
-        "paper_url": "https://doi.org/10.1177/0278364919890396",
-        "repo_url": "https://github.com/ompl/ompl",
-        "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
-        "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 241.860788,
-          "ik_med_ms": 1419.0725,
-          "plan_med_ms": 1157.810211,
-          "total_wall_med_ms": 2974.919487
-        },
-        "notes": "Exclusive RTX 4090 Track A baseline: C++ OMPL BIT* asymptotically optimal planner."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 22,
-          "pct": 44.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 11,
-          "pct": 22.916666666666668,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 23,
-            "pct": 44.23076923076923
-          },
-          "strict_cf_success": {
-            "count": 12,
-            "pct": 23.076923076923077
-          },
-          "pure_approach_ok": {
-            "count": 44,
-            "pct": 84.61538461538461
-          },
-          "pure_retrieval_ok": {
-            "count": 25,
-            "pct": 48.07692307692308
-          },
-          "app_gt_mesh_col": {
-            "count": 4,
-            "pct": 7.6923076923076925
-          },
-          "ret_gt_mesh_col": {
-            "count": 12,
-            "pct": 23.076923076923077
-          },
-          "official_zxe": {
-            "count": 20,
-            "pct": 38.46153846153846
-          },
-          "grasp_contact_ok": {
-            "count": 37,
-            "pct": 71.15384615384616
-          },
-          "retract_contact_ok": {
-            "count": 37,
-            "pct": 71.15384615384616
-          }
-        },
-        "failure_buckets": {
-          "success": 12,
-          "physical_grasp_slip": 4,
-          "retrieval_plan_fail": 13,
-          "retrieval_collision": 11,
-          "approach_plan_fail": 8,
-          "approach_collision": 4,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 4,
-              "pct": 100.0
-            },
-            "strict_cf": {
-              "count": 3,
-              "pct": 75.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 5,
-              "pct": 62.5
-            },
-            "strict_cf": {
-              "count": 2,
-              "pct": 25.0
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
-              "count": 9,
-              "pct": 40.90909090909091
-            },
-            "strict_cf": {
-              "count": 6,
-              "pct": 27.272727272727273
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
-              "count": 5,
-              "pct": 27.77777777777778
-            },
-            "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 241.860788,
-          "ik_med_ms": 1419.0725,
-          "plan_med_ms": 1157.810211,
-          "total_wall_med_ms": 2974.919487
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 19113.964263000005,
-        "ik": 75885.028,
-        "plan": 84615.97469900001
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "ompl-rrtconnect-full-pc",
-        "method_name": "OMPL RRT-Connect",
-        "track": "motion_planning",
-        "mode": "full-pc",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "in_process",
-        "compute_device": "cpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Ioan A. Sucan",
-          "Mark Moll",
-          "Lydia E. Kavraki"
-        ],
-        "affiliation": "Rice University (evaluated via fetchbench-protocol v2.0)",
-        "paper_url": "https://doi.org/10.1109/MRA.2012.2205651",
-        "repo_url": "https://github.com/ompl/ompl",
-        "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
-        "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 138.21218,
-          "ik_med_ms": 1446.8964999999998,
-          "plan_med_ms": 997.4773865,
-          "total_wall_med_ms": 2667.026691
-        },
-        "notes": "Exclusive RTX 4090 Track A baseline: C++ OMPL RRT-Connect + FCL/5mm voxel."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 28,
-          "pct": 56.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 12,
-          "pct": 25.0,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 29,
-            "pct": 55.76923076923077
-          },
-          "strict_cf_success": {
-            "count": 13,
-            "pct": 25.0
-          },
-          "pure_approach_ok": {
-            "count": 48,
-            "pct": 92.3076923076923
-          },
-          "pure_retrieval_ok": {
-            "count": 31,
-            "pct": 59.61538461538461
-          },
-          "app_gt_mesh_col": {
-            "count": 11,
-            "pct": 21.153846153846153
-          },
-          "ret_gt_mesh_col": {
-            "count": 15,
-            "pct": 28.846153846153847
-          },
-          "official_zxe": {
-            "count": 28,
-            "pct": 53.84615384615385
-          },
-          "grasp_contact_ok": {
-            "count": 38,
-            "pct": 73.07692307692308
-          },
-          "retract_contact_ok": {
-            "count": 38,
-            "pct": 73.07692307692308
-          }
-        },
-        "failure_buckets": {
-          "success": 13,
-          "physical_grasp_slip": 6,
-          "retrieval_plan_fail": 7,
-          "retrieval_collision": 11,
-          "approach_plan_fail": 4,
-          "approach_collision": 11,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 2,
-              "pct": 50.0
-            },
-            "strict_cf": {
-              "count": 2,
-              "pct": 50.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 6,
-              "pct": 75.0
-            },
-            "strict_cf": {
-              "count": 2,
-              "pct": 25.0
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
-              "count": 13,
-              "pct": 59.09090909090909
-            },
-            "strict_cf": {
-              "count": 7,
-              "pct": 31.818181818181817
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
-              "count": 8,
-              "pct": 44.44444444444444
-            },
-            "strict_cf": {
-              "count": 2,
-              "pct": 11.11111111111111
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 138.21218,
-          "ik_med_ms": 1446.8964999999998,
-          "plan_med_ms": 997.4773865,
-          "total_wall_med_ms": 2667.026691
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 8401.041541,
-        "ik": 75729.93899999998,
-        "plan": 116963.3923
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "ompl-rrtconnect-mesh",
-        "method_name": "OMPL RRT-Connect",
-        "track": "motion_planning",
-        "mode": "exact-mesh",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "in_process",
-        "compute_device": "cpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Ioan A. Sucan",
-          "Mark Moll",
-          "Lydia E. Kavraki"
-        ],
-        "affiliation": "Rice University (evaluated via fetchbench-protocol v2.0)",
-        "paper_url": "https://doi.org/10.1109/MRA.2012.2205651",
-        "repo_url": "https://github.com/ompl/ompl",
-        "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
-        "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 402.275716,
-          "ik_med_ms": 1429.5349999999999,
-          "plan_med_ms": 88.10150300000001,
-          "total_wall_med_ms": 2174.9667225000003
-        },
-        "notes": "Exclusive RTX 4090 Track A baseline: C++ OMPL RRT-Connect + FCL/5mm voxel."
       },
       "adjusted_scores": {
         "official_success": {
@@ -9765,8 +8492,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 25,
-          "pct": 52.083333333333336,
+          "count": 15,
+          "pct": 31.25,
           "denominator": 48
         }
       },
@@ -9778,45 +8505,45 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 67.3076923076923
           },
           "strict_cf_success": {
-            "count": 27,
-            "pct": 51.92307692307692
+            "count": 17,
+            "pct": 32.69230769230769
           },
           "pure_approach_ok": {
-            "count": 46,
-            "pct": 88.46153846153847
+            "count": 52,
+            "pct": 100.0
           },
           "pure_retrieval_ok": {
-            "count": 37,
-            "pct": 71.15384615384616
+            "count": 52,
+            "pct": 100.0
           },
           "app_gt_mesh_col": {
-            "count": 0,
-            "pct": 0.0
+            "count": 21,
+            "pct": 40.38461538461539
           },
           "ret_gt_mesh_col": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 31,
+            "pct": 59.61538461538461
           },
           "official_zxe": {
-            "count": 34,
-            "pct": 65.38461538461539
+            "count": 31,
+            "pct": 59.61538461538461
           },
           "grasp_contact_ok": {
-            "count": 40,
-            "pct": 76.92307692307692
+            "count": 36,
+            "pct": 69.23076923076923
           },
           "retract_contact_ok": {
-            "count": 40,
-            "pct": 76.92307692307692
+            "count": 36,
+            "pct": 69.23076923076923
           }
         },
         "failure_buckets": {
-          "success": 27,
-          "physical_grasp_slip": 5,
-          "retrieval_plan_fail": 4,
-          "retrieval_collision": 10,
-          "approach_plan_fail": 6,
-          "approach_collision": 0,
+          "success": 17,
+          "physical_grasp_slip": 0,
+          "retrieval_plan_fail": 0,
+          "retrieval_collision": 14,
+          "approach_plan_fail": 0,
+          "approach_collision": 21,
           "start_invalid": 0
         },
         "categories": {
@@ -9845,31 +8572,31 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 15,
-              "pct": 68.18181818181819
+              "count": 16,
+              "pct": 72.72727272727273
             },
             "strict_cf": {
-              "count": 15,
-              "pct": 68.18181818181819
+              "count": 9,
+              "pct": 40.90909090909091
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 10,
-              "pct": 55.55555555555556
+              "count": 9,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 22.22222222222222
+              "count": 0,
+              "pct": 0.0
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 402.275716,
-          "ik_med_ms": 1429.5349999999999,
-          "plan_med_ms": 88.10150300000001,
-          "total_wall_med_ms": 2174.9667225000003
+          "build_med_ms": 18.627839,
+          "ik_med_ms": 378.136098,
+          "plan_med_ms": 1509.6350425,
+          "total_wall_med_ms": 1971.6563455
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -9880,16 +8607,1289 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 26399.286595999994,
-        "ik": 75671.688,
-        "plan": 35593.639660999994
+        "build": 1462.6242119999997,
+        "ik": 20431.55482,
+        "plan": 81222.96795199999
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "neural-mp-mesh",
+        "method_name": "Neural MP (TTO + In-Hand)",
+        "track": "motion_planning",
+        "mode": "exact-mesh",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Murtaza Dalal",
+          "Jiahui Yang",
+          "Russell Mendonca",
+          "Youssef Khaky",
+          "Ruslan Salakhutdinov",
+          "Deepak Pathak"
+        ],
+        "affiliation": "Carnegie Mellon University (IROS 2025, evaluated via fetchbench-protocol v2.0)",
+        "paper_url": "https://doi.org/10.1109/IROS60139.2025.11246908",
+        "repo_url": "https://github.com/mihdalal/neuralmotionplanner",
+        "commit_sha": "5b1e7095c8031b4f011806ac2a58bbe80a2292e6",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": false,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 53.0019165,
+          "ik_med_ms": 377.5898385,
+          "plan_med_ms": 1509.943967,
+          "total_wall_med_ms": 1999.680813
+        },
+        "notes": "Exclusive RTX 4090 Track A neural motion planner: Neural MP (IROS 2025) with TTO + in-hand retrieval."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 31,
+          "pct": 62.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 11,
+          "pct": 22.916666666666668,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 31,
+            "pct": 59.61538461538461
+          },
+          "strict_cf_success": {
+            "count": 13,
+            "pct": 25.0
+          },
+          "pure_approach_ok": {
+            "count": 52,
+            "pct": 100.0
+          },
+          "pure_retrieval_ok": {
+            "count": 52,
+            "pct": 100.0
+          },
+          "app_gt_mesh_col": {
+            "count": 20,
+            "pct": 38.46153846153846
+          },
+          "ret_gt_mesh_col": {
+            "count": 35,
+            "pct": 67.3076923076923
+          },
+          "official_zxe": {
+            "count": 26,
+            "pct": 50.0
+          },
+          "grasp_contact_ok": {
+            "count": 33,
+            "pct": 63.46153846153846
+          },
+          "retract_contact_ok": {
+            "count": 33,
+            "pct": 63.46153846153846
+          }
+        },
+        "failure_buckets": {
+          "success": 13,
+          "physical_grasp_slip": 0,
+          "retrieval_plan_fail": 0,
+          "retrieval_collision": 19,
+          "approach_plan_fail": 0,
+          "approach_collision": 20,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 3,
+              "pct": 75.0
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 75.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 5,
+              "pct": 62.5
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 25.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 15,
+              "pct": 68.18181818181819
+            },
+            "strict_cf": {
+              "count": 8,
+              "pct": 36.36363636363637
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 8,
+              "pct": 44.44444444444444
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 53.0019165,
+          "ik_med_ms": 377.5898385,
+          "plan_med_ms": 1509.943967,
+          "total_wall_med_ms": 1999.680813
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 3807.6673719999985,
+        "ik": 20367.289896,
+        "plan": 80978.98979700002
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "neural-mp-partial-pc",
+        "method_name": "Neural MP (TTO + In-Hand)",
+        "track": "motion_planning",
+        "mode": "partial-pc",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Murtaza Dalal",
+          "Jiahui Yang",
+          "Russell Mendonca",
+          "Youssef Khaky",
+          "Ruslan Salakhutdinov",
+          "Deepak Pathak"
+        ],
+        "affiliation": "Carnegie Mellon University (IROS 2025, evaluated via fetchbench-protocol v2.0)",
+        "paper_url": "https://doi.org/10.1109/IROS60139.2025.11246908",
+        "repo_url": "https://github.com/mihdalal/neuralmotionplanner",
+        "commit_sha": "5b1e7095c8031b4f011806ac2a58bbe80a2292e6",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 108.847535,
+          "ik_med_ms": 377.826043,
+          "plan_med_ms": 1612.067305,
+          "total_wall_med_ms": 2184.190288
+        },
+        "notes": "Exclusive RTX 4090 Track A neural motion planner: Neural MP (IROS 2025) with TTO + in-hand retrieval."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 31,
+          "pct": 62.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 16,
+          "pct": 33.333333333333336,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 31,
+            "pct": 59.61538461538461
+          },
+          "strict_cf_success": {
+            "count": 16,
+            "pct": 30.76923076923077
+          },
+          "pure_approach_ok": {
+            "count": 52,
+            "pct": 100.0
+          },
+          "pure_retrieval_ok": {
+            "count": 52,
+            "pct": 100.0
+          },
+          "app_gt_mesh_col": {
+            "count": 12,
+            "pct": 23.076923076923077
+          },
+          "ret_gt_mesh_col": {
+            "count": 31,
+            "pct": 59.61538461538461
+          },
+          "official_zxe": {
+            "count": 28,
+            "pct": 53.84615384615385
+          },
+          "grasp_contact_ok": {
+            "count": 39,
+            "pct": 75.0
+          },
+          "retract_contact_ok": {
+            "count": 39,
+            "pct": 75.0
+          }
+        },
+        "failure_buckets": {
+          "success": 16,
+          "physical_grasp_slip": 2,
+          "retrieval_plan_fail": 0,
+          "retrieval_collision": 22,
+          "approach_plan_fail": 0,
+          "approach_collision": 12,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 4,
+              "pct": 100.0
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 75.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 7,
+              "pct": 87.5
+            },
+            "strict_cf": {
+              "count": 6,
+              "pct": 75.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 10,
+              "pct": 45.45454545454545
+            },
+            "strict_cf": {
+              "count": 7,
+              "pct": 31.818181818181817
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 10,
+              "pct": 55.55555555555556
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 108.847535,
+          "ik_med_ms": 377.826043,
+          "plan_med_ms": 1612.067305,
+          "total_wall_med_ms": 2184.190288
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 7036.441891999997,
+        "ik": 20700.275723999996,
+        "plan": 85920.30516799999
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "ompl-bitstar-full-pc",
+        "method_name": "OMPL BIT*",
+        "track": "motion_planning",
+        "mode": "full-pc",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "cpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Jonathan D. Gammell",
+          "Timothy D. Barfoot",
+          "Siddhartha S. Srinivasa"
+        ],
+        "affiliation": "University of Oxford / UTIAS / UW (evaluated via fetchbench-protocol v2.0)",
+        "paper_url": "https://doi.org/10.1177/0278364919890396",
+        "repo_url": "https://github.com/ompl/ompl",
+        "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": false,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 83.94915,
+          "ik_med_ms": 1512.1660000000002,
+          "plan_med_ms": 1079.9871870000002,
+          "total_wall_med_ms": 2852.373694
+        },
+        "notes": "Exclusive RTX 4090 Track A baseline: C++ OMPL BIT* asymptotically optimal planner."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 21,
+          "pct": 42.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 14,
+          "pct": 29.166666666666668,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 22,
+            "pct": 42.30769230769231
+          },
+          "strict_cf_success": {
+            "count": 16,
+            "pct": 30.76923076923077
+          },
+          "pure_approach_ok": {
+            "count": 44,
+            "pct": 84.61538461538461
+          },
+          "pure_retrieval_ok": {
+            "count": 22,
+            "pct": 42.30769230769231
+          },
+          "app_gt_mesh_col": {
+            "count": 7,
+            "pct": 13.461538461538462
+          },
+          "ret_gt_mesh_col": {
+            "count": 4,
+            "pct": 7.6923076923076925
+          },
+          "official_zxe": {
+            "count": 20,
+            "pct": 38.46153846153846
+          },
+          "grasp_contact_ok": {
+            "count": 37,
+            "pct": 71.15384615384616
+          },
+          "retract_contact_ok": {
+            "count": 37,
+            "pct": 71.15384615384616
+          }
+        },
+        "failure_buckets": {
+          "success": 16,
+          "physical_grasp_slip": 5,
+          "retrieval_plan_fail": 12,
+          "retrieval_collision": 4,
+          "approach_plan_fail": 8,
+          "approach_collision": 7,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 2,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 50.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 6,
+              "pct": 75.0
+            },
+            "strict_cf": {
+              "count": 5,
+              "pct": 62.5
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 12,
+              "pct": 54.54545454545455
+            },
+            "strict_cf": {
+              "count": 9,
+              "pct": 40.90909090909091
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 2,
+              "pct": 11.11111111111111
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 83.94915,
+          "ik_med_ms": 1512.1660000000002,
+          "plan_med_ms": 1079.9871870000002,
+          "total_wall_med_ms": 2852.373694
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 5637.816502999999,
+        "ik": 93598.50500000002,
+        "plan": 69751.98413600001
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "ompl-bitstar-mesh",
+        "method_name": "OMPL BIT*",
+        "track": "motion_planning",
+        "mode": "exact-mesh",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "cpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Jonathan D. Gammell",
+          "Timothy D. Barfoot",
+          "Siddhartha S. Srinivasa"
+        ],
+        "affiliation": "University of Oxford / UTIAS / UW (evaluated via fetchbench-protocol v2.0)",
+        "paper_url": "https://doi.org/10.1177/0278364919890396",
+        "repo_url": "https://github.com/ompl/ompl",
+        "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": false,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 195.9153855,
+          "ik_med_ms": 640.5854999999999,
+          "plan_med_ms": 1019.9662185,
+          "total_wall_med_ms": 2065.1439295
+        },
+        "notes": "Exclusive RTX 4090 Track A baseline: C++ OMPL BIT* asymptotically optimal planner."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 27,
+          "pct": 54.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 24,
+          "pct": 50.0,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 28,
+            "pct": 53.84615384615385
+          },
+          "strict_cf_success": {
+            "count": 26,
+            "pct": 50.0
+          },
+          "pure_approach_ok": {
+            "count": 44,
+            "pct": 84.61538461538461
+          },
+          "pure_retrieval_ok": {
+            "count": 30,
+            "pct": 57.69230769230769
+          },
+          "app_gt_mesh_col": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "ret_gt_mesh_col": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "official_zxe": {
+            "count": 26,
+            "pct": 50.0
+          },
+          "grasp_contact_ok": {
+            "count": 38,
+            "pct": 73.07692307692308
+          },
+          "retract_contact_ok": {
+            "count": 38,
+            "pct": 73.07692307692308
+          }
+        },
+        "failure_buckets": {
+          "success": 26,
+          "physical_grasp_slip": 6,
+          "retrieval_plan_fail": 10,
+          "retrieval_collision": 2,
+          "approach_plan_fail": 8,
+          "approach_collision": 0,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 3,
+              "pct": 75.0
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 75.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 6,
+              "pct": 75.0
+            },
+            "strict_cf": {
+              "count": 6,
+              "pct": 75.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 14,
+              "pct": 63.63636363636363
+            },
+            "strict_cf": {
+              "count": 14,
+              "pct": 63.63636363636363
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 5,
+              "pct": 27.77777777777778
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 16.666666666666668
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 195.9153855,
+          "ik_med_ms": 640.5854999999999,
+          "plan_med_ms": 1019.9662185,
+          "total_wall_med_ms": 2065.1439295
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 14164.899969,
+        "ik": 34573.737000000016,
+        "plan": 66722.652721
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "ompl-bitstar-partial-pc",
+        "method_name": "OMPL BIT*",
+        "track": "motion_planning",
+        "mode": "partial-pc",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "cpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Jonathan D. Gammell",
+          "Timothy D. Barfoot",
+          "Siddhartha S. Srinivasa"
+        ],
+        "affiliation": "University of Oxford / UTIAS / UW (evaluated via fetchbench-protocol v2.0)",
+        "paper_url": "https://doi.org/10.1177/0278364919890396",
+        "repo_url": "https://github.com/ompl/ompl",
+        "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 143.4588205,
+          "ik_med_ms": 1067.627,
+          "plan_med_ms": 1038.758444,
+          "total_wall_med_ms": 2190.3599365
+        },
+        "notes": "Exclusive RTX 4090 Track A baseline: C++ OMPL BIT* asymptotically optimal planner."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 25,
+          "pct": 50.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 14,
+          "pct": 29.166666666666668,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 25,
+            "pct": 48.07692307692308
+          },
+          "strict_cf_success": {
+            "count": 15,
+            "pct": 28.846153846153847
+          },
+          "pure_approach_ok": {
+            "count": 43,
+            "pct": 82.6923076923077
+          },
+          "pure_retrieval_ok": {
+            "count": 27,
+            "pct": 51.92307692307692
+          },
+          "app_gt_mesh_col": {
+            "count": 4,
+            "pct": 7.6923076923076925
+          },
+          "ret_gt_mesh_col": {
+            "count": 10,
+            "pct": 19.23076923076923
+          },
+          "official_zxe": {
+            "count": 23,
+            "pct": 44.23076923076923
+          },
+          "grasp_contact_ok": {
+            "count": 37,
+            "pct": 71.15384615384616
+          },
+          "retract_contact_ok": {
+            "count": 37,
+            "pct": 71.15384615384616
+          }
+        },
+        "failure_buckets": {
+          "success": 15,
+          "physical_grasp_slip": 4,
+          "retrieval_plan_fail": 12,
+          "retrieval_collision": 8,
+          "approach_plan_fail": 9,
+          "approach_collision": 4,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 4,
+              "pct": 100.0
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 75.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 6,
+              "pct": 75.0
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 37.5
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 9,
+              "pct": 40.90909090909091
+            },
+            "strict_cf": {
+              "count": 8,
+              "pct": 36.36363636363637
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 6,
+              "pct": 33.333333333333336
+            },
+            "strict_cf": {
+              "count": 1,
+              "pct": 5.555555555555555
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 143.4588205,
+          "ik_med_ms": 1067.627,
+          "plan_med_ms": 1038.758444,
+          "total_wall_med_ms": 2190.3599365
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 9112.087646999998,
+        "ik": 57831.207,
+        "plan": 65724.594121
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "ompl-rrtconnect-full-pc",
+        "method_name": "OMPL RRT-Connect",
+        "track": "motion_planning",
+        "mode": "full-pc",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "cpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Ioan A. Sucan",
+          "Mark Moll",
+          "Lydia E. Kavraki"
+        ],
+        "affiliation": "Rice University (evaluated via fetchbench-protocol v2.0)",
+        "paper_url": "https://doi.org/10.1109/MRA.2012.2205651",
+        "repo_url": "https://github.com/ompl/ompl",
+        "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": false,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 72.3927975,
+          "ik_med_ms": 1561.6565,
+          "plan_med_ms": 380.23130000000003,
+          "total_wall_med_ms": 2459.0477025
+        },
+        "notes": "Exclusive RTX 4090 Track A baseline: C++ OMPL RRT-Connect + FCL/5mm voxel."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 26,
+          "pct": 52.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 14,
+          "pct": 29.166666666666668,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 27,
+            "pct": 51.92307692307692
+          },
+          "strict_cf_success": {
+            "count": 17,
+            "pct": 32.69230769230769
+          },
+          "pure_approach_ok": {
+            "count": 48,
+            "pct": 92.3076923076923
+          },
+          "pure_retrieval_ok": {
+            "count": 30,
+            "pct": 57.69230769230769
+          },
+          "app_gt_mesh_col": {
+            "count": 9,
+            "pct": 17.307692307692307
+          },
+          "ret_gt_mesh_col": {
+            "count": 11,
+            "pct": 21.153846153846153
+          },
+          "official_zxe": {
+            "count": 25,
+            "pct": 48.07692307692308
+          },
+          "grasp_contact_ok": {
+            "count": 39,
+            "pct": 75.0
+          },
+          "retract_contact_ok": {
+            "count": 39,
+            "pct": 75.0
+          }
+        },
+        "failure_buckets": {
+          "success": 17,
+          "physical_grasp_slip": 6,
+          "retrieval_plan_fail": 9,
+          "retrieval_collision": 7,
+          "approach_plan_fail": 4,
+          "approach_collision": 9,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 2,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 50.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 7,
+              "pct": 87.5
+            },
+            "strict_cf": {
+              "count": 5,
+              "pct": 62.5
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 13,
+              "pct": 59.09090909090909
+            },
+            "strict_cf": {
+              "count": 10,
+              "pct": 45.45454545454545
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 5,
+              "pct": 27.77777777777778
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 72.3927975,
+          "ik_med_ms": 1561.6565,
+          "plan_med_ms": 380.23130000000003,
+          "total_wall_med_ms": 2459.0477025
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 4777.774311000001,
+        "ik": 90660.99299999997,
+        "plan": 90480.443663
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "ompl-rrtconnect-mesh",
+        "method_name": "OMPL RRT-Connect",
+        "track": "motion_planning",
+        "mode": "exact-mesh",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "cpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Ioan A. Sucan",
+          "Mark Moll",
+          "Lydia E. Kavraki"
+        ],
+        "affiliation": "Rice University (evaluated via fetchbench-protocol v2.0)",
+        "paper_url": "https://doi.org/10.1109/MRA.2012.2205651",
+        "repo_url": "https://github.com/ompl/ompl",
+        "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": false,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 202.98803199999998,
+          "ik_med_ms": 640.2539999999999,
+          "plan_med_ms": 59.6272205,
+          "total_wall_med_ms": 1124.0639505
+        },
+        "notes": "Exclusive RTX 4090 Track A baseline: C++ OMPL RRT-Connect + FCL/5mm voxel."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 35,
+          "pct": 70.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 30,
+          "pct": 62.5,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 36,
+            "pct": 69.23076923076923
+          },
+          "strict_cf_success": {
+            "count": 33,
+            "pct": 63.46153846153846
+          },
+          "pure_approach_ok": {
+            "count": 48,
+            "pct": 92.3076923076923
+          },
+          "pure_retrieval_ok": {
+            "count": 37,
+            "pct": 71.15384615384616
+          },
+          "app_gt_mesh_col": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "ret_gt_mesh_col": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "official_zxe": {
+            "count": 34,
+            "pct": 65.38461538461539
+          },
+          "grasp_contact_ok": {
+            "count": 41,
+            "pct": 78.84615384615384
+          },
+          "retract_contact_ok": {
+            "count": 41,
+            "pct": 78.84615384615384
+          }
+        },
+        "failure_buckets": {
+          "success": 33,
+          "physical_grasp_slip": 6,
+          "retrieval_plan_fail": 5,
+          "retrieval_collision": 3,
+          "approach_plan_fail": 4,
+          "approach_collision": 1,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 3,
+              "pct": 75.0
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 75.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 7,
+              "pct": 87.5
+            },
+            "strict_cf": {
+              "count": 7,
+              "pct": 87.5
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 16,
+              "pct": 72.72727272727273
+            },
+            "strict_cf": {
+              "count": 16,
+              "pct": 72.72727272727273
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 10,
+              "pct": 55.55555555555556
+            },
+            "strict_cf": {
+              "count": 7,
+              "pct": 38.888888888888886
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 202.98803199999998,
+          "ik_med_ms": 640.2539999999999,
+          "plan_med_ms": 59.6272205,
+          "total_wall_med_ms": 1124.0639505
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 18425.242679000003,
+        "ik": 34592.700000000004,
+        "plan": 34783.45328400002
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -9915,27 +9915,27 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/ompl/ompl",
         "commit_sha": "9bf017da5118f570c5ae8260b61667d403d33021",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 195.08880549999998,
-          "ik_med_ms": 1455.9285,
-          "plan_med_ms": 384.97159999999997,
-          "total_wall_med_ms": 2381.9981345
+          "build_med_ms": 141.33810499999998,
+          "ik_med_ms": 1020.7305000000001,
+          "plan_med_ms": 179.8191995,
+          "total_wall_med_ms": 1454.4780934999999
         },
         "notes": "Exclusive RTX 4090 Track A baseline: C++ OMPL RRT-Connect + FCL/5mm voxel."
       },
@@ -9946,8 +9946,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 12,
-          "pct": 25.0,
+          "count": 14,
+          "pct": 29.166666666666668,
           "denominator": 48
         }
       },
@@ -9959,8 +9959,557 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 51.92307692307692
           },
           "strict_cf_success": {
-            "count": 12,
-            "pct": 23.076923076923077
+            "count": 15,
+            "pct": 28.846153846153847
+          },
+          "pure_approach_ok": {
+            "count": 48,
+            "pct": 92.3076923076923
+          },
+          "pure_retrieval_ok": {
+            "count": 30,
+            "pct": 57.69230769230769
+          },
+          "app_gt_mesh_col": {
+            "count": 6,
+            "pct": 11.538461538461538
+          },
+          "ret_gt_mesh_col": {
+            "count": 14,
+            "pct": 26.923076923076923
+          },
+          "official_zxe": {
+            "count": 25,
+            "pct": 48.07692307692308
+          },
+          "grasp_contact_ok": {
+            "count": 41,
+            "pct": 78.84615384615384
+          },
+          "retract_contact_ok": {
+            "count": 41,
+            "pct": 78.84615384615384
+          }
+        },
+        "failure_buckets": {
+          "success": 15,
+          "physical_grasp_slip": 4,
+          "retrieval_plan_fail": 12,
+          "retrieval_collision": 11,
+          "approach_plan_fail": 4,
+          "approach_collision": 6,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 4,
+              "pct": 100.0
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 75.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 6,
+              "pct": 75.0
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 25.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 11,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 9,
+              "pct": 40.90909090909091
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 6,
+              "pct": 33.333333333333336
+            },
+            "strict_cf": {
+              "count": 1,
+              "pct": 5.555555555555555
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 141.33810499999998,
+          "ik_med_ms": 1020.7305000000001,
+          "plan_med_ms": 179.8191995,
+          "total_wall_med_ms": 1454.4780934999999
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 9043.564216999996,
+        "ik": 58726.323999999986,
+        "plan": 46355.145805
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "vamp-fcit-full-pc",
+        "method_name": "VAMP FCIT*",
+        "track": "motion_planning",
+        "mode": "full-pc",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "cpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Tyler S. Wilson",
+          "Wil Thomason",
+          "Zachary Kingston",
+          "Lydia E. Kavraki",
+          "Jonathan D. Gammell"
+        ],
+        "affiliation": "University of Oxford / Rice University (evaluated via fetchbench-protocol v2.0)",
+        "paper_url": "https://doi.org/10.1109/ICRA55743.2025.11127785",
+        "repo_url": "https://github.com/KavrakiLab/vamp",
+        "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": false,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 102.5541915,
+          "ik_med_ms": 786.9390000000001,
+          "plan_med_ms": 30.393107999999998,
+          "total_wall_med_ms": 921.322829
+        },
+        "notes": "Exclusive RTX 4090 Track A baseline: SIMD-vectorized VAMP FCIT*."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 18,
+          "pct": 36.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 13,
+          "pct": 27.083333333333332,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 19,
+            "pct": 36.53846153846154
+          },
+          "strict_cf_success": {
+            "count": 15,
+            "pct": 28.846153846153847
+          },
+          "pure_approach_ok": {
+            "count": 48,
+            "pct": 92.3076923076923
+          },
+          "pure_retrieval_ok": {
+            "count": 19,
+            "pct": 36.53846153846154
+          },
+          "app_gt_mesh_col": {
+            "count": 10,
+            "pct": 19.23076923076923
+          },
+          "ret_gt_mesh_col": {
+            "count": 3,
+            "pct": 5.769230769230769
+          },
+          "official_zxe": {
+            "count": 18,
+            "pct": 34.61538461538461
+          },
+          "grasp_contact_ok": {
+            "count": 38,
+            "pct": 73.07692307692308
+          },
+          "retract_contact_ok": {
+            "count": 38,
+            "pct": 73.07692307692308
+          }
+        },
+        "failure_buckets": {
+          "success": 15,
+          "physical_grasp_slip": 5,
+          "retrieval_plan_fail": 16,
+          "retrieval_collision": 2,
+          "approach_plan_fail": 4,
+          "approach_collision": 10,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 2,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 50.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 5,
+              "pct": 62.5
+            },
+            "strict_cf": {
+              "count": 4,
+              "pct": 50.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 8,
+              "pct": 36.36363636363637
+            },
+            "strict_cf": {
+              "count": 6,
+              "pct": 27.272727272727273
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 4,
+              "pct": 22.22222222222222
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 16.666666666666668
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 102.5541915,
+          "ik_med_ms": 786.9390000000001,
+          "plan_med_ms": 30.393107999999998,
+          "total_wall_med_ms": 921.322829
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 6768.262496,
+        "ik": 40843.546999999984,
+        "plan": 2033.066518
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "vamp-fcit-mesh",
+        "method_name": "VAMP FCIT*",
+        "track": "motion_planning",
+        "mode": "exact-mesh",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "cpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Tyler S. Wilson",
+          "Wil Thomason",
+          "Zachary Kingston",
+          "Lydia E. Kavraki",
+          "Jonathan D. Gammell"
+        ],
+        "affiliation": "University of Oxford / Rice University (evaluated via fetchbench-protocol v2.0)",
+        "paper_url": "https://doi.org/10.1109/ICRA55743.2025.11127785",
+        "repo_url": "https://github.com/KavrakiLab/vamp",
+        "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": false,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 239.99767400000002,
+          "ik_med_ms": 941.4155,
+          "plan_med_ms": 77.704325,
+          "total_wall_med_ms": 1307.2290845
+        },
+        "notes": "Exclusive RTX 4090 Track A baseline: SIMD-vectorized VAMP FCIT*."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 22,
+          "pct": 44.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 19,
+          "pct": 39.583333333333336,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 23,
+            "pct": 44.23076923076923
+          },
+          "strict_cf_success": {
+            "count": 21,
+            "pct": 40.38461538461539
+          },
+          "pure_approach_ok": {
+            "count": 48,
+            "pct": 92.3076923076923
+          },
+          "pure_retrieval_ok": {
+            "count": 23,
+            "pct": 44.23076923076923
+          },
+          "app_gt_mesh_col": {
+            "count": 6,
+            "pct": 11.538461538461538
+          },
+          "ret_gt_mesh_col": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "official_zxe": {
+            "count": 22,
+            "pct": 42.30769230769231
+          },
+          "grasp_contact_ok": {
+            "count": 41,
+            "pct": 78.84615384615384
+          },
+          "retract_contact_ok": {
+            "count": 41,
+            "pct": 78.84615384615384
+          }
+        },
+        "failure_buckets": {
+          "success": 21,
+          "physical_grasp_slip": 4,
+          "retrieval_plan_fail": 15,
+          "retrieval_collision": 2,
+          "approach_plan_fail": 4,
+          "approach_collision": 6,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 2,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 50.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 6,
+              "pct": 75.0
+            },
+            "strict_cf": {
+              "count": 5,
+              "pct": 62.5
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 10,
+              "pct": 45.45454545454545
+            },
+            "strict_cf": {
+              "count": 10,
+              "pct": 45.45454545454545
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 5,
+              "pct": 27.77777777777778
+            },
+            "strict_cf": {
+              "count": 4,
+              "pct": 22.22222222222222
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 239.99767400000002,
+          "ik_med_ms": 941.4155,
+          "plan_med_ms": 77.704325,
+          "total_wall_med_ms": 1307.2290845
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 12473.063403000006,
+        "ik": 49802.54399999999,
+        "plan": 5546.939428000001
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "vamp-fcit-partial-pc",
+        "method_name": "VAMP FCIT*",
+        "track": "motion_planning",
+        "mode": "partial-pc",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "cpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Tyler S. Wilson",
+          "Wil Thomason",
+          "Zachary Kingston",
+          "Lydia E. Kavraki",
+          "Jonathan D. Gammell"
+        ],
+        "affiliation": "University of Oxford / Rice University (evaluated via fetchbench-protocol v2.0)",
+        "paper_url": "https://doi.org/10.1109/ICRA55743.2025.11127785",
+        "repo_url": "https://github.com/KavrakiLab/vamp",
+        "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-14",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 117.4927365,
+          "ik_med_ms": 700.5055,
+          "plan_med_ms": 19.920305499999998,
+          "total_wall_med_ms": 829.2275500000001
+        },
+        "notes": "Exclusive RTX 4090 Track A baseline: SIMD-vectorized VAMP FCIT*."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 27,
+          "pct": 54.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 14,
+          "pct": 29.166666666666668,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 28,
+            "pct": 53.84615384615385
+          },
+          "strict_cf_success": {
+            "count": 14,
+            "pct": 26.923076923076923
           },
           "pure_approach_ok": {
             "count": 48,
@@ -9971,33 +10520,33 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 65.38461538461539
           },
           "app_gt_mesh_col": {
-            "count": 7,
-            "pct": 13.461538461538462
+            "count": 9,
+            "pct": 17.307692307692307
           },
           "ret_gt_mesh_col": {
             "count": 19,
             "pct": 36.53846153846154
           },
           "official_zxe": {
-            "count": 23,
-            "pct": 44.23076923076923
+            "count": 25,
+            "pct": 48.07692307692308
           },
           "grasp_contact_ok": {
-            "count": 39,
-            "pct": 75.0
+            "count": 41,
+            "pct": 78.84615384615384
           },
           "retract_contact_ok": {
-            "count": 39,
-            "pct": 75.0
+            "count": 41,
+            "pct": 78.84615384615384
           }
         },
         "failure_buckets": {
-          "success": 12,
-          "physical_grasp_slip": 4,
-          "retrieval_plan_fail": 9,
-          "retrieval_collision": 16,
+          "success": 14,
+          "physical_grasp_slip": 1,
+          "retrieval_plan_fail": 10,
+          "retrieval_collision": 14,
           "approach_plan_fail": 4,
-          "approach_collision": 7,
+          "approach_collision": 9,
           "start_invalid": 0
         },
         "categories": {
@@ -10030,381 +10579,15 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 50.0
             },
             "strict_cf": {
-              "count": 7,
-              "pct": 31.818181818181817
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
-              "count": 6,
-              "pct": 33.333333333333336
-            },
-            "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 195.08880549999998,
-          "ik_med_ms": 1455.9285,
-          "plan_med_ms": 384.97159999999997,
-          "total_wall_med_ms": 2381.9981345
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 18607.741028999997,
-        "ik": 76638.95999999999,
-        "plan": 39747.499658000015
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "vamp-fcit-full-pc",
-        "method_name": "VAMP FCIT*",
-        "track": "motion_planning",
-        "mode": "full-pc",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "in_process",
-        "compute_device": "cpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Tyler S. Wilson",
-          "Wil Thomason",
-          "Zachary Kingston",
-          "Lydia E. Kavraki",
-          "Jonathan D. Gammell"
-        ],
-        "affiliation": "University of Oxford / Rice University (evaluated via fetchbench-protocol v2.0)",
-        "paper_url": "https://doi.org/10.1109/ICRA55743.2025.11127785",
-        "repo_url": "https://github.com/KavrakiLab/vamp",
-        "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
-        "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 197.6461325,
-          "ik_med_ms": 221.107,
-          "plan_med_ms": 77.395298,
-          "total_wall_med_ms": 531.2811635
-        },
-        "notes": "Exclusive RTX 4090 Track A baseline: SIMD-vectorized VAMP FCIT*."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 16,
-          "pct": 32.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 11,
-          "pct": 22.916666666666668,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 17,
-            "pct": 32.69230769230769
-          },
-          "strict_cf_success": {
-            "count": 13,
-            "pct": 25.0
-          },
-          "pure_approach_ok": {
-            "count": 45,
-            "pct": 86.53846153846153
-          },
-          "pure_retrieval_ok": {
-            "count": 18,
-            "pct": 34.61538461538461
-          },
-          "app_gt_mesh_col": {
-            "count": 10,
-            "pct": 19.23076923076923
-          },
-          "ret_gt_mesh_col": {
-            "count": 3,
-            "pct": 5.769230769230769
-          },
-          "official_zxe": {
-            "count": 15,
-            "pct": 28.846153846153847
-          },
-          "grasp_contact_ok": {
-            "count": 34,
-            "pct": 65.38461538461539
-          },
-          "retract_contact_ok": {
-            "count": 32,
-            "pct": 61.53846153846154
-          }
-        },
-        "failure_buckets": {
-          "success": 13,
-          "physical_grasp_slip": 6,
-          "retrieval_plan_fail": 12,
-          "retrieval_collision": 4,
-          "approach_plan_fail": 7,
-          "approach_collision": 10,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 2,
-              "pct": 50.0
-            },
-            "strict_cf": {
-              "count": 2,
-              "pct": 50.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 3,
-              "pct": 37.5
-            },
-            "strict_cf": {
-              "count": 2,
-              "pct": 25.0
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
-              "count": 7,
-              "pct": 31.818181818181817
-            },
-            "strict_cf": {
-              "count": 6,
-              "pct": 27.272727272727273
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
-              "count": 5,
-              "pct": 27.77777777777778
-            },
-            "strict_cf": {
-              "count": 3,
-              "pct": 16.666666666666668
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 197.6461325,
-          "ik_med_ms": 221.107,
-          "plan_med_ms": 77.395298,
-          "total_wall_med_ms": 531.2811635
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 11321.795371000004,
-        "ik": 11919.753999999999,
-        "plan": 12639.222003000003
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "vamp-fcit-mesh",
-        "method_name": "VAMP FCIT*",
-        "track": "motion_planning",
-        "mode": "exact-mesh",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "in_process",
-        "compute_device": "cpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Tyler S. Wilson",
-          "Wil Thomason",
-          "Zachary Kingston",
-          "Lydia E. Kavraki",
-          "Jonathan D. Gammell"
-        ],
-        "affiliation": "University of Oxford / Rice University (evaluated via fetchbench-protocol v2.0)",
-        "paper_url": "https://doi.org/10.1109/ICRA55743.2025.11127785",
-        "repo_url": "https://github.com/KavrakiLab/vamp",
-        "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
-        "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 235.5751115,
-          "ik_med_ms": 216.982,
-          "plan_med_ms": 70.08634649999999,
-          "total_wall_med_ms": 543.3951985000001
-        },
-        "notes": "Exclusive RTX 4090 Track A baseline: SIMD-vectorized VAMP FCIT*."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 17,
-          "pct": 34.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 13,
-          "pct": 27.083333333333332,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 18,
-            "pct": 34.61538461538461
-          },
-          "strict_cf_success": {
-            "count": 15,
-            "pct": 28.846153846153847
-          },
-          "pure_approach_ok": {
-            "count": 45,
-            "pct": 86.53846153846153
-          },
-          "pure_retrieval_ok": {
-            "count": 19,
-            "pct": 36.53846153846154
-          },
-          "app_gt_mesh_col": {
-            "count": 10,
-            "pct": 19.23076923076923
-          },
-          "ret_gt_mesh_col": {
-            "count": 2,
-            "pct": 3.8461538461538463
-          },
-          "official_zxe": {
-            "count": 16,
-            "pct": 30.76923076923077
-          },
-          "grasp_contact_ok": {
-            "count": 34,
-            "pct": 65.38461538461539
-          },
-          "retract_contact_ok": {
-            "count": 32,
-            "pct": 61.53846153846154
-          }
-        },
-        "failure_buckets": {
-          "success": 15,
-          "physical_grasp_slip": 6,
-          "retrieval_plan_fail": 11,
-          "retrieval_collision": 3,
-          "approach_plan_fail": 7,
-          "approach_collision": 10,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 2,
-              "pct": 50.0
-            },
-            "strict_cf": {
-              "count": 2,
-              "pct": 50.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 4,
-              "pct": 50.0
-            },
-            "strict_cf": {
-              "count": 4,
-              "pct": 50.0
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
               "count": 8,
               "pct": 36.36363636363637
-            },
-            "strict_cf": {
-              "count": 7,
-              "pct": 31.818181818181817
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 4,
-              "pct": 22.22222222222222
+              "count": 7,
+              "pct": 38.888888888888886
             },
             "strict_cf": {
               "count": 2,
@@ -10413,10 +10596,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 235.5751115,
-          "ik_med_ms": 216.982,
-          "plan_med_ms": 70.08634649999999,
-          "total_wall_med_ms": 543.3951985000001
+          "build_med_ms": 117.4927365,
+          "ik_med_ms": 700.5055,
+          "plan_med_ms": 19.920305499999998,
+          "total_wall_med_ms": 829.2275500000001
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -10427,199 +10610,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 13442.704508999997,
-        "ik": 11917.578999999998,
-        "plan": 11944.402933
+        "build": 6914.170145999999,
+        "ik": 37643.36800000001,
+        "plan": 1315.778952
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
-        "hidden_tier2": false
-      }
-    },
-    {
-      "meta": {
-        "submission_id": "vamp-fcit-partial-pc",
-        "method_name": "VAMP FCIT*",
-        "track": "motion_planning",
-        "mode": "partial-pc",
-        "protocol_version": "2.0",
-        "sim_backend": "mujoco",
-        "sim_backend_version": "mujoco_4.1.0_cpu",
-        "isolation": "in_process",
-        "compute_device": "cpu",
-        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
-        "authors": [
-          "Tyler S. Wilson",
-          "Wil Thomason",
-          "Zachary Kingston",
-          "Lydia E. Kavraki",
-          "Jonathan D. Gammell"
-        ],
-        "affiliation": "University of Oxford / Rice University (evaluated via fetchbench-protocol v2.0)",
-        "paper_url": "https://doi.org/10.1109/ICRA55743.2025.11127785",
-        "repo_url": "https://github.com/KavrakiLab/vamp",
-        "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
-        "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
-        "verification_tier": "tier1_docker_reproduced",
-        "budget_tier": "official_60s",
-        "timeout_s": 60,
-        "hardware": {
-          "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
-        },
-        "fairness_declaration": {
-          "online_ik_included": true,
-          "zero_scene_cache": true,
-          "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 219.357423,
-          "ik_med_ms": 220.8375,
-          "plan_med_ms": 57.259712500000006,
-          "total_wall_med_ms": 527.751339
-        },
-        "notes": "Exclusive RTX 4090 Track A baseline: SIMD-vectorized VAMP FCIT*."
-      },
-      "adjusted_scores": {
-        "official_success": {
-          "count": 20,
-          "pct": 40.0,
-          "denominator": 50
-        },
-        "strict_cf_success": {
-          "count": 11,
-          "pct": 22.916666666666668,
-          "denominator": 48
-        }
-      },
-      "summary": {
-        "n": 52,
-        "metrics": {
-          "official_success": {
-            "count": 20,
-            "pct": 38.46153846153846
-          },
-          "strict_cf_success": {
-            "count": 12,
-            "pct": 23.076923076923077
-          },
-          "pure_approach_ok": {
-            "count": 45,
-            "pct": 86.53846153846153
-          },
-          "pure_retrieval_ok": {
-            "count": 28,
-            "pct": 53.84615384615385
-          },
-          "app_gt_mesh_col": {
-            "count": 11,
-            "pct": 21.153846153846153
-          },
-          "ret_gt_mesh_col": {
-            "count": 14,
-            "pct": 26.923076923076923
-          },
-          "official_zxe": {
-            "count": 17,
-            "pct": 32.69230769230769
-          },
-          "grasp_contact_ok": {
-            "count": 34,
-            "pct": 65.38461538461539
-          },
-          "retract_contact_ok": {
-            "count": 33,
-            "pct": 63.46153846153846
-          }
-        },
-        "failure_buckets": {
-          "success": 12,
-          "physical_grasp_slip": 3,
-          "retrieval_plan_fail": 9,
-          "retrieval_collision": 10,
-          "approach_plan_fail": 7,
-          "approach_collision": 11,
-          "start_invalid": 0
-        },
-        "categories": {
-          "on_table": {
-            "n": 4,
-            "official": {
-              "count": 3,
-              "pct": 75.0
-            },
-            "strict_cf": {
-              "count": 2,
-              "pct": 50.0
-            }
-          },
-          "in_drawer": {
-            "n": 8,
-            "official": {
-              "count": 4,
-              "pct": 50.0
-            },
-            "strict_cf": {
-              "count": 1,
-              "pct": 12.5
-            }
-          },
-          "on_shelf": {
-            "n": 22,
-            "official": {
-              "count": 8,
-              "pct": 36.36363636363637
-            },
-            "strict_cf": {
-              "count": 8,
-              "pct": 36.36363636363637
-            }
-          },
-          "in_basket": {
-            "n": 18,
-            "official": {
-              "count": 5,
-              "pct": 27.77777777777778
-            },
-            "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
-            }
-          }
-        },
-        "timing_breakdown_ms": {
-          "build_med_ms": 219.357423,
-          "ik_med_ms": 220.8375,
-          "plan_med_ms": 57.259712500000006,
-          "total_wall_med_ms": 527.751339
-        },
-        "settle_diagnostics": {
-          "n_checked": 52,
-          "n_dropped": 0,
-          "max_target_drop_z_m": 0.000314,
-          "max_target_disp_m": 0.00552,
-          "max_distractor_disp_m": 0.022393
-        }
-      },
-      "phase_totals_ms": {
-        "build": 12473.244320000007,
-        "ik": 11954.914999999995,
-        "plan": 8291.448274000002
-      },
-      "audit": "trajectory_cpu",
-      "pack_verified": true,
-      "attestation": {
-        "key_id": "maintainer-2026-v2",
-        "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -10645,34 +10645,34 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/KavrakiLab/vamp",
         "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 213.98843,
-          "ik_med_ms": 213.341,
-          "plan_med_ms": 72.7811485,
-          "total_wall_med_ms": 493.261588
+          "build_med_ms": 114.3466095,
+          "ik_med_ms": 773.9805,
+          "plan_med_ms": 28.7426415,
+          "total_wall_med_ms": 901.6511075000001
         },
         "notes": "Exclusive RTX 4090 Track A baseline: SIMD-vectorized KavrakiLab VAMP RRT-Connect."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 20,
-          "pct": 40.0,
+          "count": 21,
+          "pct": 42.0,
           "denominator": 50
         },
         "strict_cf_success": {
@@ -10685,48 +10685,48 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 21,
-            "pct": 40.38461538461539
+            "count": 22,
+            "pct": 42.30769230769231
           },
           "strict_cf_success": {
             "count": 17,
             "pct": 32.69230769230769
           },
           "pure_approach_ok": {
-            "count": 46,
-            "pct": 88.46153846153847
+            "count": 50,
+            "pct": 96.15384615384616
           },
           "pure_retrieval_ok": {
-            "count": 24,
-            "pct": 46.15384615384615
+            "count": 26,
+            "pct": 50.0
           },
           "app_gt_mesh_col": {
             "count": 9,
             "pct": 17.307692307692307
           },
           "ret_gt_mesh_col": {
-            "count": 5,
-            "pct": 9.615384615384615
+            "count": 6,
+            "pct": 11.538461538461538
           },
           "official_zxe": {
-            "count": 19,
-            "pct": 36.53846153846154
+            "count": 20,
+            "pct": 38.46153846153846
           },
           "grasp_contact_ok": {
-            "count": 35,
-            "pct": 67.3076923076923
+            "count": 39,
+            "pct": 75.0
           },
           "retract_contact_ok": {
-            "count": 34,
-            "pct": 65.38461538461539
+            "count": 39,
+            "pct": 75.0
           }
         },
         "failure_buckets": {
           "success": 17,
-          "physical_grasp_slip": 5,
-          "retrieval_plan_fail": 10,
-          "retrieval_collision": 5,
-          "approach_plan_fail": 6,
+          "physical_grasp_slip": 6,
+          "retrieval_plan_fail": 12,
+          "retrieval_collision": 6,
+          "approach_plan_fail": 2,
           "approach_collision": 9,
           "start_invalid": 0
         },
@@ -10745,30 +10745,30 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 3,
-              "pct": 37.5
+              "count": 4,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 2,
-              "pct": 25.0
+              "count": 3,
+              "pct": 37.5
             }
           },
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 11,
-              "pct": 50.0
-            },
-            "strict_cf": {
               "count": 10,
               "pct": 45.45454545454545
+            },
+            "strict_cf": {
+              "count": 9,
+              "pct": 40.90909090909091
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 5,
-              "pct": 27.77777777777778
+              "count": 6,
+              "pct": 33.333333333333336
             },
             "strict_cf": {
               "count": 3,
@@ -10777,10 +10777,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 213.98843,
-          "ik_med_ms": 213.341,
-          "plan_med_ms": 72.7811485,
-          "total_wall_med_ms": 493.261588
+          "build_med_ms": 114.3466095,
+          "ik_med_ms": 773.9805,
+          "plan_med_ms": 28.7426415,
+          "total_wall_med_ms": 901.6511075000001
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -10791,16 +10791,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 11625.03149,
-        "ik": 11736.574,
-        "plan": 4258.7057190000005
+        "build": 8022.8323629999995,
+        "ik": 41479.505000000005,
+        "plan": 1732.887661
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -10826,27 +10826,27 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/KavrakiLab/vamp",
         "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": false,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 233.3623695,
-          "ik_med_ms": 214.351,
-          "plan_med_ms": 67.4868905,
-          "total_wall_med_ms": 553.3314614999999
+          "build_med_ms": 249.9880015,
+          "ik_med_ms": 999.392,
+          "plan_med_ms": 64.94303149999999,
+          "total_wall_med_ms": 1317.8013225
         },
         "notes": "Exclusive RTX 4090 Track A baseline: SIMD-vectorized KavrakiLab VAMP RRT-Connect."
       },
@@ -10857,8 +10857,8 @@ window.FETCHBENCH_LOCAL_DATA = {
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 17,
-          "pct": 35.416666666666664,
+          "count": 16,
+          "pct": 33.333333333333336,
           "denominator": 48
         }
       },
@@ -10870,45 +10870,45 @@ window.FETCHBENCH_LOCAL_DATA = {
             "pct": 44.23076923076923
           },
           "strict_cf_success": {
-            "count": 19,
-            "pct": 36.53846153846154
+            "count": 17,
+            "pct": 32.69230769230769
           },
           "pure_approach_ok": {
-            "count": 46,
-            "pct": 88.46153846153847
+            "count": 49,
+            "pct": 94.23076923076923
           },
           "pure_retrieval_ok": {
             "count": 25,
             "pct": 48.07692307692308
           },
           "app_gt_mesh_col": {
-            "count": 7,
-            "pct": 13.461538461538462
+            "count": 9,
+            "pct": 17.307692307692307
           },
           "ret_gt_mesh_col": {
-            "count": 4,
-            "pct": 7.6923076923076925
+            "count": 6,
+            "pct": 11.538461538461538
           },
           "official_zxe": {
             "count": 21,
             "pct": 40.38461538461539
           },
           "grasp_contact_ok": {
-            "count": 34,
-            "pct": 65.38461538461539
+            "count": 39,
+            "pct": 75.0
           },
           "retract_contact_ok": {
-            "count": 33,
-            "pct": 63.46153846153846
+            "count": 38,
+            "pct": 73.07692307692308
           }
         },
         "failure_buckets": {
-          "success": 19,
-          "physical_grasp_slip": 6,
-          "retrieval_plan_fail": 9,
+          "success": 17,
+          "physical_grasp_slip": 7,
+          "retrieval_plan_fail": 11,
           "retrieval_collision": 5,
-          "approach_plan_fail": 6,
-          "approach_collision": 7,
+          "approach_plan_fail": 3,
+          "approach_collision": 9,
           "start_invalid": 0
         },
         "categories": {
@@ -10930,8 +10930,8 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 50.0
             },
             "strict_cf": {
-              "count": 4,
-              "pct": 50.0
+              "count": 3,
+              "pct": 37.5
             }
           },
           "on_shelf": {
@@ -10952,16 +10952,16 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 27.77777777777778
             },
             "strict_cf": {
-              "count": 3,
-              "pct": 16.666666666666668
+              "count": 2,
+              "pct": 11.11111111111111
             }
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 233.3623695,
-          "ik_med_ms": 214.351,
-          "plan_med_ms": 67.4868905,
-          "total_wall_med_ms": 553.3314614999999
+          "build_med_ms": 249.9880015,
+          "ik_med_ms": 999.392,
+          "plan_med_ms": 64.94303149999999,
+          "total_wall_med_ms": 1317.8013225
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -10972,16 +10972,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 13459.033470999997,
-        "ik": 11748.647999999997,
-        "plan": 4421.5754719999995
+        "build": 21004.820716,
+        "ik": 51123.361999999994,
+        "plan": 4397.875807
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     },
@@ -11007,34 +11007,34 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/KavrakiLab/vamp",
         "commit_sha": "7a5052da0565ac17825af217ea82978ad46b28f6",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-13",
+        "date": "2026-12-14",
         "verification_tier": "tier1_docker_reproduced",
         "budget_tier": "official_60s",
         "timeout_s": 60,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD Ryzen 9 7950X 16-Core Processor",
+          "num_threads": 32,
+          "ram_gb": 124.9
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.0.2"
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 205.7553395,
-          "ik_med_ms": 219.316,
-          "plan_med_ms": 47.239314500000006,
-          "total_wall_med_ms": 478.0009575
+          "build_med_ms": 124.4003765,
+          "ik_med_ms": 727.738,
+          "plan_med_ms": 16.3106805,
+          "total_wall_med_ms": 908.6808375
         },
         "notes": "Exclusive RTX 4090 Track A baseline: SIMD-vectorized KavrakiLab VAMP RRT-Connect."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 24,
-          "pct": 48.0,
+          "count": 26,
+          "pct": 52.0,
           "denominator": 50
         },
         "strict_cf_success": {
@@ -11047,49 +11047,49 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 24,
-            "pct": 46.15384615384615
+            "count": 26,
+            "pct": 50.0
           },
           "strict_cf_success": {
-            "count": 13,
-            "pct": 25.0
+            "count": 14,
+            "pct": 26.923076923076923
           },
           "pure_approach_ok": {
-            "count": 46,
-            "pct": 88.46153846153847
+            "count": 48,
+            "pct": 92.3076923076923
           },
           "pure_retrieval_ok": {
-            "count": 31,
-            "pct": 59.61538461538461
+            "count": 36,
+            "pct": 69.23076923076923
           },
           "app_gt_mesh_col": {
-            "count": 7,
-            "pct": 13.461538461538462
+            "count": 8,
+            "pct": 15.384615384615385
           },
           "ret_gt_mesh_col": {
-            "count": 16,
-            "pct": 30.76923076923077
+            "count": 19,
+            "pct": 36.53846153846154
           },
           "official_zxe": {
-            "count": 21,
-            "pct": 40.38461538461539
+            "count": 23,
+            "pct": 44.23076923076923
           },
           "grasp_contact_ok": {
-            "count": 35,
-            "pct": 67.3076923076923
+            "count": 40,
+            "pct": 76.92307692307692
           },
           "retract_contact_ok": {
-            "count": 34,
-            "pct": 65.38461538461539
+            "count": 40,
+            "pct": 76.92307692307692
           }
         },
         "failure_buckets": {
-          "success": 13,
-          "physical_grasp_slip": 5,
-          "retrieval_plan_fail": 7,
-          "retrieval_collision": 14,
-          "approach_plan_fail": 6,
-          "approach_collision": 7,
+          "success": 14,
+          "physical_grasp_slip": 3,
+          "retrieval_plan_fail": 6,
+          "retrieval_collision": 17,
+          "approach_plan_fail": 4,
+          "approach_collision": 8,
           "start_invalid": 0
         },
         "categories": {
@@ -11118,19 +11118,19 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 11,
-              "pct": 50.0
+              "count": 12,
+              "pct": 54.54545454545455
             },
             "strict_cf": {
-              "count": 9,
-              "pct": 40.90909090909091
+              "count": 10,
+              "pct": 45.45454545454545
             }
           },
           "in_basket": {
             "n": 18,
             "official": {
-              "count": 6,
-              "pct": 33.333333333333336
+              "count": 7,
+              "pct": 38.888888888888886
             },
             "strict_cf": {
               "count": 1,
@@ -11139,10 +11139,10 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "timing_breakdown_ms": {
-          "build_med_ms": 205.7553395,
-          "ik_med_ms": 219.316,
-          "plan_med_ms": 47.239314500000006,
-          "total_wall_med_ms": 478.0009575
+          "build_med_ms": 124.4003765,
+          "ik_med_ms": 727.738,
+          "plan_med_ms": 16.3106805,
+          "total_wall_med_ms": 908.6808375
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -11153,16 +11153,16 @@ window.FETCHBENCH_LOCAL_DATA = {
         }
       },
       "phase_totals_ms": {
-        "build": 13165.663041999998,
-        "ik": 11719.578,
-        "plan": 2495.3419029999986
+        "build": 13509.847677999998,
+        "ik": 38525.049,
+        "plan": 975.1792589999999
       },
       "audit": "trajectory_cpu",
       "pack_verified": true,
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
-        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0-rtx4090-evidence",
+        "reproduction_url": "https://github.com/ZhouYixuanRobtic/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
     }

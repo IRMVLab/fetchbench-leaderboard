@@ -2,24 +2,24 @@
   "n": 52,
   "metrics": {
     "official_success": {
-      "count": 15,
-      "pct": 28.846153846153847
+      "count": 14,
+      "pct": 26.923076923076923
     },
     "strict_cf_success": {
       "count": 13,
       "pct": 25.0
     },
     "pure_approach_ok": {
-      "count": 36,
-      "pct": 69.23076923076923
+      "count": 32,
+      "pct": 61.53846153846154
     },
     "pure_retrieval_ok": {
-      "count": 19,
-      "pct": 36.53846153846154
+      "count": 17,
+      "pct": 32.69230769230769
     },
     "app_gt_mesh_col": {
-      "count": 1,
-      "pct": 1.9230769230769231
+      "count": 0,
+      "pct": 0.0
     },
     "ret_gt_mesh_col": {
       "count": 4,
@@ -30,33 +30,33 @@
       "pct": 26.923076923076923
     },
     "grasp_contact_ok": {
-      "count": 29,
-      "pct": 55.76923076923077
+      "count": 25,
+      "pct": 48.07692307692308
     },
     "retract_contact_ok": {
-      "count": 28,
-      "pct": 53.84615384615385
+      "count": 22,
+      "pct": 42.30769230769231
     }
   },
   "failure_buckets": {
     "success": 13,
-    "physical_grasp_slip": 9,
-    "retrieval_plan_fail": 8,
-    "retrieval_collision": 5,
-    "approach_plan_fail": 16,
-    "approach_collision": 1,
+    "physical_grasp_slip": 10,
+    "retrieval_plan_fail": 5,
+    "retrieval_collision": 4,
+    "approach_plan_fail": 20,
+    "approach_collision": 0,
     "start_invalid": 0
   },
   "categories": {
     "on_table": {
       "n": 4,
       "official": {
-        "count": 2,
-        "pct": 50.0
+        "count": 1,
+        "pct": 25.0
       },
       "strict_cf": {
-        "count": 2,
-        "pct": 50.0
+        "count": 1,
+        "pct": 25.0
       }
     },
     "in_drawer": {
@@ -88,16 +88,16 @@
         "pct": 11.11111111111111
       },
       "strict_cf": {
-        "count": 1,
-        "pct": 5.555555555555555
+        "count": 2,
+        "pct": 11.11111111111111
       }
     }
   },
   "timing_breakdown_ms": {
-    "build_med_ms": 111.99873500000001,
+    "build_med_ms": 21.8424555,
     "ik_med_ms": 0.0,
-    "plan_med_ms": 1776.166799,
-    "total_wall_med_ms": 1908.2954169999998
+    "plan_med_ms": 864.48954,
+    "total_wall_med_ms": 888.185189
   },
   "settle_diagnostics": {
     "n_checked": 52,

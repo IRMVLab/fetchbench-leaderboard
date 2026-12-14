@@ -10,16 +10,16 @@
       "pct": 0.0
     },
     "pure_approach_ok": {
-      "count": 0,
-      "pct": 0.0
+      "count": 10,
+      "pct": 19.23076923076923
     },
     "pure_retrieval_ok": {
       "count": 0,
       "pct": 0.0
     },
     "app_gt_mesh_col": {
-      "count": 0,
-      "pct": 0.0
+      "count": 4,
+      "pct": 7.6923076923076925
     },
     "ret_gt_mesh_col": {
       "count": 0,
@@ -30,21 +30,21 @@
       "pct": 0.0
     },
     "grasp_contact_ok": {
-      "count": 0,
-      "pct": 0.0
+      "count": 7,
+      "pct": 13.461538461538462
     },
     "retract_contact_ok": {
-      "count": 0,
-      "pct": 0.0
+      "count": 6,
+      "pct": 11.538461538461538
     }
   },
   "failure_buckets": {
     "success": 0,
-    "physical_grasp_slip": 0,
-    "retrieval_plan_fail": 0,
+    "physical_grasp_slip": 2,
+    "retrieval_plan_fail": 4,
     "retrieval_collision": 0,
-    "approach_plan_fail": 52,
-    "approach_collision": 0,
+    "approach_plan_fail": 42,
+    "approach_collision": 4,
     "start_invalid": 0
   },
   "categories": {
@@ -94,10 +94,10 @@
     }
   },
   "timing_breakdown_ms": {
-    "build_med_ms": 137.5537985,
+    "build_med_ms": 80.2390635,
     "ik_med_ms": 0.0,
-    "plan_med_ms": 3166.287246,
-    "total_wall_med_ms": 3291.6507149999998
+    "plan_med_ms": 2289.6700170000004,
+    "total_wall_med_ms": 2367.0581035
   },
   "settle_diagnostics": {
     "n_checked": 52,

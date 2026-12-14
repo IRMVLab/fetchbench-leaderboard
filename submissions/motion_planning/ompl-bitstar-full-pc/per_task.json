@@ -19,10 +19,10 @@
       "approach_e": true
     },
     "failure_bucket": "approach_plan_fail",
-    "build_ms": 81.230191,
-    "ik_ms": 1741.883,
-    "plan_ms": 334.618803,
-    "total_wall_ms": 2157.731994,
+    "build_ms": 126.384771,
+    "ik_ms": 1848.054,
+    "plan_ms": 652.354706,
+    "total_wall_ms": 2626.793477,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -57,9 +57,9 @@
     "strict_cf_success": false,
     "pure_approach_ok": true,
     "pure_retrieval_ok": false,
-    "grasp_contact_ok": false,
-    "retract_contact_ok": false,
-    "app_gt_mesh_col": true,
+    "grasp_contact_ok": true,
+    "retract_contact_ok": true,
+    "app_gt_mesh_col": false,
     "ret_gt_mesh_col": false,
     "eval_flags": {
       "z": false,
@@ -67,19 +67,19 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "approach_collision",
-    "build_ms": 216.85218,
-    "ik_ms": 2648.363,
-    "plan_ms": 3397.843916,
-    "total_wall_ms": 6263.059096,
+    "failure_bucket": "retrieval_plan_fail",
+    "build_ms": 184.313247,
+    "ik_ms": 1310.537,
+    "plan_ms": 3100.010525,
+    "total_wall_ms": 4594.860772,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 2338,
-        "col_steps": 10,
-        "col_step": 2148,
-        "col_body": "panda_rightfinger",
-        "max_pen_mm": 3.365
+        "audited_pts": 1970,
+        "col_steps": 0,
+        "col_step": -1,
+        "col_body": "",
+        "max_pen_mm": 0.0
       },
       "retrieval": {
         "audited_pts": 0,
@@ -117,14 +117,14 @@
       "approach_e": true
     },
     "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 152.047856,
-    "ik_ms": 1645.427,
-    "plan_ms": 1357.827308,
-    "total_wall_ms": 3155.302164,
+    "build_ms": 188.750811,
+    "ik_ms": 1742.723,
+    "plan_ms": 1022.926882,
+    "total_wall_ms": 2954.400693,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 2706,
+        "audited_pts": 1640,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -166,14 +166,14 @@
       "approach_e": true
     },
     "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 213.785909,
-    "ik_ms": 2355.299,
-    "plan_ms": 3136.50495,
-    "total_wall_ms": 5705.589859,
+    "build_ms": 64.22086,
+    "ik_ms": 963.93,
+    "plan_ms": 3095.988017,
+    "total_wall_ms": 4124.138877,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 2192,
+        "audited_pts": 2052,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -215,21 +215,21 @@
       "approach_e": true
     },
     "failure_bucket": "success",
-    "build_ms": 157.53422,
-    "ik_ms": 1727.542,
-    "plan_ms": 61.154956,
-    "total_wall_ms": 1946.231176,
+    "build_ms": 227.896227,
+    "ik_ms": 720.284,
+    "plan_ms": 90.863197,
+    "total_wall_ms": 1039.043424,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 702,
+        "audited_pts": 676,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 625,
+        "audited_pts": 635,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -264,10 +264,10 @@
       "approach_e": true
     },
     "failure_bucket": "success",
-    "build_ms": 196.381955,
-    "ik_ms": 494.121,
-    "plan_ms": 92.472243,
-    "total_wall_ms": 782.975198,
+    "build_ms": 123.933454,
+    "ik_ms": 919.679,
+    "plan_ms": 44.386471,
+    "total_wall_ms": 1087.998925,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -313,10 +313,10 @@
       "approach_e": true
     },
     "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 185.788962,
-    "ik_ms": 1719.874,
-    "plan_ms": 23.907795,
-    "total_wall_ms": 1929.570757,
+    "build_ms": 391.12326,
+    "ik_ms": 1461.684,
+    "plan_ms": 20.578719,
+    "total_wall_ms": 1873.385979,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -346,37 +346,37 @@
     "scene_name": "RigidObjDeskWall_0",
     "task_id": 3,
     "category": "on_shelf",
-    "official_success": false,
-    "official_zxe": false,
-    "strict_cf_success": false,
+    "official_success": true,
+    "official_zxe": true,
+    "strict_cf_success": true,
     "pure_approach_ok": true,
-    "pure_retrieval_ok": false,
+    "pure_retrieval_ok": true,
     "grasp_contact_ok": true,
     "retract_contact_ok": true,
     "app_gt_mesh_col": false,
     "ret_gt_mesh_col": false,
     "eval_flags": {
       "z": true,
-      "x": false,
+      "x": true,
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 805.149349,
-    "ik_ms": 1459.73,
-    "plan_ms": 98.801783,
-    "total_wall_ms": 2363.681132,
+    "failure_bucket": "success",
+    "build_ms": 56.675241,
+    "ik_ms": 1920.893,
+    "plan_ms": 88.341806,
+    "total_wall_ms": 2065.910047,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 752,
+        "audited_pts": 766,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 0,
+        "audited_pts": 1325,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -411,10 +411,10 @@
       "approach_e": true
     },
     "failure_bucket": "physical_grasp_slip",
-    "build_ms": 134.10505,
-    "ik_ms": 1304.488,
-    "plan_ms": 194.448942,
-    "total_wall_ms": 1633.041992,
+    "build_ms": 99.59568,
+    "ik_ms": 1220.725,
+    "plan_ms": 16.820126,
+    "total_wall_ms": 1337.140806,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -460,10 +460,10 @@
       "approach_e": true
     },
     "failure_bucket": "success",
-    "build_ms": 91.24927,
-    "ik_ms": 901.955,
-    "plan_ms": 258.120703,
-    "total_wall_ms": 1251.324973,
+    "build_ms": 59.239351,
+    "ik_ms": 2182.086,
+    "plan_ms": 64.95099,
+    "total_wall_ms": 2306.276341,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -509,10 +509,10 @@
       "approach_e": true
     },
     "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 199.880677,
-    "ik_ms": 2449.692,
-    "plan_ms": 184.940311,
-    "total_wall_ms": 2834.512988,
+    "build_ms": 50.02729,
+    "ik_ms": 1414.919,
+    "plan_ms": 36.627449,
+    "total_wall_ms": 1501.573739,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -558,10 +558,10 @@
       "approach_e": true
     },
     "failure_bucket": "success",
-    "build_ms": 324.411519,
-    "ik_ms": 1259.595,
-    "plan_ms": 159.57305,
-    "total_wall_ms": 1743.579569,
+    "build_ms": 70.230417,
+    "ik_ms": 2738.343,
+    "plan_ms": 115.216702,
+    "total_wall_ms": 2923.790119,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -591,41 +591,41 @@
     "scene_name": "RigidObjDoubleDoorCabinet_0",
     "task_id": 0,
     "category": "on_shelf",
-    "official_success": false,
-    "official_zxe": false,
-    "strict_cf_success": false,
+    "official_success": true,
+    "official_zxe": true,
+    "strict_cf_success": true,
     "pure_approach_ok": true,
     "pure_retrieval_ok": true,
     "grasp_contact_ok": true,
     "retract_contact_ok": true,
     "app_gt_mesh_col": false,
-    "ret_gt_mesh_col": true,
+    "ret_gt_mesh_col": false,
     "eval_flags": {
-      "z": false,
-      "x": false,
+      "z": true,
+      "x": true,
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "retrieval_collision",
-    "build_ms": 184.589641,
-    "ik_ms": 1341.116,
-    "plan_ms": 6486.380994,
-    "total_wall_ms": 8012.086635,
+    "failure_bucket": "success",
+    "build_ms": 161.593401,
+    "ik_ms": 1066.747,
+    "plan_ms": 1552.616868,
+    "total_wall_ms": 2780.957269,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 732,
+        "audited_pts": 1800,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 913,
-        "col_steps": 184,
-        "col_step": 68,
-        "col_body": "carried_goal",
-        "max_pen_mm": 6.817
+        "audited_pts": 827,
+        "col_steps": 0,
+        "col_step": -1,
+        "col_body": "",
+        "max_pen_mm": 0.0
       }
     },
     "settle_diag": {
@@ -645,9 +645,9 @@
     "strict_cf_success": false,
     "pure_approach_ok": true,
     "pure_retrieval_ok": false,
-    "grasp_contact_ok": true,
-    "retract_contact_ok": true,
-    "app_gt_mesh_col": false,
+    "grasp_contact_ok": false,
+    "retract_contact_ok": false,
+    "app_gt_mesh_col": true,
     "ret_gt_mesh_col": false,
     "eval_flags": {
       "z": true,
@@ -655,19 +655,19 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 402.962173,
-    "ik_ms": 1309.301,
-    "plan_ms": 4623.057991,
-    "total_wall_ms": 6335.321164,
+    "failure_bucket": "approach_collision",
+    "build_ms": 176.227264,
+    "ik_ms": 1496.766,
+    "plan_ms": 1499.849998,
+    "total_wall_ms": 3172.843262,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1092,
-        "col_steps": 0,
-        "col_step": -1,
-        "col_body": "",
-        "max_pen_mm": 0.0
+        "audited_pts": 1482,
+        "col_steps": 6,
+        "col_step": 1280,
+        "col_body": "panda_leftfinger",
+        "max_pen_mm": 2.491
       },
       "retrieval": {
         "audited_pts": 0,
@@ -705,10 +705,10 @@
       "approach_e": true
     },
     "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 540.806718,
-    "ik_ms": 900.742,
-    "plan_ms": 3255.73934,
-    "total_wall_ms": 4697.288058,
+    "build_ms": 158.122114,
+    "ik_ms": 3393.165,
+    "plan_ms": 3259.509112,
+    "total_wall_ms": 6810.796226,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -754,22 +754,22 @@
       "approach_e": true
     },
     "failure_bucket": "approach_collision",
-    "build_ms": 473.081771,
-    "ik_ms": 403.746,
-    "plan_ms": 1578.58432,
-    "total_wall_ms": 2455.412091,
+    "build_ms": 85.405437,
+    "ik_ms": 898.403,
+    "plan_ms": 1074.303788,
+    "total_wall_ms": 2058.112225,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
         "audited_pts": 678,
-        "col_steps": 78,
+        "col_steps": 62,
         "col_step": 600,
         "col_body": "panda_hand",
         "max_pen_mm": 9.281
       },
       "retrieval": {
-        "audited_pts": 3253,
-        "col_steps": 21,
+        "audited_pts": 2597,
+        "col_steps": 13,
         "col_step": 1,
         "col_body": "panda_hand",
         "max_pen_mm": 20.629
@@ -794,7 +794,7 @@
     "pure_retrieval_ok": false,
     "grasp_contact_ok": true,
     "retract_contact_ok": true,
-    "app_gt_mesh_col": false,
+    "app_gt_mesh_col": true,
     "ret_gt_mesh_col": false,
     "eval_flags": {
       "z": false,
@@ -802,19 +802,19 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 124.278262,
-    "ik_ms": 1771.701,
-    "plan_ms": 1377.379687,
-    "total_wall_ms": 3273.358949,
+    "failure_bucket": "approach_collision",
+    "build_ms": 127.803549,
+    "ik_ms": 1939.926,
+    "plan_ms": 3023.180959,
+    "total_wall_ms": 5090.910508,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1658,
-        "col_steps": 0,
-        "col_step": -1,
-        "col_body": "",
-        "max_pen_mm": 0.0
+        "audited_pts": 1594,
+        "col_steps": 62,
+        "col_step": 1532,
+        "col_body": "panda_link7",
+        "max_pen_mm": 21.208
       },
       "retrieval": {
         "audited_pts": 0,
@@ -836,37 +836,37 @@
     "scene_name": "RigidObjDrawerShelf_0",
     "task_id": 1,
     "category": "in_drawer",
-    "official_success": false,
-    "official_zxe": false,
-    "strict_cf_success": false,
-    "pure_approach_ok": false,
-    "pure_retrieval_ok": false,
-    "grasp_contact_ok": false,
-    "retract_contact_ok": false,
+    "official_success": true,
+    "official_zxe": true,
+    "strict_cf_success": true,
+    "pure_approach_ok": true,
+    "pure_retrieval_ok": true,
+    "grasp_contact_ok": true,
+    "retract_contact_ok": true,
     "app_gt_mesh_col": false,
     "ret_gt_mesh_col": false,
     "eval_flags": {
-      "z": false,
-      "x": false,
+      "z": true,
+      "x": true,
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "approach_plan_fail",
-    "build_ms": 104.858608,
-    "ik_ms": 704.413,
-    "plan_ms": 1700.629862,
-    "total_wall_ms": 2509.90147,
+    "failure_bucket": "success",
+    "build_ms": 82.492863,
+    "ik_ms": 3105.882,
+    "plan_ms": 2339.674767,
+    "total_wall_ms": 5528.04963,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 0,
+        "audited_pts": 1928,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 0,
+        "audited_pts": 3597,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -901,10 +901,10 @@
       "approach_e": true
     },
     "failure_bucket": "success",
-    "build_ms": 323.496902,
-    "ik_ms": 967.75,
-    "plan_ms": 1098.843305,
-    "total_wall_ms": 2390.090207,
+    "build_ms": 170.87164,
+    "ik_ms": 761.297,
+    "plan_ms": 53.821912,
+    "total_wall_ms": 985.990552,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -950,10 +950,10 @@
       "approach_e": true
     },
     "failure_bucket": "success",
-    "build_ms": 1684.411496,
-    "ik_ms": 1588.115,
-    "plan_ms": 1711.265417,
-    "total_wall_ms": 4983.791913,
+    "build_ms": 77.777559,
+    "ik_ms": 1478.953,
+    "plan_ms": 1074.982422,
+    "total_wall_ms": 2631.712981,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -964,7 +964,7 @@
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 1805,
+        "audited_pts": 1781,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -999,10 +999,10 @@
       "approach_e": true
     },
     "failure_bucket": "retrieval_collision",
-    "build_ms": 173.375792,
-    "ik_ms": 1125.518,
-    "plan_ms": 286.149981,
-    "total_wall_ms": 1585.043773,
+    "build_ms": 202.285215,
+    "ik_ms": 1527.566,
+    "plan_ms": 118.294397,
+    "total_wall_ms": 1848.145612,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1048,10 +1048,10 @@
       "approach_e": true
     },
     "failure_bucket": "physical_grasp_slip",
-    "build_ms": 130.440408,
-    "ik_ms": 2623.015,
-    "plan_ms": 2167.573095,
-    "total_wall_ms": 4921.028503,
+    "build_ms": 122.15679,
+    "ik_ms": 924.788,
+    "plan_ms": 2166.71918,
+    "total_wall_ms": 3213.66397,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1083,24 +1083,24 @@
     "category": "in_drawer",
     "official_success": true,
     "official_zxe": true,
-    "strict_cf_success": false,
+    "strict_cf_success": true,
     "pure_approach_ok": true,
     "pure_retrieval_ok": true,
     "grasp_contact_ok": true,
     "retract_contact_ok": true,
     "app_gt_mesh_col": false,
-    "ret_gt_mesh_col": true,
+    "ret_gt_mesh_col": false,
     "eval_flags": {
       "z": true,
       "x": true,
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "retrieval_collision",
-    "build_ms": 120.604638,
-    "ik_ms": 1781.819,
-    "plan_ms": 128.668685,
-    "total_wall_ms": 2031.092323,
+    "failure_bucket": "success",
+    "build_ms": 82.224411,
+    "ik_ms": 1085.263,
+    "plan_ms": 1123.074718,
+    "total_wall_ms": 2290.562129,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1111,11 +1111,11 @@
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 1385,
-        "col_steps": 18,
-        "col_step": 252,
-        "col_body": "carried_goal",
-        "max_pen_mm": 14.918
+        "audited_pts": 1391,
+        "col_steps": 0,
+        "col_step": -1,
+        "col_body": "",
+        "max_pen_mm": 0.0
       }
     },
     "settle_diag": {
@@ -1146,10 +1146,10 @@
       "approach_e": true
     },
     "failure_bucket": "success",
-    "build_ms": 210.337397,
-    "ik_ms": 1618.243,
-    "plan_ms": 2178.283821,
-    "total_wall_ms": 4006.864218,
+    "build_ms": 59.709546,
+    "ik_ms": 1093.884,
+    "plan_ms": 2079.921898,
+    "total_wall_ms": 3233.515444,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1160,7 +1160,7 @@
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 1943,
+        "audited_pts": 2301,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -1179,26 +1179,26 @@
     "scene_name": "RigidObjEketShelf_0",
     "task_id": 0,
     "category": "on_shelf",
-    "official_success": false,
-    "official_zxe": false,
-    "strict_cf_success": false,
+    "official_success": true,
+    "official_zxe": true,
+    "strict_cf_success": true,
     "pure_approach_ok": true,
-    "pure_retrieval_ok": false,
+    "pure_retrieval_ok": true,
     "grasp_contact_ok": true,
     "retract_contact_ok": true,
     "app_gt_mesh_col": false,
     "ret_gt_mesh_col": false,
     "eval_flags": {
-      "z": false,
-      "x": false,
+      "z": true,
+      "x": true,
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 329.250841,
-    "ik_ms": 875.676,
-    "plan_ms": 3464.766277,
-    "total_wall_ms": 4669.693118,
+    "failure_bucket": "success",
+    "build_ms": 124.916138,
+    "ik_ms": 1081.491,
+    "plan_ms": 1207.019082,
+    "total_wall_ms": 2413.42622,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1209,7 +1209,7 @@
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 0,
+        "audited_pts": 3875,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -1228,37 +1228,37 @@
     "scene_name": "RigidObjEketShelf_0",
     "task_id": 1,
     "category": "on_shelf",
-    "official_success": false,
-    "official_zxe": false,
-    "strict_cf_success": false,
-    "pure_approach_ok": false,
-    "pure_retrieval_ok": false,
-    "grasp_contact_ok": false,
-    "retract_contact_ok": false,
+    "official_success": true,
+    "official_zxe": true,
+    "strict_cf_success": true,
+    "pure_approach_ok": true,
+    "pure_retrieval_ok": true,
+    "grasp_contact_ok": true,
+    "retract_contact_ok": true,
     "app_gt_mesh_col": false,
     "ret_gt_mesh_col": false,
     "eval_flags": {
       "z": true,
-      "x": false,
+      "x": true,
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "approach_plan_fail",
-    "build_ms": 71.667783,
-    "ik_ms": 1092.336,
-    "plan_ms": 1738.970334,
-    "total_wall_ms": 2902.974117,
+    "failure_bucket": "success",
+    "build_ms": 162.254058,
+    "ik_ms": 2599.999,
+    "plan_ms": 2235.758379,
+    "total_wall_ms": 4998.011437,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 0,
+        "audited_pts": 1384,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 0,
+        "audited_pts": 3381,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -1293,14 +1293,14 @@
       "approach_e": true
     },
     "failure_bucket": "physical_grasp_slip",
-    "build_ms": 143.618215,
-    "ik_ms": 2348.738,
-    "plan_ms": 1580.467,
-    "total_wall_ms": 4072.823215,
+    "build_ms": 93.267161,
+    "ik_ms": 2177.5,
+    "plan_ms": 1024.612193,
+    "total_wall_ms": 3295.379354,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1416,
+        "audited_pts": 2048,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -1342,21 +1342,21 @@
       "approach_e": true
     },
     "failure_bucket": "success",
-    "build_ms": 138.69613,
-    "ik_ms": 1730.361,
-    "plan_ms": 2471.217216,
-    "total_wall_ms": 4340.274346,
+    "build_ms": 154.219609,
+    "ik_ms": 4006.886,
+    "plan_ms": 1534.48662,
+    "total_wall_ms": 5695.592229,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1330,
+        "audited_pts": 2882,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 1481,
+        "audited_pts": 1145,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -1391,14 +1391,14 @@
       "approach_e": true
     },
     "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 289.487498,
-    "ik_ms": 1689.46,
-    "plan_ms": 4598.342728,
-    "total_wall_ms": 6577.290226,
+    "build_ms": 70.963929,
+    "ik_ms": 2440.106,
+    "plan_ms": 3531.497643,
+    "total_wall_ms": 6042.567572,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 2246,
+        "audited_pts": 2640,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -1440,10 +1440,10 @@
       "approach_e": true
     },
     "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 326.108568,
-    "ik_ms": 1462.96,
-    "plan_ms": 1516.824054,
-    "total_wall_ms": 3305.892622,
+    "build_ms": 147.478136,
+    "ik_ms": 2192.799,
+    "plan_ms": 1057.070538,
+    "total_wall_ms": 3397.347674,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1489,10 +1489,10 @@
       "approach_e": true
     },
     "failure_bucket": "approach_collision",
-    "build_ms": 148.759469,
-    "ik_ms": 1351.746,
-    "plan_ms": 3767.698297,
-    "total_wall_ms": 5268.203766,
+    "build_ms": 89.018063,
+    "ik_ms": 2800.92,
+    "plan_ms": 3142.149263,
+    "total_wall_ms": 6032.087326,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1538,10 +1538,10 @@
       "approach_e": true
     },
     "failure_bucket": "approach_collision",
-    "build_ms": 124.890918,
-    "ik_ms": 971.834,
-    "plan_ms": 3136.269332,
-    "total_wall_ms": 4232.99425,
+    "build_ms": 65.676854,
+    "ik_ms": 1695.55,
+    "plan_ms": 2351.267348,
+    "total_wall_ms": 4112.494202,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1587,14 +1587,14 @@
       "approach_e": true
     },
     "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 124.762497,
-    "ik_ms": 541.472,
-    "plan_ms": 4628.924002,
-    "total_wall_ms": 5295.158499,
+    "build_ms": 133.187562,
+    "ik_ms": 3562.606,
+    "plan_ms": 3359.153548,
+    "total_wall_ms": 7054.94711,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 3142,
+        "audited_pts": 4046,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -1636,10 +1636,10 @@
       "approach_e": true
     },
     "failure_bucket": "approach_collision",
-    "build_ms": 124.475909,
-    "ik_ms": 451.61,
-    "plan_ms": 361.701479,
-    "total_wall_ms": 937.787388,
+    "build_ms": 85.792365,
+    "ik_ms": 2266.039,
+    "plan_ms": 34.846282,
+    "total_wall_ms": 2386.677647,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1669,26 +1669,26 @@
     "scene_name": "RigidObjLargeShelf_0",
     "task_id": 2,
     "category": "on_shelf",
-    "official_success": false,
-    "official_zxe": false,
+    "official_success": true,
+    "official_zxe": true,
     "strict_cf_success": false,
     "pure_approach_ok": true,
-    "pure_retrieval_ok": false,
+    "pure_retrieval_ok": true,
     "grasp_contact_ok": true,
     "retract_contact_ok": true,
     "app_gt_mesh_col": false,
-    "ret_gt_mesh_col": false,
+    "ret_gt_mesh_col": true,
     "eval_flags": {
       "z": true,
-      "x": false,
+      "x": true,
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 226.716436,
-    "ik_ms": 767.443,
-    "plan_ms": 2509.828916,
-    "total_wall_ms": 3503.988352,
+    "failure_bucket": "retrieval_collision",
+    "build_ms": 63.670426,
+    "ik_ms": 1179.281,
+    "plan_ms": 1178.199327,
+    "total_wall_ms": 2421.150753,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1699,11 +1699,11 @@
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 0,
-        "col_steps": 0,
-        "col_step": -1,
-        "col_body": "",
-        "max_pen_mm": 0.0
+        "audited_pts": 2149,
+        "col_steps": 227,
+        "col_step": 1,
+        "col_body": "panda_link6",
+        "max_pen_mm": 21.887
       }
     },
     "settle_diag": {
@@ -1734,10 +1734,10 @@
       "approach_e": true
     },
     "failure_bucket": "approach_plan_fail",
-    "build_ms": 61.02508,
-    "ik_ms": 836.29,
-    "plan_ms": 549.855661,
-    "total_wall_ms": 1447.170741,
+    "build_ms": 29.015992,
+    "ik_ms": 2458.397,
+    "plan_ms": 1279.463015,
+    "total_wall_ms": 3766.876007,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1783,10 +1783,10 @@
       "approach_e": true
     },
     "failure_bucket": "approach_plan_fail",
-    "build_ms": 58.96133,
-    "ik_ms": 1065.479,
-    "plan_ms": 3791.960175,
-    "total_wall_ms": 4916.400505,
+    "build_ms": 67.795496,
+    "ik_ms": 2647.558,
+    "plan_ms": 3022.409796,
+    "total_wall_ms": 5737.763292,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1832,10 +1832,10 @@
       "approach_e": true
     },
     "failure_bucket": "approach_plan_fail",
-    "build_ms": 55.876076,
-    "ik_ms": 1444.712,
-    "plan_ms": 968.086608,
-    "total_wall_ms": 2468.674684,
+    "build_ms": 32.295672,
+    "ik_ms": 4070.187,
+    "plan_ms": 2023.3617,
+    "total_wall_ms": 6125.844372,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1868,11 +1868,11 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": false,
+    "pure_approach_ok": true,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
-    "app_gt_mesh_col": false,
+    "app_gt_mesh_col": true,
     "ret_gt_mesh_col": false,
     "eval_flags": {
       "z": false,
@@ -1880,19 +1880,19 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "approach_plan_fail",
-    "build_ms": 72.99947,
-    "ik_ms": 684.148,
-    "plan_ms": 4562.543864,
-    "total_wall_ms": 5319.691334,
+    "failure_bucket": "approach_collision",
+    "build_ms": 55.730424,
+    "ik_ms": 2956.484,
+    "plan_ms": 1129.661734,
+    "total_wall_ms": 4141.876158,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 0,
-        "col_steps": 0,
-        "col_step": -1,
-        "col_body": "",
-        "max_pen_mm": 0.0
+        "audited_pts": 3026,
+        "col_steps": 104,
+        "col_step": 2798,
+        "col_body": "panda_hand",
+        "max_pen_mm": 138.115
       },
       "retrieval": {
         "audited_pts": 0,
@@ -1930,10 +1930,10 @@
       "approach_e": true
     },
     "failure_bucket": "physical_grasp_slip",
-    "build_ms": 145.772213,
-    "ik_ms": 833.581,
-    "plan_ms": 233.837547,
-    "total_wall_ms": 1213.19076,
+    "build_ms": 53.003004,
+    "ik_ms": 2424.481,
+    "plan_ms": 25.00774,
+    "total_wall_ms": 2502.491744,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -1963,37 +1963,37 @@
     "scene_name": "RigidObjRoundTable_0",
     "task_id": 0,
     "category": "in_basket",
-    "official_success": true,
+    "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
     "pure_approach_ok": true,
-    "pure_retrieval_ok": true,
+    "pure_retrieval_ok": false,
     "grasp_contact_ok": true,
     "retract_contact_ok": true,
     "app_gt_mesh_col": false,
     "ret_gt_mesh_col": false,
     "eval_flags": {
-      "z": true,
-      "x": true,
-      "e": false,
+      "z": false,
+      "x": false,
+      "e": true,
       "approach_e": true
     },
-    "failure_bucket": "retrieval_collision",
-    "build_ms": 149.327649,
-    "ik_ms": 1409.789,
-    "plan_ms": 2212.969399,
-    "total_wall_ms": 3772.086048,
+    "failure_bucket": "retrieval_plan_fail",
+    "build_ms": 80.866024,
+    "ik_ms": 723.694,
+    "plan_ms": 37.384179,
+    "total_wall_ms": 841.944203,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1224,
+        "audited_pts": 1258,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 1587,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -2013,8 +2013,8 @@
     "task_id": 1,
     "category": "in_basket",
     "official_success": true,
-    "official_zxe": true,
-    "strict_cf_success": true,
+    "official_zxe": false,
+    "strict_cf_success": false,
     "pure_approach_ok": true,
     "pure_retrieval_ok": true,
     "grasp_contact_ok": true,
@@ -2024,14 +2024,14 @@
     "eval_flags": {
       "z": true,
       "x": true,
-      "e": true,
+      "e": false,
       "approach_e": true
     },
-    "failure_bucket": "success",
-    "build_ms": 97.252155,
-    "ik_ms": 1201.32,
-    "plan_ms": 363.643804,
-    "total_wall_ms": 1662.215959,
+    "failure_bucket": "retrieval_collision",
+    "build_ms": 63.032422,
+    "ik_ms": 1419.868,
+    "plan_ms": 1026.637858,
+    "total_wall_ms": 2509.53828,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -2042,7 +2042,7 @@
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 1169,
+        "audited_pts": 1915,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -2077,10 +2077,10 @@
       "approach_e": true
     },
     "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 237.44353,
-    "ik_ms": 1727.597,
-    "plan_ms": 32.444626,
-    "total_wall_ms": 1997.485156,
+    "build_ms": 43.089191,
+    "ik_ms": 817.424,
+    "plan_ms": 19.451367,
+    "total_wall_ms": 879.964558,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -2126,10 +2126,10 @@
       "approach_e": true
     },
     "failure_bucket": "retrieval_collision",
-    "build_ms": 91.885385,
-    "ik_ms": 1464.752,
-    "plan_ms": 1593.973829,
-    "total_wall_ms": 3150.611214,
+    "build_ms": 43.753553,
+    "ik_ms": 1964.024,
+    "plan_ms": 1033.861425,
+    "total_wall_ms": 3041.638978,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -2140,7 +2140,7 @@
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 1265,
+        "audited_pts": 1443,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -2175,10 +2175,10 @@
       "approach_e": true
     },
     "failure_bucket": "approach_plan_fail",
-    "build_ms": 74.948945,
-    "ik_ms": 2573.977,
-    "plan_ms": 1049.887609,
-    "total_wall_ms": 3698.813554,
+    "build_ms": 36.01243,
+    "ik_ms": 1078.599,
+    "plan_ms": 1015.842456,
+    "total_wall_ms": 2130.453886,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -2211,11 +2211,11 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
-    "grasp_contact_ok": true,
-    "retract_contact_ok": true,
-    "app_gt_mesh_col": true,
+    "grasp_contact_ok": false,
+    "retract_contact_ok": false,
+    "app_gt_mesh_col": false,
     "ret_gt_mesh_col": false,
     "eval_flags": {
       "z": true,
@@ -2223,19 +2223,19 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "approach_collision",
-    "build_ms": 142.584734,
-    "ik_ms": 2405.221,
-    "plan_ms": 2457.758015,
-    "total_wall_ms": 5005.563749,
+    "failure_bucket": "approach_plan_fail",
+    "build_ms": 81.758376,
+    "ik_ms": 1144.167,
+    "plan_ms": 1007.751176,
+    "total_wall_ms": 2233.676552,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1996,
-        "col_steps": 72,
-        "col_step": 1924,
-        "col_body": "panda_hand",
-        "max_pen_mm": 12.024
+        "audited_pts": 0,
+        "col_steps": 0,
+        "col_step": -1,
+        "col_body": "",
+        "max_pen_mm": 0.0
       },
       "retrieval": {
         "audited_pts": 0,
@@ -2260,7 +2260,7 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": false,
+    "pure_approach_ok": true,
     "pure_retrieval_ok": false,
     "grasp_contact_ok": false,
     "retract_contact_ok": false,
@@ -2272,15 +2272,15 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "approach_plan_fail",
-    "build_ms": 68.854951,
-    "ik_ms": 1698.27,
-    "plan_ms": 1069.486413,
-    "total_wall_ms": 2836.611364,
+    "failure_bucket": "physical_grasp_slip",
+    "build_ms": 228.928254,
+    "ik_ms": 1010.749,
+    "plan_ms": 1034.254087,
+    "total_wall_ms": 2273.931341,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 0,
+        "audited_pts": 1702,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -2322,10 +2322,10 @@
       "approach_e": true
     },
     "failure_bucket": "approach_plan_fail",
-    "build_ms": 912.855198,
-    "ik_ms": 2649.715,
-    "plan_ms": 33.08793,
-    "total_wall_ms": 3595.658128,
+    "build_ms": 35.87138,
+    "ik_ms": 1252.103,
+    "plan_ms": 205.194113,
+    "total_wall_ms": 1493.168493,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -2371,21 +2371,21 @@
       "approach_e": true
     },
     "failure_bucket": "success",
-    "build_ms": 117.049698,
-    "ik_ms": 2091.433,
-    "plan_ms": 3296.588533,
-    "total_wall_ms": 5505.071231,
+    "build_ms": 261.751854,
+    "ik_ms": 2516.636,
+    "plan_ms": 2115.750129,
+    "total_wall_ms": 4894.137983,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 3302,
+        "audited_pts": 1726,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 1717,
+        "audited_pts": 2019,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -2406,24 +2406,24 @@
     "category": "on_shelf",
     "official_success": true,
     "official_zxe": true,
-    "strict_cf_success": false,
+    "strict_cf_success": true,
     "pure_approach_ok": true,
     "pure_retrieval_ok": true,
     "grasp_contact_ok": true,
     "retract_contact_ok": true,
     "app_gt_mesh_col": false,
-    "ret_gt_mesh_col": true,
+    "ret_gt_mesh_col": false,
     "eval_flags": {
       "z": true,
       "x": true,
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "retrieval_collision",
-    "build_ms": 191.780935,
-    "ik_ms": 1784.124,
-    "plan_ms": 1031.16218,
-    "total_wall_ms": 3007.067115,
+    "failure_bucket": "success",
+    "build_ms": 103.710806,
+    "ik_ms": 543.391,
+    "plan_ms": 1084.991952,
+    "total_wall_ms": 1732.093758,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
@@ -2434,11 +2434,11 @@
         "max_pen_mm": 0.0
       },
       "retrieval": {
-        "audited_pts": 1867,
-        "col_steps": 264,
-        "col_step": 1602,
-        "col_body": "panda_link5/carried_goal",
-        "max_pen_mm": 17.087
+        "audited_pts": 1327,
+        "col_steps": 0,
+        "col_step": -1,
+        "col_body": "",
+        "max_pen_mm": 0.0
       }
     },
     "settle_diag": {
@@ -2469,14 +2469,14 @@
       "approach_e": true
     },
     "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 115.305779,
-    "ik_ms": 1445.51,
-    "plan_ms": 5630.393574,
-    "total_wall_ms": 7191.209353,
+    "build_ms": 55.164518,
+    "ik_ms": 1463.485,
+    "plan_ms": 3312.957077,
+    "total_wall_ms": 4831.606595,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 1686,
+        "audited_pts": 1876,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",
@@ -2505,10 +2505,10 @@
     "official_success": false,
     "official_zxe": false,
     "strict_cf_success": false,
-    "pure_approach_ok": true,
+    "pure_approach_ok": false,
     "pure_retrieval_ok": false,
-    "grasp_contact_ok": true,
-    "retract_contact_ok": true,
+    "grasp_contact_ok": false,
+    "retract_contact_ok": false,
     "app_gt_mesh_col": false,
     "ret_gt_mesh_col": false,
     "eval_flags": {
@@ -2517,15 +2517,15 @@
       "e": true,
       "approach_e": true
     },
-    "failure_bucket": "retrieval_plan_fail",
-    "build_ms": 115.297543,
-    "ik_ms": 2167.94,
-    "plan_ms": 4280.629294,
-    "total_wall_ms": 6563.866837,
+    "failure_bucket": "approach_plan_fail",
+    "build_ms": 26.532408,
+    "ik_ms": 1887.584,
+    "plan_ms": 2006.9285,
+    "total_wall_ms": 3921.044908,
     "exact_mesh_audit": {
       "auditor_mesh_source": "fetchbench_collision_cvx",
       "approach": {
-        "audited_pts": 3208,
+        "audited_pts": 0,
         "col_steps": 0,
         "col_step": -1,
         "col_body": "",

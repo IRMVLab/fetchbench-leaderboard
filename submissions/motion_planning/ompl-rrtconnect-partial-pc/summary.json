@@ -6,45 +6,45 @@
       "pct": 51.92307692307692
     },
     "strict_cf_success": {
-      "count": 12,
-      "pct": 23.076923076923077
+      "count": 15,
+      "pct": 28.846153846153847
     },
     "pure_approach_ok": {
       "count": 48,
       "pct": 92.3076923076923
     },
     "pure_retrieval_ok": {
-      "count": 34,
-      "pct": 65.38461538461539
+      "count": 30,
+      "pct": 57.69230769230769
     },
     "app_gt_mesh_col": {
-      "count": 7,
-      "pct": 13.461538461538462
+      "count": 6,
+      "pct": 11.538461538461538
     },
     "ret_gt_mesh_col": {
-      "count": 19,
-      "pct": 36.53846153846154
+      "count": 14,
+      "pct": 26.923076923076923
     },
     "official_zxe": {
-      "count": 23,
-      "pct": 44.23076923076923
+      "count": 25,
+      "pct": 48.07692307692308
     },
     "grasp_contact_ok": {
-      "count": 39,
-      "pct": 75.0
+      "count": 41,
+      "pct": 78.84615384615384
     },
     "retract_contact_ok": {
-      "count": 39,
-      "pct": 75.0
+      "count": 41,
+      "pct": 78.84615384615384
     }
   },
   "failure_buckets": {
-    "success": 12,
+    "success": 15,
     "physical_grasp_slip": 4,
-    "retrieval_plan_fail": 9,
-    "retrieval_collision": 16,
+    "retrieval_plan_fail": 12,
+    "retrieval_collision": 11,
     "approach_plan_fail": 4,
-    "approach_collision": 7,
+    "approach_collision": 6,
     "start_invalid": 0
   },
   "categories": {
@@ -66,8 +66,8 @@
         "pct": 75.0
       },
       "strict_cf": {
-        "count": 1,
-        "pct": 12.5
+        "count": 2,
+        "pct": 25.0
       }
     },
     "on_shelf": {
@@ -77,8 +77,8 @@
         "pct": 50.0
       },
       "strict_cf": {
-        "count": 7,
-        "pct": 31.818181818181817
+        "count": 9,
+        "pct": 40.90909090909091
       }
     },
     "in_basket": {
@@ -94,10 +94,10 @@
     }
   },
   "timing_breakdown_ms": {
-    "build_med_ms": 195.08880549999998,
-    "ik_med_ms": 1455.9285,
-    "plan_med_ms": 384.97159999999997,
-    "total_wall_med_ms": 2381.9981345
+    "build_med_ms": 141.33810499999998,
+    "ik_med_ms": 1020.7305000000001,
+    "plan_med_ms": 179.8191995,
+    "total_wall_med_ms": 1454.4780934999999
   },
   "settle_diagnostics": {
     "n_checked": 52,
