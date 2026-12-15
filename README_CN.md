@@ -11,7 +11,7 @@
 <p align="center">
   <img src="site/assets/showcase/showcase_4cat_strictcf.gif" alt="FetchBench++ 四类场景 StrictCF 严格零碰撞成功回放" width="88%">
   <br>
-  <em>统一独占单卡 RTX 4090 五大范式全量体检（60 组完整 52 题已核验记录，全部 0/52 开局掉落）：覆盖桌面、抽屉、书架、篮筐四类几何的 MuJoCo 35 N 零碰撞回放。</em>
+  <em>统一独占单卡 RTX 4090 五大范式全量体检（61 组完整 52 题已核验记录，全部 0/52 开局掉落）：覆盖桌面、抽屉、书架、篮筐四类几何的 MuJoCo 35 N 零碰撞回放。</em>
 </p>
 
 ### 为什么要发展 FetchBench++？
@@ -19,8 +19,8 @@
 原版 FetchBench 依赖已停更的 Python 3.8 Isaac Gym（串行跑完 52 题需 15–40 分钟，且存在 PhysX 开局静置掉落）、缺少精确三角网格碰撞审计（机械臂穿模隔板仍可能算成功），并在点云模式下存在 GT Mesh IK 泄露。**FetchBench++（`v2.0`）** 针对性地解决了这些问题，让经典规划、GPU 优化、神经规划、抓取生成、VLA 策略与具身智能体能够在同一标尺下快速、公平、可复现地对比：
 
 - **约 `99 秒` 跑完全量 52 题**：`fetchbench-protocol v2.1.0`（8 路并行 MuJoCo + 规划器进程池并发）在单卡 RTX 4090 上约 **`99 秒`** 即可跑完全部 52 题，全量 52 题 C++17 精确三角网格审计基于内置 SHA-256 锁定的 **24 块 FR3 CoACD 真实凹分解网格（`collision_coacd/*.obj`）**，仅需 **`< 1 s`**。
-- **开局零掉落与 `52/52` 主分母**：对齐 35 N 稳态夹持力的 MuJoCo 后端在全部 60 组（3,120 题次）评测中实现 **0/52 开局掉落**（最大目标 Δz = `0.31 mm`），主榜全面采用干净的 52 题分母。
-- **严格零碰撞 `StrictCF` + 五赛道解耦**：Track A 固定真值抓取对比 OMPL / VAMP / cuRoboV2 / Neural MP / MπNets；Track B 锁定开源 C++ OMPL `RRT-Connect`（上限 200 抓取）对比 EdgeGraspNet / VN-EdgeGraspNet / M2T2 / Contact-GraspNet / GraspGen；Track C1 评测端到端联合抓取-运动流水线；Track C2 评测零样本闭环双目 RGB VLA（`π0.5-DROID`、`π0-FAST-DROID`）；Track D 评测多轮 RGB-D 代码调用具身智能体（`Fast-RUA-4B/9B` 原生 IK vs. VAMP 避障工具）。
+- **开局零掉落与 `52/52` 主分母**：对齐 35 N 稳态夹持力的 MuJoCo 后端在全部 61 组（3,172 题次）评测中实现 **0/52 开局掉落**（最大目标 Δz = `0.31 mm`），主榜全面采用干净的 52 题分母。
+- **严格零碰撞 `StrictCF` + 五赛道解耦**：Track A 固定真值抓取对比 OMPL / VAMP / cuRoboV2 / Neural MP / MπNets；Track B 锁定开源 C++ OMPL `RRT-Connect`（上限 200 抓取）对比 EdgeGraspNet / VN-EdgeGraspNet / M2T2 / Contact-GraspNet / GraspGen；Track C1 评测端到端联合抓取-运动流水线；Track C2 评测零样本闭环双目 RGB VLA（`π0.5-DROID`、`π0-FAST-DROID` 与原生 Panda Hand `π0.5-LIBERO`）；Track D 评测多轮 RGB-D 代码调用具身智能体（`Fast-RUA-4B/9B` 原生 IK vs. VAMP 避障工具）。
 
 ---
 

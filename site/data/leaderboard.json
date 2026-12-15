@@ -1130,6 +1130,185 @@
     },
     {
       "meta": {
+        "submission_id": "pi05-libero-rgb",
+        "method_name": "\u03c00.5-LIBERO (Zero-Shot, Panda Hand)",
+        "track": "closed_loop_vla",
+        "mode": "closed-loop-rgb",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Kevin Black",
+          "Noah Brown",
+          "Danny Driess",
+          "Chelsea Finn",
+          "Karol Hausman",
+          "Sergey Levine"
+        ],
+        "affiliation": "Physical Intelligence (CoRL 2025, openpi pi05_libero native Panda Hand MuJoCo dual-RGB)",
+        "paper_url": "https://proceedings.mlr.press/v305/black25a.html",
+        "repo_url": "https://github.com/Physical-Intelligence/openpi",
+        "commit_sha": "215abfb217dbac7d5f1273282331b9b1866c0479",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-15",
+        "verification_tier": "tier3_log_verified",
+        "budget_tier": "custom",
+        "timeout_s": 120,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD EPYC 75F3 32-Core Processor",
+          "num_threads": 128,
+          "ram_gb": 503.7
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 4157.645,
+          "plan_med_ms": 6155.6,
+          "total_wall_med_ms": 10306.445
+        },
+        "notes": "Zero-shot \u03c00.5-LIBERO (openpi, native 10.3 cm Panda Hand) on MuJoCo 4.1.0 dual-RGB (cam_droid_ext + calibrated robosuite wrist), verbatim 20 Hz OSC_POSE delta-EEF control (400 steps = 20 s), v2.1.0 CoACD closed-loop exact-mesh audit."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 0,
+          "pct": 0.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 0,
+          "pct": 0.0,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "strict_cf_success": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "pure_approach_ok": {
+            "count": 12,
+            "pct": 23.076923076923077
+          },
+          "pure_retrieval_ok": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "app_gt_mesh_col": {
+            "count": 11,
+            "pct": 21.153846153846153
+          },
+          "ret_gt_mesh_col": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "official_zxe": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "grasp_contact_ok": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "retract_contact_ok": {
+            "count": 0,
+            "pct": 0.0
+          }
+        },
+        "failure_buckets": {
+          "success": 0,
+          "physical_grasp_slip": 0,
+          "retrieval_plan_fail": 0,
+          "retrieval_collision": 1,
+          "approach_plan_fail": 40,
+          "approach_collision": 11,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 4157.645,
+          "plan_med_ms": 6155.6,
+          "total_wall_med_ms": 10306.445
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 0.0,
+        "ik": 234332.94999999992,
+        "plan": 321170.4
+      },
+      "audit": "log_in_process",
+      "pack_verified": true,
+      "attestation": null
+    },
+    {
+      "meta": {
         "submission_id": "contact-graspnet-full-pc",
         "method_name": "Contact-GraspNet",
         "track": "grasp_planning",
