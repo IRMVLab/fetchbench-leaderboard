@@ -2,7 +2,7 @@
 
 ## Reference runtime (`fetchbench-protocol v2.1.0`)
 
-Protocol v2.0 standardizes the evaluator, physics invariants, and exact-mesh audit in the open-source **[fetchbench-protocol](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** package (`v2.1.0`, commit `9689dcacfbc029d3e0152505eae2bc257566e2a2`, bundled SHA-256-locked 24-piece FR3 CoACD concave link decompositions):
+Protocol v2.0 standardizes the evaluator, physics invariants, and exact-mesh audit in the open-source **[fetchbench-protocol](https://github.com/IRMVLab/fetchbench-protocol)** package (`v2.1.0`, commit `9689dcacfbc029d3e0152505eae2bc257566e2a2`, bundled SHA-256-locked 24-piece FR3 CoACD concave link decompositions):
 
 - **One-line evaluation**: implement a thin `fb.Planner` (or `fb.GraspGenerator`) adapter and invoke `fb.evaluate(adapter, track=..., observation=..., assets_root=..., output_dir=...)`, or expose the method over TCP with `fb.serve(adapter, host=..., port=...)`.
 - **Dual simulation backends**:

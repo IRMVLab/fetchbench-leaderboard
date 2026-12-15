@@ -3,9 +3,10 @@
 [English](README.md) | **简体中文**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Protocol v2.1.0](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.1.0-246744.svg)](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)
+[![在线榜单](https://img.shields.io/badge/Live_Leaderboard-IRMVLab_Pages-2F5E57.svg)](https://irmvlab.github.io/fetchbench-leaderboard/)
+[![Protocol v2.1.0](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.1.0-246744.svg)](https://github.com/IRMVLab/fetchbench-protocol)
 
-面向 FetchBench 固定 **52 任务**评测集的 GitHub Pages 公开排行榜与提交证据校验系统，覆盖**联合抓取-运动（主榜 C1）、运动规划（赛道 A）、抓取规划（赛道 B）、闭环 VLA 策略（赛道 C2）与具身智能体 RUA（赛道 D）**五大技术范式，底层由 **[fetchbench-protocol v2.1.0](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** 驱动，并基于 [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html)。
+面向 FetchBench 固定 **52 任务**评测集的 GitHub Pages 公开排行榜与提交证据校验系统，覆盖**联合抓取-运动（主榜 C1）、运动规划（赛道 A）、抓取规划（赛道 B）、闭环 VLA 策略（赛道 C2）与具身智能体 RUA（赛道 D）**五大技术范式，底层由 **[fetchbench-protocol v2.1.0](https://github.com/IRMVLab/fetchbench-protocol)** 驱动，并基于 [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html)。
 
 <p align="center">
   <img src="site/assets/showcase/showcase_4cat_strictcf.gif" alt="FetchBench++ 四类场景 StrictCF 严格零碰撞成功回放" width="88%">
@@ -50,9 +51,9 @@ python -m pip install '.[protocol]'
 
 1. **安装锁定版评测协议**（`fetchbench-protocol v2.1.0`）：
    ```sh
-   pip install "git+https://github.com/ZhouYixuanRobtic/fetchbench-protocol.git@v2.1.0"
+   pip install "git+https://github.com/IRMVLab/fetchbench-protocol.git@v2.1.0"
    ```
-2. **跑完全量 52 个公开任务**：通过 `fb.evaluate(...)` 运行你的轻量 `fb.Planner` 适配器（示例见 [fetchbench-protocol](https://github.com/ZhouYixuanRobtic/fetchbench-protocol) 中的 `examples/`），并使用 `output_dir=...` 保存完整评测包（必须保留所有 52 题记录，包含失败与超时任务）。
+2. **跑完全量 52 个公开任务**：通过 `fb.evaluate(...)` 运行你的轻量 `fb.Planner` 适配器（示例见 [fetchbench-protocol](https://github.com/IRMVLab/fetchbench-protocol) 中的 `examples/`），并使用 `output_dir=...` 保存完整评测包（必须保留所有 52 题记录，包含失败与超时任务）。
 3. **一键转换为榜单提交目录**（输出到 `submissions/<track>/<submission_id>/`）：
    ```sh
    python3 scripts/import_protocol_run.py /path/to/protocol_run \
@@ -115,7 +116,7 @@ python3 scripts/plot_paper_figures.py --style ai --layout double \
   title   = {FetchBench++: Standardized Evaluation Protocol, Exact-Mesh Audit, and Public Leaderboard for Cluttered Fetch Manipulation},
   author  = {Zhou, Yixuan and Huang, Tianyu and Wang, Hesheng},
   year    = {2026},
-  url     = {https://github.com/ZhouYixuanRobtic/fetchbench-protocol}
+  url     = {https://github.com/IRMVLab/fetchbench-protocol}
 }
 
 @inproceedings{han2024fetchbench,

@@ -3,9 +3,10 @@
 **English** | [简体中文](README_CN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Protocol v2.1.0](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.1.0-246744.svg)](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)
+[![Live Leaderboard](https://img.shields.io/badge/Live_Leaderboard-IRMVLab_Pages-2F5E57.svg)](https://irmvlab.github.io/fetchbench-leaderboard/)
+[![Protocol v2.1.0](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.1.0-246744.svg)](https://github.com/IRMVLab/fetchbench-protocol)
 
-A GitHub Pages leaderboard and evidence checker spanning **five manipulation paradigms** on the fixed **52-task** FetchBench evaluation suite — **Joint Grasp-Motion (Main Track C1)**, **Motion Planning (Track A)**, **Grasp Planning (Track B)**, **Closed-Loop VLA (Track C2)**, and **Agentic Robots / RUA (Track D)** — powered by **[fetchbench-protocol v2.1.0](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)** and grounded in [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html).
+A GitHub Pages leaderboard and evidence checker spanning **five manipulation paradigms** on the fixed **52-task** FetchBench evaluation suite — **Joint Grasp-Motion (Main Track C1)**, **Motion Planning (Track A)**, **Grasp Planning (Track B)**, **Closed-Loop VLA (Track C2)**, and **Agentic Robots / RUA (Track D)** — powered by **[fetchbench-protocol v2.1.0](https://github.com/IRMVLab/fetchbench-protocol)** and grounded in [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html).
 
 <p align="center">
   <img src="site/assets/showcase/showcase_4cat_strictcf.gif" alt="FetchBench++ StrictCF Zero-Collision Rollouts across On Table, In Drawer, On Shelf, and In Basket" width="88%">
@@ -36,7 +37,7 @@ python3 scripts/build_leaderboard.py
 python3 -m http.server 8000 --directory site
 ```
 
-To also install the companion protocol SDK (`fetchbench-protocol v2.0.0`):
+To also install the companion protocol SDK (`fetchbench-protocol v2.1.0`):
 
 ```sh
 python -m pip install '.[protocol]'
@@ -46,9 +47,9 @@ python -m pip install '.[protocol]'
 
 1. **Install the locked evaluation protocol** (`fetchbench-protocol v2.1.0`):
    ```sh
-   pip install "git+https://github.com/ZhouYixuanRobtic/fetchbench-protocol.git@v2.1.0"
+   pip install "git+https://github.com/IRMVLab/fetchbench-protocol.git@v2.1.0"
    ```
-2. **Run all 52 public tasks** via `fb.evaluate(...)` (implementing a thin `fb.Planner` / `fb.GraspGenerator` adapter — see `examples/` in [fetchbench-protocol](https://github.com/ZhouYixuanRobtic/fetchbench-protocol)) and save the output bundle with `output_dir=...`. Retain all 52 tasks including failures and timeouts.
+2. **Run all 52 public tasks** via `fb.evaluate(...)` (implementing a thin `fb.Planner` / `fb.GraspGenerator` adapter — see `examples/` in [fetchbench-protocol](https://github.com/IRMVLab/fetchbench-protocol)) and save the output bundle with `output_dir=...`. Retain all 52 tasks including failures and timeouts.
 3. **Convert to a leaderboard submission folder** under `submissions/<track>/<submission_id>/`:
    ```sh
    python3 scripts/import_protocol_run.py /path/to/protocol_run \
@@ -107,7 +108,7 @@ If you use the FetchBench++ protocol or leaderboard in your research, please cit
   title   = {FetchBench++: Standardized Evaluation Protocol, Exact-Mesh Audit, and Public Leaderboard for Cluttered Fetch Manipulation},
   author  = {Zhou, Yixuan and Huang, Tianyu and Wang, Hesheng},
   year    = {2026},
-  url     = {https://github.com/ZhouYixuanRobtic/fetchbench-protocol}
+  url     = {https://github.com/IRMVLab/fetchbench-protocol}
 }
 
 @inproceedings{han2024fetchbench,
