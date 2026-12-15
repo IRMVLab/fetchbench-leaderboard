@@ -1873,6 +1873,196 @@ window.FETCHBENCH_LOCAL_DATA = {
     },
     {
       "meta": {
+        "submission_id": "economicgrasp-partial-pc",
+        "method_name": "EconomicGrasp",
+        "track": "grasp_planning",
+        "mode": "partial-pc",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "external_tcp",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Xiao-Ming Wu",
+          "Jia-Feng Cai",
+          "Jian-Jian Jiang",
+          "Dian Zheng",
+          "Yi-Lin Wei",
+          "Wei-Shi Zheng"
+        ],
+        "affiliation": "Sun Yat-sen University (ECCV 2024, GraspNet-1B Realsense, locked OMPL Track B)",
+        "paper_url": "https://doi.org/10.1007/978-3-031-73383-3_21",
+        "repo_url": "https://github.com/iSEE-Laboratory/EconomicGrasp",
+        "commit_sha": "4119bdcd6bf5d3712a110f78ca87504dd359eec0",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-15",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD EPYC 7B13 64-Core Processor",
+          "num_threads": 128,
+          "ram_gb": 251.5
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 158.26381199999997,
+          "ik_med_ms": 1106.887,
+          "plan_med_ms": 873.066786,
+          "total_wall_med_ms": 2444.3639085
+        },
+        "notes": "RTX 4090 Track B Partial-PC (locked OMPL RRT-Connect, cap 200): EconomicGrasp Realsense MinkUNet dual-view camera-frame inference, analytical GraspNet-1B to panda_hand frame.",
+        "grasp_eval_meta": {
+          "fixed_motion_planner_id": "ompl_rrtconnect",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.1.0",
+          "max_grasp_candidates": 200,
+          "ompl_planner": "RRTConnect"
+        }
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 15,
+          "pct": 30.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 5,
+          "pct": 10.416666666666666,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 15,
+            "pct": 28.846153846153847
+          },
+          "strict_cf_success": {
+            "count": 5,
+            "pct": 9.615384615384615
+          },
+          "pure_approach_ok": {
+            "count": 48,
+            "pct": 92.3076923076923
+          },
+          "pure_retrieval_ok": {
+            "count": 32,
+            "pct": 61.53846153846154
+          },
+          "app_gt_mesh_col": {
+            "count": 7,
+            "pct": 13.461538461538462
+          },
+          "ret_gt_mesh_col": {
+            "count": 24,
+            "pct": 46.15384615384615
+          },
+          "official_zxe": {
+            "count": 13,
+            "pct": 25.0
+          },
+          "grasp_contact_ok": {
+            "count": 36,
+            "pct": 69.23076923076923
+          },
+          "retract_contact_ok": {
+            "count": 33,
+            "pct": 63.46153846153846
+          }
+        },
+        "failure_buckets": {
+          "success": 5,
+          "physical_grasp_slip": 8,
+          "retrieval_plan_fail": 8,
+          "retrieval_collision": 20,
+          "approach_plan_fail": 4,
+          "approach_collision": 7,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 1,
+              "pct": 25.0
+            },
+            "strict_cf": {
+              "count": 1,
+              "pct": 25.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 4,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 1,
+              "pct": 12.5
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 4,
+              "pct": 18.181818181818183
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 13.636363636363637
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 6,
+              "pct": 33.333333333333336
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 158.26381199999997,
+          "ik_med_ms": 1106.887,
+          "plan_med_ms": 873.066786,
+          "total_wall_med_ms": 2444.3639085
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 9701.767508000003,
+        "ik": 55138.877,
+        "plan": 122326.46909600003
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-15",
+        "reproduction_url": "https://github.com/IRMVLab/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
         "submission_id": "edgegraspnet-full-pc",
         "method_name": "EdgeGraspNet",
         "track": "grasp_planning",
@@ -2434,6 +2624,196 @@ window.FETCHBENCH_LOCAL_DATA = {
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/IRMVLab/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "finegrasp-partial-pc",
+        "method_name": "FineGrasp",
+        "track": "grasp_planning",
+        "mode": "partial-pc",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "external_tcp",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Yun Du",
+          "Mengao Zhao",
+          "Tianwei Lin",
+          "Yiwei Jin",
+          "Chaodong Huang",
+          "Zhizhong Su"
+        ],
+        "affiliation": "Horizon Robotics (arXiv 2025, GraspNet-1B Realsense, locked OMPL Track B)",
+        "paper_url": "https://arxiv.org/abs/2507.05978",
+        "repo_url": "https://github.com/HorizonRobotics/robo_orchard_lab",
+        "commit_sha": "c2e558a297b611c2fe43e12ccbe034416e25e599",
+        "source_ref": "refs/heads/master",
+        "date": "2026-12-15",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD EPYC 7B13 64-Core Processor",
+          "num_threads": 128,
+          "ram_gb": 251.5
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 158.00681,
+          "ik_med_ms": 1372.475,
+          "plan_med_ms": 655.88261,
+          "total_wall_med_ms": 2509.2582585
+        },
+        "notes": "RTX 4090 Track B Partial-PC (locked OMPL RRT-Connect, cap 200): FineGrasp Realsense MinkUNet+normals dual-view camera-frame inference, analytical GraspNet-1B to panda_hand frame.",
+        "grasp_eval_meta": {
+          "fixed_motion_planner_id": "ompl_rrtconnect",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.1.0",
+          "max_grasp_candidates": 200,
+          "ompl_planner": "RRTConnect"
+        }
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 10,
+          "pct": 20.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 4,
+          "pct": 8.333333333333334,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 10,
+            "pct": 19.23076923076923
+          },
+          "strict_cf_success": {
+            "count": 4,
+            "pct": 7.6923076923076925
+          },
+          "pure_approach_ok": {
+            "count": 45,
+            "pct": 86.53846153846153
+          },
+          "pure_retrieval_ok": {
+            "count": 32,
+            "pct": 61.53846153846154
+          },
+          "app_gt_mesh_col": {
+            "count": 9,
+            "pct": 17.307692307692307
+          },
+          "ret_gt_mesh_col": {
+            "count": 22,
+            "pct": 42.30769230769231
+          },
+          "official_zxe": {
+            "count": 9,
+            "pct": 17.307692307692307
+          },
+          "grasp_contact_ok": {
+            "count": 29,
+            "pct": 55.76923076923077
+          },
+          "retract_contact_ok": {
+            "count": 26,
+            "pct": 50.0
+          }
+        },
+        "failure_buckets": {
+          "success": 4,
+          "physical_grasp_slip": 6,
+          "retrieval_plan_fail": 6,
+          "retrieval_collision": 20,
+          "approach_plan_fail": 7,
+          "approach_collision": 9,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 2,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 50.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 2,
+              "pct": 25.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 5,
+              "pct": 22.727272727272727
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 9.090909090909092
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 1,
+              "pct": 5.555555555555555
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 158.00681,
+          "ik_med_ms": 1372.475,
+          "plan_med_ms": 655.88261,
+          "total_wall_med_ms": 2509.2582585
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.00186,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 9141.674818000001,
+        "ik": 68074.43599999999,
+        "plan": 81722.97399299999
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-15",
         "reproduction_url": "https://github.com/IRMVLab/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }
@@ -3580,6 +3960,196 @@ window.FETCHBENCH_LOCAL_DATA = {
       "attestation": {
         "key_id": "maintainer-2026-v2",
         "signed_on": "2026-12-14",
+        "reproduction_url": "https://github.com/IRMVLab/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
+        "hidden_tier2": false
+      }
+    },
+    {
+      "meta": {
+        "submission_id": "rngnet-partial-pc",
+        "method_name": "RNGNet",
+        "track": "grasp_planning",
+        "mode": "partial-pc",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_4.1.0_cpu",
+        "isolation": "external_tcp",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "Siang Chen",
+          "Pengwei Xie",
+          "Wei Tang",
+          "Dingchang Hu",
+          "Yixiang Dai",
+          "Guijin Wang"
+        ],
+        "affiliation": "Tsinghua University (CoRL 2024, GraspNet-1B Realsense RGB-D, locked OMPL Track B)",
+        "paper_url": "https://proceedings.mlr.press/v270/chen25c.html",
+        "repo_url": "https://github.com/THU-VCLab/RegionNormalizedGrasp",
+        "commit_sha": "25a60d0a4232e9e6061193200837dc4f8a18a508",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-15",
+        "verification_tier": "tier1_docker_reproduced",
+        "budget_tier": "official_60s",
+        "timeout_s": 60,
+        "hardware": {
+          "gpu": "NVIDIA GeForce RTX 4090",
+          "cpu": "AMD EPYC 7B13 64-Core Processor",
+          "num_threads": 128,
+          "ram_gb": 251.5
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 317.490312,
+          "ik_med_ms": 799.6815,
+          "plan_med_ms": 1180.0249535,
+          "total_wall_med_ms": 2453.156299
+        },
+        "notes": "RTX 4090 Track B Partial-PC (locked OMPL RRT-Connect, cap 200): RNGNet Realsense dual calibrated RGB-D (cam_left/cam_right) with target mask, analytical GraspNet-1B to panda_hand.",
+        "grasp_eval_meta": {
+          "fixed_motion_planner_id": "ompl_rrtconnect",
+          "fixed_motion_planner_version": "fetchbench-protocol==2.1.0",
+          "max_grasp_candidates": 200,
+          "ompl_planner": "RRTConnect"
+        }
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 14,
+          "pct": 28.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 6,
+          "pct": 12.5,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 15,
+            "pct": 28.846153846153847
+          },
+          "strict_cf_success": {
+            "count": 7,
+            "pct": 13.461538461538462
+          },
+          "pure_approach_ok": {
+            "count": 51,
+            "pct": 98.07692307692308
+          },
+          "pure_retrieval_ok": {
+            "count": 31,
+            "pct": 59.61538461538461
+          },
+          "app_gt_mesh_col": {
+            "count": 10,
+            "pct": 19.23076923076923
+          },
+          "ret_gt_mesh_col": {
+            "count": 21,
+            "pct": 40.38461538461539
+          },
+          "official_zxe": {
+            "count": 13,
+            "pct": 25.0
+          },
+          "grasp_contact_ok": {
+            "count": 28,
+            "pct": 53.84615384615385
+          },
+          "retract_contact_ok": {
+            "count": 29,
+            "pct": 55.76923076923077
+          }
+        },
+        "failure_buckets": {
+          "success": 7,
+          "physical_grasp_slip": 10,
+          "retrieval_plan_fail": 8,
+          "retrieval_collision": 16,
+          "approach_plan_fail": 1,
+          "approach_collision": 10,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 2,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 50.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 5,
+              "pct": 62.5
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 25.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 3,
+              "pct": 13.636363636363637
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 9.090909090909092
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 5,
+              "pct": 27.77777777777778
+            },
+            "strict_cf": {
+              "count": 1,
+              "pct": 5.555555555555555
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 317.490312,
+          "ik_med_ms": 799.6815,
+          "plan_med_ms": 1180.0249535,
+          "total_wall_med_ms": 2453.156299
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000314,
+          "max_target_disp_m": 0.00552,
+          "max_distractor_disp_m": 0.022393
+        }
+      },
+      "phase_totals_ms": {
+        "build": 17093.333758999997,
+        "ik": 40755.84999999999,
+        "plan": 127646.60116899996
+      },
+      "audit": "trajectory_cpu",
+      "pack_verified": true,
+      "attestation": {
+        "key_id": "maintainer-2026-v2",
+        "signed_on": "2026-12-15",
         "reproduction_url": "https://github.com/IRMVLab/fetchbench-leaderboard/releases/tag/v2.0.2-rtx4090-evidence",
         "hidden_tier2": false
       }

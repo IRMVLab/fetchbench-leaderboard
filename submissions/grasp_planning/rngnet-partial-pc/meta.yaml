@@ -1,0 +1,50 @@
+submission_id: rngnet-partial-pc
+method_name: RNGNet
+track: grasp_planning
+mode: partial-pc
+protocol_version: '2.0'
+sim_backend: mujoco
+sim_backend_version: mujoco_4.1.0_cpu
+isolation: external_tcp
+compute_device: gpu
+upstream_assets_commit: 2ed02606aff62372e842d6238517ebc248500da6
+authors:
+- Siang Chen
+- Pengwei Xie
+- Wei Tang
+- Dingchang Hu
+- Yixiang Dai
+- Guijin Wang
+affiliation: Tsinghua University (CoRL 2024, GraspNet-1B Realsense RGB-D, locked OMPL
+  Track B)
+paper_url: https://proceedings.mlr.press/v270/chen25c.html
+repo_url: https://github.com/THU-VCLab/RegionNormalizedGrasp
+commit_sha: 25a60d0a4232e9e6061193200837dc4f8a18a508
+source_ref: refs/heads/main
+date: '2026-12-15'
+verification_tier: tier1_docker_reproduced
+budget_tier: official_60s
+timeout_s: 60
+hardware:
+  gpu: NVIDIA GeForce RTX 4090
+  cpu: AMD EPYC 7B13 64-Core Processor
+  num_threads: 128
+  ram_gb: 251.5
+fairness_declaration:
+  online_ik_included: true
+  zero_scene_cache: true
+  partial_pc_no_gt_access: true
+  fixed_eval_client_version: fetchbench-protocol==2.1.0
+timing_breakdown_ms:
+  build_med_ms: 317.490312
+  ik_med_ms: 799.6815
+  plan_med_ms: 1180.0249535
+  total_wall_med_ms: 2453.156299
+notes: 'RTX 4090 Track B Partial-PC (locked OMPL RRT-Connect, cap 200): RNGNet Realsense
+  dual calibrated RGB-D (cam_left/cam_right) with target mask, analytical GraspNet-1B
+  to panda_hand.'
+grasp_eval_meta:
+  fixed_motion_planner_id: ompl_rrtconnect
+  fixed_motion_planner_version: fetchbench-protocol==2.1.0
+  max_grasp_candidates: 200
+  ompl_planner: RRTConnect

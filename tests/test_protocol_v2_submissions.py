@@ -32,7 +32,7 @@ def _as_tier3_copy(src: Path, dst: Path) -> Path:
 def test_real_v2_submissions_validate_and_build(tmp_path, monkeypatch):
     monkeypatch.setattr(source_commit, "verify_public_commit", lambda *args: None)
     paths = checker.submission_dirs(ROOT / "submissions")
-    assert len(paths) == 61
+    assert len(paths) == 64
     tracks = {}
     tier1_count = 0
     for path in paths:
@@ -54,14 +54,14 @@ def test_real_v2_submissions_validate_and_build(tmp_path, monkeypatch):
         tracks[res["meta"]["track"]] = tracks.get(res["meta"]["track"], 0) + 1
     assert tracks == {
         "motion_planning": 24,
-        "grasp_planning": 15,
+        "grasp_planning": 18,
         "joint_grasp_motion": 15,
         "closed_loop_vla": 3,
         "agentic_rua": 4,
     }
     cpu_subs = [p.name for p in paths if yaml.safe_load((p / "meta.yaml").read_text())["compute_device"] == "cpu"]
     gpu_subs = [p.name for p in paths if yaml.safe_load((p / "meta.yaml").read_text())["compute_device"] == "gpu"]
-    assert len(cpu_subs) == 12 and len(gpu_subs) == 49
+    assert len(cpu_subs) == 12 and len(gpu_subs) == 52
     assert all(name.startswith(("ompl-", "vamp-")) for name in cpu_subs)
 
     out = tmp_path / "leaderboard.json"
@@ -69,7 +69,7 @@ def test_real_v2_submissions_validate_and_build(tmp_path, monkeypatch):
     assert payload["protocol_version"] == "2.0"
     assert payload["production_ready"] is True
     assert payload["denominator"] == 52
-    assert len(payload["entries"]) == 61
+    assert len(payload["entries"]) == 64
     assert sum(1 for e in payload["entries"] if e["meta"]["verification_tier"] == TIER1) == tier1_count
 
 
