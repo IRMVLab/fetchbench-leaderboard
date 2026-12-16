@@ -1,0 +1,41 @@
+submission_id: gpt-63-astra-freefall-e2
+method_name: gpt-6.3-astra (Freefall, 300s)
+track: computer_use
+mode: gui-vamp
+protocol_version: '2.0'
+sim_backend: mujoco
+sim_backend_version: mujoco_3.10.0_cpu
+isolation: in_process
+compute_device: gpu
+upstream_assets_commit: 2ed02606aff62372e842d6238517ebc248500da6
+authors:
+- OpenAI
+- Walid Boulanouar (Freefall client)
+affiliation: "OpenAI \xB7 Freefall streaming provider & parser + FR3-patched VAMP\
+  \ (low, 300s)"
+paper_url: null
+repo_url: https://github.com/walidboulanouar/freefall
+commit_sha: d61d944c19eb80254e42f7c4b426fc69ef9b9e65
+source_ref: refs/heads/main
+date: '2026-12-15'
+verification_tier: tier3_log_verified
+budget_tier: custom
+timeout_s: 300
+hardware:
+  gpu: Cloud API
+  cpu: Intel(R) Core(TM) i9-14900KF
+  num_threads: 32
+  ram_gb: 62.6
+fairness_declaration:
+  online_ik_included: true
+  zero_scene_cache: true
+  partial_pc_no_gt_access: true
+  fixed_eval_client_version: fetchbench-protocol==2.1.0
+timing_breakdown_ms:
+  build_med_ms: 0.0
+  ik_med_ms: 0.0
+  plan_med_ms: 256127.0
+  total_wall_med_ms: 256127.0
+notes: Cloud gpt-6.3-astra (low reasoning, 300s wall cap) via Freefall (d61d944c)
+  on E2 gui-vamp with FR3-patched 7-joint VAMP (22/52 Orig., 15/22 dirty fetches,
+  7/52 StrictCF). Offline rechecked with 0 changed flags.

@@ -1,0 +1,41 @@
+submission_id: deepseek-v41-flash-max-e2
+method_name: DeepSeek-V4.1-Flash (max, uncapped)
+track: computer_use
+mode: gui-vamp
+protocol_version: '2.0'
+sim_backend: mujoco
+sim_backend_version: mujoco_3.10.0_cpu
+isolation: in_process
+compute_device: gpu
+upstream_assets_commit: 2ed02606aff62372e842d6238517ebc248500da6
+authors:
+- DeepSeek-AI (DSH CUA window harness)
+affiliation: "DeepSeek-AI \xB7 deepseek-flash + FR3-patched VAMP (max, full history,\
+  \ uncapped)"
+paper_url: https://api-docs.deepseek.com/updates/
+repo_url: https://github.com/deepseek-ai/deepseek-harness
+commit_sha: 5cbf6b8d614020bb10f4c1343b0f26c61a40767f
+source_ref: refs/heads/master
+date: '2026-12-16'
+verification_tier: tier3_log_verified
+budget_tier: custom
+timeout_s: null
+hardware:
+  gpu: Cloud API
+  cpu: Intel(R) Core(TM) i9-14900KF
+  num_threads: 32
+  ram_gb: 62.6
+fairness_declaration:
+  online_ik_included: true
+  zero_scene_cache: true
+  partial_pc_no_gt_access: true
+  fixed_eval_client_version: fetchbench-protocol==2.1.0
+timing_breakdown_ms:
+  build_med_ms: 0.0
+  ik_med_ms: 0.0
+  plan_med_ms: 912212.5
+  total_wall_med_ms: 912212.5
+notes: 'Uncapped research run (32 turns / 1,050 ticks, no wall cap; post-hoc 300s
+  cutoff = 1/52 StrictCF): DeepSeek-V4.1-Flash-1214 native CUA (max reasoning, full
+  history) on E2 gui-vamp with FR3-patched VAMP (21/52 grasps, 10/52 Orig., 5/52 StrictCF
+  incl. 3/22 shelves). Offline rechecked with 0 changed flags.'

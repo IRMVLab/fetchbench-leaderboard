@@ -1,0 +1,41 @@
+submission_id: deepseek-v41-flash-ff-off-e1
+method_name: DeepSeek-V4.1-Flash (Freefall off, uncapped)
+track: computer_use
+mode: gui-basic
+protocol_version: '2.0'
+sim_backend: mujoco
+sim_backend_version: mujoco_3.10.0_cpu
+isolation: in_process
+compute_device: gpu
+upstream_assets_commit: 2ed02606aff62372e842d6238517ebc248500da6
+authors:
+- DeepSeek-AI
+- Walid Boulanouar (Freefall 0.2.0)
+affiliation: "DeepSeek-AI \xB7 Freefall 0.2.0 streaming planner (thinking disabled,\
+  \ uncapped)"
+paper_url: https://api-docs.deepseek.com/updates/
+repo_url: https://github.com/walidboulanouar/freefall
+commit_sha: 3353e6265c6103ae8f437257df86f4077e17bda8
+source_ref: refs/heads/main
+date: '2026-12-16'
+verification_tier: tier3_log_verified
+budget_tier: custom
+timeout_s: null
+hardware:
+  gpu: Cloud API
+  cpu: Intel(R) Core(TM) i9-14900KF
+  num_threads: 32
+  ram_gb: 62.6
+fairness_declaration:
+  online_ik_included: true
+  zero_scene_cache: true
+  partial_pc_no_gt_access: true
+  fixed_eval_client_version: fetchbench-protocol==2.1.0
+timing_breakdown_ms:
+  build_med_ms: 0.0
+  ik_med_ms: 0.0
+  plan_med_ms: 9787.0
+  total_wall_med_ms: 9787.0
+notes: 'Uncapped research run (no wall cap): DeepSeek-V4.1-Flash-1214 via Freefall
+  0.2.0 streaming planner with thinking disabled on E1 gui-basic (51/52 early model_stop,
+  0/52 grasps/StrictCF). Offline rechecked across 675 states with 0 changed flags.'

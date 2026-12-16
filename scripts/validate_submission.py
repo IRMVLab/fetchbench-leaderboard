@@ -261,15 +261,15 @@ def check_meta_rules(meta, profile):
                 "Track D (agentic_rua) requires mode closed-loop-rgbd")
     if meta["track"] == "computer_use":
         require(is_v2 and meta["mode"] in GUI_MODES, "Track E requires v2 gui-basic or gui-vamp")
-        require(meta["budget_tier"] == "custom" and meta["timeout_s"] == 300,
-                "Track E requires the custom 300 s budget")
+        require(meta["budget_tier"] == "custom" and meta["timeout_s"] in (300, None),
+                "Track E requires the custom 300 s or uncapped (null) budget")
     else:
         require(meta["mode"] not in GUI_MODES, "GUI modes are reserved for Track E")
     if "sim_backend" in meta and profile.get("sim_backends"):
         require(meta["sim_backend"] in profile["sim_backends"],
                 f"unsupported sim_backend {meta['sim_backend']!r}")
     timeout = meta["timeout_s"]
-    require(timeout is not None, "timeout_s is required")
+    require(timeout is not None or meta["track"] == "computer_use", "timeout_s is required")
     if meta["budget_tier"] == "official_60s":
         require(timeout == 60, "official_60s requires timeout_s = 60")
     if meta["budget_tier"] == "fast_5s":
@@ -434,9 +434,11 @@ def check_tasks(tasks, meta):
         require("total_wall_ms" in task or meta.get("demo"), f"{label}: total_wall_ms is required")
         wall = task_wall(task)
         if evidence and evidence["end"] == "timeout":
-            require(wall == 300000, f"{label}: a GUI timeout must exhaust the 300 s budget")
+            require(meta["timeout_s"] == 300 and wall == 300000,
+                    f"{label}: a GUI timeout must exhaust the 300 s budget")
         check_close(sum(float(task[f"{s}_ms"]) for s in TIMING[:3]), wall, f"{label}.total_wall_ms")
-        require(wall <= meta["timeout_s"] * 1000 + EPS, f"{label}: per-task wall exceeds timeout_s")
+        if meta["timeout_s"] is not None:
+            require(wall <= meta["timeout_s"] * 1000 + EPS, f"{label}: per-task wall exceeds timeout_s")
     require(seen == registry.keys(), "expected exactly the 52 locked public tasks")
 
 

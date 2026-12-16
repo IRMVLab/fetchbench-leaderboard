@@ -1309,6 +1309,1750 @@
     },
     {
       "meta": {
+        "submission_id": "deepseek-v41-flash-ff-off-e1",
+        "method_name": "DeepSeek-V4.1-Flash (Freefall off, uncapped)",
+        "track": "computer_use",
+        "mode": "gui-basic",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_3.10.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "DeepSeek-AI",
+          "Walid Boulanouar (Freefall 0.2.0)"
+        ],
+        "affiliation": "DeepSeek-AI \u00b7 Freefall 0.2.0 streaming planner (thinking disabled, uncapped)",
+        "paper_url": "https://api-docs.deepseek.com/updates/",
+        "repo_url": "https://github.com/walidboulanouar/freefall",
+        "commit_sha": "3353e6265c6103ae8f437257df86f4077e17bda8",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-16",
+        "verification_tier": "tier3_log_verified",
+        "budget_tier": "custom",
+        "timeout_s": null,
+        "hardware": {
+          "gpu": "Cloud API",
+          "cpu": "Intel(R) Core(TM) i9-14900KF",
+          "num_threads": 32,
+          "ram_gb": 62.6
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 9787.0,
+          "total_wall_med_ms": 9787.0
+        },
+        "notes": "Uncapped research run (no wall cap): DeepSeek-V4.1-Flash-1214 via Freefall 0.2.0 streaming planner with thinking disabled on E1 gui-basic (51/52 early model_stop, 0/52 grasps/StrictCF). Offline rechecked across 675 states with 0 changed flags."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 0,
+          "pct": 0.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 0,
+          "pct": 0.0,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "strict_cf_success": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "pure_approach_ok": {
+            "count": 3,
+            "pct": 5.769230769230769
+          },
+          "pure_retrieval_ok": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "app_gt_mesh_col": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "ret_gt_mesh_col": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "official_zxe": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "grasp_contact_ok": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "retract_contact_ok": {
+            "count": 0,
+            "pct": 0.0
+          }
+        },
+        "failure_buckets": {
+          "success": 0,
+          "physical_grasp_slip": 2,
+          "retrieval_plan_fail": 0,
+          "retrieval_collision": 0,
+          "approach_plan_fail": 49,
+          "approach_collision": 1,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 9787.0,
+          "total_wall_med_ms": 9787.0
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000277,
+          "max_target_disp_m": 0.005378,
+          "max_distractor_disp_m": 0.029847
+        }
+      },
+      "phase_totals_ms": {
+        "build": 0.0,
+        "ik": 0.0,
+        "plan": 725114.0
+      },
+      "audit": "log_in_process",
+      "pack_verified": true,
+      "attestation": null
+    },
+    {
+      "meta": {
+        "submission_id": "deepseek-v41-flash-ff-off-e2",
+        "method_name": "DeepSeek-V4.1-Flash (Freefall off, uncapped)",
+        "track": "computer_use",
+        "mode": "gui-vamp",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_3.10.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "DeepSeek-AI",
+          "Walid Boulanouar (Freefall 0.2.0)"
+        ],
+        "affiliation": "DeepSeek-AI \u00b7 Freefall 0.2.0 streaming planner + FR3 VAMP (thinking off, uncapped)",
+        "paper_url": "https://api-docs.deepseek.com/updates/",
+        "repo_url": "https://github.com/walidboulanouar/freefall",
+        "commit_sha": "3353e6265c6103ae8f437257df86f4077e17bda8",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-16",
+        "verification_tier": "tier3_log_verified",
+        "budget_tier": "custom",
+        "timeout_s": null,
+        "hardware": {
+          "gpu": "Cloud API",
+          "cpu": "Intel(R) Core(TM) i9-14900KF",
+          "num_threads": 32,
+          "ram_gb": 62.6
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 9999.0,
+          "total_wall_med_ms": 9999.0
+        },
+        "notes": "Uncapped research run (no wall cap): DeepSeek-V4.1-Flash-1214 via Freefall 0.2.0 streaming planner with thinking disabled on E2 gui-vamp with FR3-patched VAMP (52/52 early model_stop, 0/52 grasps/StrictCF). Offline rechecked with 0 changed flags."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 0,
+          "pct": 0.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 0,
+          "pct": 0.0,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "strict_cf_success": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "pure_approach_ok": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "pure_retrieval_ok": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "app_gt_mesh_col": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "ret_gt_mesh_col": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "official_zxe": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "grasp_contact_ok": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "retract_contact_ok": {
+            "count": 0,
+            "pct": 0.0
+          }
+        },
+        "failure_buckets": {
+          "success": 0,
+          "physical_grasp_slip": 1,
+          "retrieval_plan_fail": 0,
+          "retrieval_collision": 0,
+          "approach_plan_fail": 51,
+          "approach_collision": 0,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 9999.0,
+          "total_wall_med_ms": 9999.0
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000277,
+          "max_target_disp_m": 0.005378,
+          "max_distractor_disp_m": 0.029847
+        }
+      },
+      "phase_totals_ms": {
+        "build": 0.0,
+        "ik": 0.0,
+        "plan": 668452.0
+      },
+      "audit": "log_in_process",
+      "pack_verified": true,
+      "attestation": null
+    },
+    {
+      "meta": {
+        "submission_id": "deepseek-v41-flash-low-e1",
+        "method_name": "DeepSeek-V4.1-Flash (low, 300s)",
+        "track": "computer_use",
+        "mode": "gui-basic",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_3.10.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "DeepSeek-AI (evaluated via JSON vision API)"
+        ],
+        "affiliation": "DeepSeek-AI \u00b7 rolling alias deepseek-flash (1214, low reasoning, 300s cap)",
+        "paper_url": "https://api-docs.deepseek.com/updates/",
+        "repo_url": "https://github.com/IRMVLab/fetchbench-leaderboard",
+        "commit_sha": "487b6993c511a6d0bd2517f04685b6a6b9110d75",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-16",
+        "verification_tier": "tier3_log_verified",
+        "budget_tier": "custom",
+        "timeout_s": 300,
+        "hardware": {
+          "gpu": "Cloud API",
+          "cpu": "Intel(R) Core(TM) i9-14900KF",
+          "num_threads": 32,
+          "ram_gb": 62.6
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 288142.5,
+          "total_wall_med_ms": 288142.5
+        },
+        "notes": "DeepSeek-V4.1-Flash-1214 (rolling alias deepseek-flash, low reasoning, 300s wall cap) via direct JSON Chat Completions API on E1 gui-basic. Offline rechecked across 74,887 states with 0 changed flags."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 0,
+          "pct": 0.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 0,
+          "pct": 0.0,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "strict_cf_success": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "pure_approach_ok": {
+            "count": 50,
+            "pct": 96.15384615384616
+          },
+          "pure_retrieval_ok": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "app_gt_mesh_col": {
+            "count": 12,
+            "pct": 23.076923076923077
+          },
+          "ret_gt_mesh_col": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "official_zxe": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "grasp_contact_ok": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "retract_contact_ok": {
+            "count": 0,
+            "pct": 0.0
+          }
+        },
+        "failure_buckets": {
+          "success": 0,
+          "physical_grasp_slip": 38,
+          "retrieval_plan_fail": 0,
+          "retrieval_collision": 0,
+          "approach_plan_fail": 2,
+          "approach_collision": 12,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 288142.5,
+          "total_wall_med_ms": 288142.5
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000277,
+          "max_target_disp_m": 0.005378,
+          "max_distractor_disp_m": 0.029847
+        }
+      },
+      "phase_totals_ms": {
+        "build": 0.0,
+        "ik": 0.0,
+        "plan": 13253538.0
+      },
+      "audit": "log_in_process",
+      "pack_verified": true,
+      "attestation": null
+    },
+    {
+      "meta": {
+        "submission_id": "deepseek-v41-flash-low-e2",
+        "method_name": "DeepSeek-V4.1-Flash (low, 300s)",
+        "track": "computer_use",
+        "mode": "gui-vamp",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_3.10.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "DeepSeek-AI (evaluated via JSON vision API)"
+        ],
+        "affiliation": "DeepSeek-AI \u00b7 rolling alias deepseek-flash + FR3-patched VAMP (low, 300s cap)",
+        "paper_url": "https://api-docs.deepseek.com/updates/",
+        "repo_url": "https://github.com/IRMVLab/fetchbench-leaderboard",
+        "commit_sha": "487b6993c511a6d0bd2517f04685b6a6b9110d75",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-16",
+        "verification_tier": "tier3_log_verified",
+        "budget_tier": "custom",
+        "timeout_s": 300,
+        "hardware": {
+          "gpu": "Cloud API",
+          "cpu": "Intel(R) Core(TM) i9-14900KF",
+          "num_threads": 32,
+          "ram_gb": 62.6
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 299627.0,
+          "total_wall_med_ms": 299627.0
+        },
+        "notes": "DeepSeek-V4.1-Flash-1214 (rolling alias deepseek-flash, low reasoning, 300s wall cap) via direct JSON API on E2 gui-vamp with FR3-patched VAMP (13/52 grasps, 0/52 Fetch/StrictCF). Offline rechecked with 0 changed flags."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 0,
+          "pct": 0.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 0,
+          "pct": 0.0,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "strict_cf_success": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "pure_approach_ok": {
+            "count": 50,
+            "pct": 96.15384615384616
+          },
+          "pure_retrieval_ok": {
+            "count": 13,
+            "pct": 25.0
+          },
+          "app_gt_mesh_col": {
+            "count": 13,
+            "pct": 25.0
+          },
+          "ret_gt_mesh_col": {
+            "count": 10,
+            "pct": 19.23076923076923
+          },
+          "official_zxe": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "grasp_contact_ok": {
+            "count": 13,
+            "pct": 25.0
+          },
+          "retract_contact_ok": {
+            "count": 2,
+            "pct": 3.8461538461538463
+          }
+        },
+        "failure_buckets": {
+          "success": 0,
+          "physical_grasp_slip": 27,
+          "retrieval_plan_fail": 1,
+          "retrieval_collision": 8,
+          "approach_plan_fail": 2,
+          "approach_collision": 14,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 299627.0,
+          "total_wall_med_ms": 299627.0
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000277,
+          "max_target_disp_m": 0.005378,
+          "max_distractor_disp_m": 0.029847
+        }
+      },
+      "phase_totals_ms": {
+        "build": 0.0,
+        "ik": 0.0,
+        "plan": 13598141.0
+      },
+      "audit": "log_in_process",
+      "pack_verified": true,
+      "attestation": null
+    },
+    {
+      "meta": {
+        "submission_id": "deepseek-v41-flash-max-e1",
+        "method_name": "DeepSeek-V4.1-Flash (max, uncapped)",
+        "track": "computer_use",
+        "mode": "gui-basic",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_3.10.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "DeepSeek-AI (DSH CUA window harness)"
+        ],
+        "affiliation": "DeepSeek-AI \u00b7 deepseek-flash (1214, max reasoning, full history, uncapped)",
+        "paper_url": "https://api-docs.deepseek.com/updates/",
+        "repo_url": "https://github.com/deepseek-ai/deepseek-harness",
+        "commit_sha": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+        "source_ref": "refs/heads/master",
+        "date": "2026-12-16",
+        "verification_tier": "tier3_log_verified",
+        "budget_tier": "custom",
+        "timeout_s": null,
+        "hardware": {
+          "gpu": "Cloud API",
+          "cpu": "Intel(R) Core(TM) i9-14900KF",
+          "num_threads": 32,
+          "ram_gb": 62.6
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 740655.0,
+          "total_wall_med_ms": 740655.0
+        },
+        "notes": "Uncapped research run (32 turns / 1,050 ticks, no wall cap): DeepSeek-V4.1-Flash-1214 via native CUA tool (max reasoning, full history) on E1 gui-basic (6/52 grasps, 1/52 dirty drawer fetch, 0/52 StrictCF). Offline rechecked across 95,266 states with 0 changed flags."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 1,
+          "pct": 2.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 0,
+          "pct": 0.0,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "strict_cf_success": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "pure_approach_ok": {
+            "count": 52,
+            "pct": 100.0
+          },
+          "pure_retrieval_ok": {
+            "count": 6,
+            "pct": 11.538461538461538
+          },
+          "app_gt_mesh_col": {
+            "count": 22,
+            "pct": 42.30769230769231
+          },
+          "ret_gt_mesh_col": {
+            "count": 3,
+            "pct": 5.769230769230769
+          },
+          "official_zxe": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "grasp_contact_ok": {
+            "count": 6,
+            "pct": 11.538461538461538
+          },
+          "retract_contact_ok": {
+            "count": 5,
+            "pct": 9.615384615384615
+          }
+        },
+        "failure_buckets": {
+          "success": 0,
+          "physical_grasp_slip": 26,
+          "retrieval_plan_fail": 2,
+          "retrieval_collision": 2,
+          "approach_plan_fail": 0,
+          "approach_collision": 22,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 1,
+              "pct": 12.5
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 740655.0,
+          "total_wall_med_ms": 740655.0
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000277,
+          "max_target_disp_m": 0.005378,
+          "max_distractor_disp_m": 0.029847
+        }
+      },
+      "phase_totals_ms": {
+        "build": 0.0,
+        "ik": 0.0,
+        "plan": 38405029.0
+      },
+      "audit": "log_in_process",
+      "pack_verified": true,
+      "attestation": null
+    },
+    {
+      "meta": {
+        "submission_id": "deepseek-v41-flash-max-e2",
+        "method_name": "DeepSeek-V4.1-Flash (max, uncapped)",
+        "track": "computer_use",
+        "mode": "gui-vamp",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_3.10.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "DeepSeek-AI (DSH CUA window harness)"
+        ],
+        "affiliation": "DeepSeek-AI \u00b7 deepseek-flash + FR3-patched VAMP (max, full history, uncapped)",
+        "paper_url": "https://api-docs.deepseek.com/updates/",
+        "repo_url": "https://github.com/deepseek-ai/deepseek-harness",
+        "commit_sha": "5cbf6b8d614020bb10f4c1343b0f26c61a40767f",
+        "source_ref": "refs/heads/master",
+        "date": "2026-12-16",
+        "verification_tier": "tier3_log_verified",
+        "budget_tier": "custom",
+        "timeout_s": null,
+        "hardware": {
+          "gpu": "Cloud API",
+          "cpu": "Intel(R) Core(TM) i9-14900KF",
+          "num_threads": 32,
+          "ram_gb": 62.6
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 912212.5,
+          "total_wall_med_ms": 912212.5
+        },
+        "notes": "Uncapped research run (32 turns / 1,050 ticks, no wall cap; post-hoc 300s cutoff = 1/52 StrictCF): DeepSeek-V4.1-Flash-1214 native CUA (max reasoning, full history) on E2 gui-vamp with FR3-patched VAMP (21/52 grasps, 10/52 Orig., 5/52 StrictCF incl. 3/22 shelves). Offline rechecked with 0 changed flags."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 10,
+          "pct": 20.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 5,
+          "pct": 10.416666666666666,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 10,
+            "pct": 19.23076923076923
+          },
+          "strict_cf_success": {
+            "count": 5,
+            "pct": 9.615384615384615
+          },
+          "pure_approach_ok": {
+            "count": 52,
+            "pct": 100.0
+          },
+          "pure_retrieval_ok": {
+            "count": 21,
+            "pct": 40.38461538461539
+          },
+          "app_gt_mesh_col": {
+            "count": 19,
+            "pct": 36.53846153846154
+          },
+          "ret_gt_mesh_col": {
+            "count": 14,
+            "pct": 26.923076923076923
+          },
+          "official_zxe": {
+            "count": 10,
+            "pct": 19.23076923076923
+          },
+          "grasp_contact_ok": {
+            "count": 21,
+            "pct": 40.38461538461539
+          },
+          "retract_contact_ok": {
+            "count": 12,
+            "pct": 23.076923076923077
+          }
+        },
+        "failure_buckets": {
+          "success": 5,
+          "physical_grasp_slip": 18,
+          "retrieval_plan_fail": 0,
+          "retrieval_collision": 10,
+          "approach_plan_fail": 0,
+          "approach_collision": 19,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 4,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 2,
+              "pct": 25.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 5,
+              "pct": 22.727272727272727
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 13.636363636363637
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 1,
+              "pct": 5.555555555555555
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 912212.5,
+          "total_wall_med_ms": 912212.5
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000277,
+          "max_target_disp_m": 0.005378,
+          "max_distractor_disp_m": 0.029847
+        }
+      },
+      "phase_totals_ms": {
+        "build": 0.0,
+        "ik": 0.0,
+        "plan": 44238855.0
+      },
+      "audit": "log_in_process",
+      "pack_verified": true,
+      "attestation": null
+    },
+    {
+      "meta": {
+        "submission_id": "gpt-63-astra-codex-e1",
+        "method_name": "gpt-6.3-astra (Codex CLI, 300s)",
+        "track": "computer_use",
+        "mode": "gui-basic",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_3.10.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "OpenAI (evaluated via Codex CLI)"
+        ],
+        "affiliation": "OpenAI \u00b7 Codex CLI screenshot-and-click harness (low reasoning, 300s cap)",
+        "paper_url": null,
+        "repo_url": "https://github.com/IRMVLab/fetchbench-leaderboard",
+        "commit_sha": "487b6993c511a6d0bd2517f04685b6a6b9110d75",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-15",
+        "verification_tier": "tier3_log_verified",
+        "budget_tier": "custom",
+        "timeout_s": 300,
+        "hardware": {
+          "gpu": "Cloud API",
+          "cpu": "Intel(R) Core(TM) i9-14900KF",
+          "num_threads": 32,
+          "ram_gb": 62.6
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 300000.0,
+          "total_wall_med_ms": 300000.0
+        },
+        "notes": "Cloud gpt-6.3-astra (low reasoning, 300s wall cap) via ephemeral Codex CLI (0.167.0-alpha.4.1, tools off) on E1 gui-basic. Offline rechecked across 74,308 states (v1 E1+E2) with 0 changed flags."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 3,
+          "pct": 6.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 2,
+          "pct": 4.166666666666667,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 3,
+            "pct": 5.769230769230769
+          },
+          "strict_cf_success": {
+            "count": 2,
+            "pct": 3.8461538461538463
+          },
+          "pure_approach_ok": {
+            "count": 52,
+            "pct": 100.0
+          },
+          "pure_retrieval_ok": {
+            "count": 14,
+            "pct": 26.923076923076923
+          },
+          "app_gt_mesh_col": {
+            "count": 30,
+            "pct": 57.69230769230769
+          },
+          "ret_gt_mesh_col": {
+            "count": 4,
+            "pct": 7.6923076923076925
+          },
+          "official_zxe": {
+            "count": 3,
+            "pct": 5.769230769230769
+          },
+          "grasp_contact_ok": {
+            "count": 14,
+            "pct": 26.923076923076923
+          },
+          "retract_contact_ok": {
+            "count": 13,
+            "pct": 25.0
+          }
+        },
+        "failure_buckets": {
+          "success": 2,
+          "physical_grasp_slip": 15,
+          "retrieval_plan_fail": 4,
+          "retrieval_collision": 1,
+          "approach_plan_fail": 0,
+          "approach_collision": 30,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 1,
+              "pct": 25.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 1,
+              "pct": 12.5
+            },
+            "strict_cf": {
+              "count": 1,
+              "pct": 12.5
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 1,
+              "pct": 5.555555555555555
+            },
+            "strict_cf": {
+              "count": 1,
+              "pct": 5.555555555555555
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 300000.0,
+          "total_wall_med_ms": 300000.0
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000277,
+          "max_target_disp_m": 0.005378,
+          "max_distractor_disp_m": 0.029847
+        }
+      },
+      "phase_totals_ms": {
+        "build": 0.0,
+        "ik": 0.0,
+        "plan": 14801017.0
+      },
+      "audit": "log_in_process",
+      "pack_verified": true,
+      "attestation": null
+    },
+    {
+      "meta": {
+        "submission_id": "gpt-63-astra-codex-e2",
+        "method_name": "gpt-6.3-astra (Codex CLI, 300s)",
+        "track": "computer_use",
+        "mode": "gui-vamp",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_3.10.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "OpenAI (evaluated via Codex CLI)"
+        ],
+        "affiliation": "OpenAI \u00b7 Codex CLI screenshot-and-click harness (low reasoning, 300s cap)",
+        "paper_url": null,
+        "repo_url": "https://github.com/IRMVLab/fetchbench-leaderboard",
+        "commit_sha": "487b6993c511a6d0bd2517f04685b6a6b9110d75",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-15",
+        "verification_tier": "tier3_log_verified",
+        "budget_tier": "custom",
+        "timeout_s": 300,
+        "hardware": {
+          "gpu": "Cloud API",
+          "cpu": "Intel(R) Core(TM) i9-14900KF",
+          "num_threads": 32,
+          "ram_gb": 62.6
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 300000.0,
+          "total_wall_med_ms": 300000.0
+        },
+        "notes": "Cloud gpt-6.3-astra (low reasoning, 300s wall cap) via ephemeral Codex CLI on E2 gui-vamp (depth pregrasp + lateral align + observed-depth VAMP; 30/52 timeouts, 203.8s solved median). Offline rechecked with 0 changed flags."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 18,
+          "pct": 36.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 12,
+          "pct": 25.0,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 18,
+            "pct": 34.61538461538461
+          },
+          "strict_cf_success": {
+            "count": 13,
+            "pct": 25.0
+          },
+          "pure_approach_ok": {
+            "count": 49,
+            "pct": 94.23076923076923
+          },
+          "pure_retrieval_ok": {
+            "count": 30,
+            "pct": 57.69230769230769
+          },
+          "app_gt_mesh_col": {
+            "count": 18,
+            "pct": 34.61538461538461
+          },
+          "ret_gt_mesh_col": {
+            "count": 17,
+            "pct": 32.69230769230769
+          },
+          "official_zxe": {
+            "count": 18,
+            "pct": 34.61538461538461
+          },
+          "grasp_contact_ok": {
+            "count": 30,
+            "pct": 57.69230769230769
+          },
+          "retract_contact_ok": {
+            "count": 24,
+            "pct": 46.15384615384615
+          }
+        },
+        "failure_buckets": {
+          "success": 13,
+          "physical_grasp_slip": 5,
+          "retrieval_plan_fail": 0,
+          "retrieval_collision": 12,
+          "approach_plan_fail": 3,
+          "approach_collision": 19,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 2,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 1,
+              "pct": 25.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 6,
+              "pct": 75.0
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 37.5
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 6,
+              "pct": 27.272727272727273
+            },
+            "strict_cf": {
+              "count": 6,
+              "pct": 27.272727272727273
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 4,
+              "pct": 22.22222222222222
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 16.666666666666668
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 300000.0,
+          "total_wall_med_ms": 300000.0
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000277,
+          "max_target_disp_m": 0.005378,
+          "max_distractor_disp_m": 0.029847
+        }
+      },
+      "phase_totals_ms": {
+        "build": 0.0,
+        "ik": 0.0,
+        "plan": 13775638.0
+      },
+      "audit": "log_in_process",
+      "pack_verified": true,
+      "attestation": null
+    },
+    {
+      "meta": {
+        "submission_id": "gpt-63-astra-freefall-e1",
+        "method_name": "gpt-6.3-astra (Freefall, 300s)",
+        "track": "computer_use",
+        "mode": "gui-basic",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_3.10.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "OpenAI",
+          "Walid Boulanouar (Freefall client)"
+        ],
+        "affiliation": "OpenAI \u00b7 Freefall streaming provider & parser (low reasoning, 300s cap)",
+        "paper_url": null,
+        "repo_url": "https://github.com/walidboulanouar/freefall",
+        "commit_sha": "d61d944c19eb80254e42f7c4b426fc69ef9b9e65",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-15",
+        "verification_tier": "tier3_log_verified",
+        "budget_tier": "custom",
+        "timeout_s": 300,
+        "hardware": {
+          "gpu": "Cloud API",
+          "cpu": "Intel(R) Core(TM) i9-14900KF",
+          "num_threads": 32,
+          "ram_gb": 62.6
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 201570.5,
+          "total_wall_med_ms": 201570.5
+        },
+        "notes": "Cloud gpt-6.3-astra (low reasoning, 300s wall cap) via persistent Freefall ChatGPTProvider (d61d944c) on E1 gui-basic. Offline rechecked across 88,508 states (Freefall E1+E2) with 0 changed flags."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 1,
+          "pct": 2.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 1,
+          "pct": 2.0833333333333335,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "strict_cf_success": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "pure_approach_ok": {
+            "count": 52,
+            "pct": 100.0
+          },
+          "pure_retrieval_ok": {
+            "count": 15,
+            "pct": 28.846153846153847
+          },
+          "app_gt_mesh_col": {
+            "count": 34,
+            "pct": 65.38461538461539
+          },
+          "ret_gt_mesh_col": {
+            "count": 8,
+            "pct": 15.384615384615385
+          },
+          "official_zxe": {
+            "count": 1,
+            "pct": 1.9230769230769231
+          },
+          "grasp_contact_ok": {
+            "count": 15,
+            "pct": 28.846153846153847
+          },
+          "retract_contact_ok": {
+            "count": 11,
+            "pct": 21.153846153846153
+          }
+        },
+        "failure_buckets": {
+          "success": 1,
+          "physical_grasp_slip": 12,
+          "retrieval_plan_fail": 2,
+          "retrieval_collision": 3,
+          "approach_plan_fail": 0,
+          "approach_collision": 34,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 0,
+              "pct": 0.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 1,
+              "pct": 5.555555555555555
+            },
+            "strict_cf": {
+              "count": 1,
+              "pct": 5.555555555555555
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 201570.5,
+          "total_wall_med_ms": 201570.5
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000277,
+          "max_target_disp_m": 0.005378,
+          "max_distractor_disp_m": 0.029847
+        }
+      },
+      "phase_totals_ms": {
+        "build": 0.0,
+        "ik": 0.0,
+        "plan": 10526398.0
+      },
+      "audit": "log_in_process",
+      "pack_verified": true,
+      "attestation": null
+    },
+    {
+      "meta": {
+        "submission_id": "gpt-63-astra-freefall-e2",
+        "method_name": "gpt-6.3-astra (Freefall, 300s)",
+        "track": "computer_use",
+        "mode": "gui-vamp",
+        "protocol_version": "2.0",
+        "sim_backend": "mujoco",
+        "sim_backend_version": "mujoco_3.10.0_cpu",
+        "isolation": "in_process",
+        "compute_device": "gpu",
+        "upstream_assets_commit": "2ed02606aff62372e842d6238517ebc248500da6",
+        "authors": [
+          "OpenAI",
+          "Walid Boulanouar (Freefall client)"
+        ],
+        "affiliation": "OpenAI \u00b7 Freefall streaming provider & parser + FR3-patched VAMP (low, 300s)",
+        "paper_url": null,
+        "repo_url": "https://github.com/walidboulanouar/freefall",
+        "commit_sha": "d61d944c19eb80254e42f7c4b426fc69ef9b9e65",
+        "source_ref": "refs/heads/main",
+        "date": "2026-12-15",
+        "verification_tier": "tier3_log_verified",
+        "budget_tier": "custom",
+        "timeout_s": 300,
+        "hardware": {
+          "gpu": "Cloud API",
+          "cpu": "Intel(R) Core(TM) i9-14900KF",
+          "num_threads": 32,
+          "ram_gb": 62.6
+        },
+        "fairness_declaration": {
+          "online_ik_included": true,
+          "zero_scene_cache": true,
+          "partial_pc_no_gt_access": true,
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 256127.0,
+          "total_wall_med_ms": 256127.0
+        },
+        "notes": "Cloud gpt-6.3-astra (low reasoning, 300s wall cap) via Freefall (d61d944c) on E2 gui-vamp with FR3-patched 7-joint VAMP (22/52 Orig., 15/22 dirty fetches, 7/52 StrictCF). Offline rechecked with 0 changed flags."
+      },
+      "adjusted_scores": {
+        "official_success": {
+          "count": 21,
+          "pct": 42.0,
+          "denominator": 50
+        },
+        "strict_cf_success": {
+          "count": 7,
+          "pct": 14.583333333333334,
+          "denominator": 48
+        }
+      },
+      "summary": {
+        "n": 52,
+        "metrics": {
+          "official_success": {
+            "count": 22,
+            "pct": 42.30769230769231
+          },
+          "strict_cf_success": {
+            "count": 7,
+            "pct": 13.461538461538462
+          },
+          "pure_approach_ok": {
+            "count": 48,
+            "pct": 92.3076923076923
+          },
+          "pure_retrieval_ok": {
+            "count": 33,
+            "pct": 63.46153846153846
+          },
+          "app_gt_mesh_col": {
+            "count": 23,
+            "pct": 44.23076923076923
+          },
+          "ret_gt_mesh_col": {
+            "count": 22,
+            "pct": 42.30769230769231
+          },
+          "official_zxe": {
+            "count": 22,
+            "pct": 42.30769230769231
+          },
+          "grasp_contact_ok": {
+            "count": 33,
+            "pct": 63.46153846153846
+          },
+          "retract_contact_ok": {
+            "count": 27,
+            "pct": 51.92307692307692
+          }
+        },
+        "failure_buckets": {
+          "success": 7,
+          "physical_grasp_slip": 9,
+          "retrieval_plan_fail": 0,
+          "retrieval_collision": 9,
+          "approach_plan_fail": 4,
+          "approach_collision": 23,
+          "start_invalid": 0
+        },
+        "categories": {
+          "on_table": {
+            "n": 4,
+            "official": {
+              "count": 2,
+              "pct": 50.0
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "in_drawer": {
+            "n": 8,
+            "official": {
+              "count": 5,
+              "pct": 62.5
+            },
+            "strict_cf": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "on_shelf": {
+            "n": 22,
+            "official": {
+              "count": 9,
+              "pct": 40.90909090909091
+            },
+            "strict_cf": {
+              "count": 4,
+              "pct": 18.181818181818183
+            }
+          },
+          "in_basket": {
+            "n": 18,
+            "official": {
+              "count": 6,
+              "pct": 33.333333333333336
+            },
+            "strict_cf": {
+              "count": 3,
+              "pct": 16.666666666666668
+            }
+          }
+        },
+        "timing_breakdown_ms": {
+          "build_med_ms": 0.0,
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 256127.0,
+          "total_wall_med_ms": 256127.0
+        },
+        "settle_diagnostics": {
+          "n_checked": 52,
+          "n_dropped": 0,
+          "max_target_drop_z_m": 0.000277,
+          "max_target_disp_m": 0.005378,
+          "max_distractor_disp_m": 0.029847
+        }
+      },
+      "phase_totals_ms": {
+        "build": 0.0,
+        "ik": 0.0,
+        "plan": 12093046.0
+      },
+      "audit": "log_in_process",
+      "pack_verified": true,
+      "attestation": null
+    },
+    {
+      "meta": {
         "submission_id": "contact-graspnet-full-pc",
         "method_name": "Contact-GraspNet",
         "track": "grasp_planning",

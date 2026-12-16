@@ -107,7 +107,7 @@ const I18N = {
       grasp_planning:     ["Diagnostic Track B (Grasp Planning)", "Locked open-source OMPL RRT-Connect (cap 200) · Compares SO(3) grasp generators"],
       closed_loop_vla:    ["Diagnostic Track C2 (Closed-Loop VLA)", "Zero-shot closed-loop RGB vision-language-action policies · Exact triangle-mesh audit"],
       agentic_rua:        ["Diagnostic Track D (Agentic Robots · RUA)", "Multi-turn code-executing Robot-Use Agents with RGB-D 3D tools · Native IK vs. VAMP motion tool"],
-      computer_use:       ["Track E · Computer-Use Agents", "One screenshot with two camera views · mouse clicks only · 300 s per task"],
+      computer_use:       ["Track E · Computer-Use Agents", "One screenshot with two camera views · mouse clicks only · 300 s cap or uncapped research runs"],
     },
     slice_mode: {
       "partial-pc": "Input: Dual-camera EGL depth + seg partial point clouds (scene_xyz, goal_xyz) — realistic occlusion, no GT meshes",
@@ -133,6 +133,8 @@ const I18N = {
     budget_official_60s: "Official 60s",
     budget_fast_5s: "Fast ≤5s",
     budget_custom: "Custom",
+    budget_cua_300s: "300s cap",
+    budget_cua_uncapped: "Uncapped",
     tier_opts: {
       tier1_docker_reproduced: "Tier 1 · Official reproduced",
       tier2_traj_audited: "Tier 2 · Trajectory audited",
@@ -400,7 +402,7 @@ const I18N = {
       grasp_planning:     ["诊断赛道 B · 抓取规划", "锁定开源 OMPL RRT-Connect（上限 200 抓取）· 横向对比 6-DoF 抓取生成器"],
       closed_loop_vla:    ["诊断赛道 C2 · 闭环 VLA 策略", "零样本闭环 RGB 视觉-语言-动作策略 · 精确三角网格碰撞审计"],
       agentic_rua:        ["诊断赛道 D · 具身智能体 (RUA)", "多轮 Python 代码调用具身智能体 · 原生笛卡尔 IK 对比 VAMP 避障规划工具"],
-      computer_use:       ["赛道 E · 计算机操作智能体", "仅通过双视角截图和鼠标点击操作机器人 · 每题 300 秒"],
+      computer_use:       ["赛道 E · 计算机操作智能体", "仅通过双视角截图和鼠标点击操作机器人 · 300 s 上限或不限时研究组"],
     },
     slice_mode: {
       "partial-pc": "输入：双目 EGL 深度+分割局部点云（scene_xyz, goal_xyz），存在真实相机遮挡，无真值网格",
@@ -426,6 +428,8 @@ const I18N = {
     budget_official_60s: "官方 60s",
     budget_fast_5s: "快速 ≤5s",
     budget_custom: "自定义",
+    budget_cua_300s: "300s 上限",
+    budget_cua_uncapped: "不限时",
     tier_opts: {
       tier1_docker_reproduced: "Tier 1 · 官方复现",
       tier2_traj_audited: "Tier 2 · 轨迹签名审计",
@@ -732,6 +736,11 @@ function methodColor(name) {
   if (n.includes("curobo")) return "#46736C";
   if (n.includes("fcit")) return "#778A74";
   if (n.includes("vamp")) return "#B69C6E";
+  if (n.includes("gpt-6.3") && n.includes("freefall")) return "#B69C6E";
+  if (n.includes("gpt-6.3")) return "#46736C";
+  if (n.includes("deepseek") && n.includes("max")) return "#4A6680";
+  if (n.includes("deepseek") && n.includes("freefall")) return "#9E6A72";
+  if (n.includes("deepseek")) return "#7B6D86";
   if (n.includes("fast-rua-9b")) return "#46736C";
   if (n.includes("fast-rua-4b")) return "#B07B66";
   if (n.includes("pi0.5") || n.includes("π0.5")) return "#7B6D86";
@@ -1054,8 +1063,11 @@ function metricCell(row, value, {count = false, denominator = 52, collision = fa
   if (count && value) add(cell, "small", "", `${value.count}/${value.denominator ?? denominator}`);
 }
 
-function budgetLabel(tier) {
+function budgetLabel(tier, meta) {
   const dict = t();
+  if (meta && meta.track === "computer_use") {
+    return meta.timeout_s == null ? dict.budget_cua_uncapped : dict.budget_cua_300s;
+  }
   return dict[`budget_${tier}`] || tier;
 }
 
@@ -1121,7 +1133,7 @@ function renderRow(entry, winners, rank) {
   if (wall !== null) add(timing, "small", "", Object.keys(dict.timing).map(key =>
     formatSec(summary.timing_breakdown_ms[`${key}_med_ms`])).join(" / "));
   const hardware = add(row, "td", "hardware");
-  add(hardware, "span", "", budgetLabel(m.budget_tier));
+  add(hardware, "span", "", budgetLabel(m.budget_tier, m));
   const hwEl = add(hardware, "small", "", effectiveHardwareLabel(m));
   hwEl.title = dev === "cpu"
     ? `${dict.drawer_compute_cpu} · ${m.hardware.cpu} (${m.hardware.num_threads}T, ${m.hardware.ram_gb} GB)`

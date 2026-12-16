@@ -11,7 +11,7 @@ A GitHub Pages leaderboard and evidence checker spanning **six manipulation para
 <p align="center">
   <img src="site/assets/showcase/showcase_4cat_strictcf.gif" alt="FetchBench++ StrictCF Zero-Collision Rollouts across On Table, In Drawer, On Shelf, and In Basket" width="88%">
   <br>
-  <em>These 64 validated runs cover the five tracks preceding Track E. The clips show collision-free StrictCF rollouts across all four geometry categories.</em>
+  <em>74 validated runs spanning all six paradigms (64 open-source RTX 4090 runs across Tracks A–D plus 10 paired Track E Computer-Use Agent runs). The clips show collision-free StrictCF rollouts across all four geometry categories.</em>
 </p>
 
 ### Why FetchBench++?
@@ -19,8 +19,8 @@ A GitHub Pages leaderboard and evidence checker spanning **six manipulation para
 Original FetchBench relied on deprecated Python 3.8 Isaac Gym (serial runs taking 15–40 min, occasional PhysX settling drops), lacked exact triangle-mesh collision auditing (allowing shelf-clipping "dirty successes"), and mixed GT Mesh IK checks into PointCloud mode. **FetchBench++ (`v2.0`)** fixes these bottlenecks so classical, GPU, neural, grasp, VLA, and agentic methods can be compared rapidly, cleanly, and reproducibly:
 
 - **~99 s full 52-task evaluation**: 8-worker MuJoCo in `fetchbench-protocol v2.1.0` (with planner-pool concurrency) runs all 52 tasks in **`~99 s`** on a single RTX 4090, with **`< 1 s`** C++17 exact-mesh collision auditing against bundled SHA-256-locked **24-piece FR3 CoACD concave convex decompositions (`collision_coacd/*.obj`)**.
-- **Zero settling drops & 52/52 primary denominator**: aligned 35 N MuJoCo gripper dynamics yield **0/52 settling drops** across all 64 runs (3,328 task rollouts, max target Δz ≤ `1.86 mm`).
-- **Zero-collision `StrictCF` + six-track evaluation**: Track A fixes GT GA grasps (classical OMPL, SIMD VAMP, GPU cuRoboV2, neural Neural MP & MπNets); Track B locks open-source C++ OMPL `RRT-Connect` (`ompl_rrtconnect`, cap 200 grasps) to compare 8 public 6-DoF grasp generators spanning both Acronym/synthetic 3D (`EdgeGraspNet`, `VN-EdgeGraspNet`, `M2T2`, `Contact-GraspNet`, `GraspGen`) and GraspNet-1Billion tabletop SOTA (`RNGNet`, `EconomicGrasp`, `FineGrasp`); Track C1 evaluates modular joint pipelines; Track C2 evaluates zero-shot closed-loop RGB VLAs (`π0.5-DROID`, `π0-FAST-DROID`, and native Panda-Hand `π0.5-LIBERO`); Track D evaluates multi-turn RGB-D code-executing Robot-Use Agents (`Fast-RUA-4B/9B`, native IK vs. VAMP).
+- **Zero settling drops & 52/52 primary denominator**: aligned 35 N MuJoCo gripper dynamics yield **0/52 settling drops** across all 74 runs (3,848 task rollouts, max target Δz ≤ `1.86 mm`).
+- **Zero-collision `StrictCF` + six-track evaluation**: Track A fixes GT GA grasps (classical OMPL, SIMD VAMP, GPU cuRoboV2, neural Neural MP & MπNets); Track B locks open-source C++ OMPL `RRT-Connect` (`ompl_rrtconnect`, cap 200 grasps) to compare 8 public 6-DoF grasp generators spanning both Acronym/synthetic 3D (`EdgeGraspNet`, `VN-EdgeGraspNet`, `M2T2`, `Contact-GraspNet`, `GraspGen`) and GraspNet-1Billion tabletop SOTA (`RNGNet`, `EconomicGrasp`, `FineGrasp`); Track C1 evaluates modular joint pipelines; Track C2 evaluates zero-shot closed-loop RGB VLAs (`π0.5-DROID`, `π0-FAST-DROID`, and native Panda-Hand `π0.5-LIBERO`); Track D evaluates multi-turn RGB-D code-executing Robot-Use Agents (`Fast-RUA-4B/9B`, native IK vs. VAMP, `v2.1.0` CoACD); Track E evaluates screenshot-and-click Computer-Use Agents (`gpt-6.3-astra` & `DeepSeek-V4.1-Flash-1214`, paired `E1 gui-basic` vs. `E2 gui-vamp`, 300 s cap and uncapped research runs).
 
 ## Preview and build
 
