@@ -169,7 +169,7 @@ def test_track_switching_in_offline_site():
             page.wait_for_selector("#rows td", timeout=5000)
             assert page.locator("#screen-modes").is_visible()
             assert page.locator("#screen-modes [aria-pressed=true]").get_attribute("data-mode") == "gui-vamp"
-            assert page.locator(".showcase-section").is_hidden()
+            assert page.locator(".showcase-section").is_visible()
             assert "E2" in page.locator("#slice-spec").inner_text()
             assert page.locator(".replay-guide").get_attribute("href").endswith("/main/track_e/README_CN.md")
             page.locator("[data-mode=gui-basic]").click()

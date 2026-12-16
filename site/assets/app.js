@@ -57,6 +57,18 @@ const SHOWCASE_CARDS = {
     { cat: "in_drawer", task: "RigidObjDrawerShelf_0__t0",   labelKey: "sc_drawer_t0", jointVerdict: "pass" },
     { cat: "on_shelf",  task: "RigidObjLargeShelf_0__t1",    labelKey: "sc_shelf_t1",  jointVerdict: "info" },
   ],
+  "gui-vamp": [
+    { cat: "on_table",  task: "RigidObjDesk_0__t1",          labelKey: "sc_table_t1",       jointVerdict: "pass" },
+    { cat: "in_drawer", task: "RigidObjDrawerShelf_0__t0",   labelKey: "sc_drawer_t0",      jointVerdict: "pass" },
+    { cat: "on_shelf",  task: "RigidObjEketShelf_0__t3",     labelKey: "sc_shelf_eket_t3",  jointVerdict: "pass" },
+    { cat: "in_basket", task: "RigidObjRoundTable_0__t0",    labelKey: "sc_basket_rt_t0",   jointVerdict: "pass" },
+  ],
+  "gui-basic": [
+    { cat: "on_table",  task: "RigidObjDesk_0__t1",          labelKey: "sc_table_t1",       jointVerdict: "fail" },
+    { cat: "in_drawer", task: "RigidObjDrawer_0__t2",        labelKey: "sc_drawer_raw_t2",  jointVerdict: "pass" },
+    { cat: "on_shelf",  task: "RigidObjEketShelf_0__t3",     labelKey: "sc_shelf_eket_t3",  jointVerdict: "app_col" },
+    { cat: "in_basket", task: "RigidObjRoundTable_0__t0",    labelKey: "sc_basket_rt_t0",   jointVerdict: "pass" },
+  ],
 };
 
 const I18N = {
@@ -300,12 +312,17 @@ const I18N = {
     sc_table_t1:  "On Table · Desk_0 t1",
     sc_drawer_t0: "In Drawer · DrawerShelf t0",
     sc_drawer_t3: "In Drawer · DrawerShelf t3",
+    sc_drawer_raw_t2: "In Drawer · Drawer_0 t2",
     sc_shelf_t1:  "On Shelf · LargeShelf t1",
+    sc_shelf_eket_t3: "On Shelf · EketShelf t3",
     sc_basket_t0: "In Basket · ShelfDesk t0",
     sc_basket_t1: "In Basket · ShelfDesk t1",
+    sc_basket_rt_t0: "In Basket · RoundTable t0",
     sc_badge_pass: "StrictCF PASS",
     sc_badge_retcol: "Orig. Proto · Ret. Col.",
     sc_badge_fail: "0/52 Zero-Shot Gap",
+    sc_badge_cua_fail: "E1 Timeout / Miss",
+    sc_badge_cua_col: "E1 Approach Col.",
     sc_badge_rua: "Agentic RGB-D Rollout",
     sc_badge_ga_ref: "GA Fixed · Ref.",
     sc_badge_grasp_prev: "SO(3) Proposals",
@@ -325,12 +342,17 @@ const I18N = {
     sc_sub_rua: (modeLabel, top) => top
       ? `Track D closed-loop Robot-Use Agent (RUA) rollouts (dual RGB-D + Python sandbox). Current #1: ${top.name} (${top.count}/${top.n} = ${top.pct}% StrictCF).`
       : `Track D closed-loop Robot-Use Agent (RUA) rollouts (dual RGB-D + Python sandbox).`,
+    sc_sub_cua: (modeLabel, top) => top
+      ? `Track E screenshot-and-click Computer-Use Agent (${modeLabel}) rollouts showing numbered model clicks and live MuJoCo dual-view execution. Current #1: ${top.name} (${top.count}/${top.n} = ${top.pct}% StrictCF).`
+      : `Track E screenshot-and-click Computer-Use Agent (${modeLabel}) rollouts.`,
     sc_pill_mode: {
       "partial-pc": "2-cam Partial-PC input",
       "full-pc":    "360° Surface Full-PC input",
       "exact-mesh": "Exact GT Mesh · 0.0 mm audit",
       "closed-loop-rgb": "Dual RGB · 15 Hz Closed-Loop",
       "closed-loop-rgbd": "Dual RGB-D · Agentic Python Loop",
+      "gui-basic": "1440×840 Screenshot · Raw Clicks",
+      "gui-vamp": "1440×840 Screenshot · Clicks + VAMP",
     },
     sc_pill_trackb: "Protocol Preview · OMPL locked",
     sc_note_partial_joint: "Note: Under Partial-PC, In Basket (ShelfDesk t1) illustrates a classic 'dirty success' — it passes under the original FetchBench paper protocol (z&x&e), yet FetchBench++'s C++17 exact-mesh audit catches a retrieval collision against the occluded basket rim.",
@@ -338,9 +360,12 @@ const I18N = {
     sc_note_grasp: "Visualizing Track B's ranked SE(3) grasp candidate space (lime = top-ranked force-valid, emerald = valid, amber = rejected) over the active observation input prior to locked OMPL RRT-Connect planning.",
     sc_note_vla: "Side-by-side diagnostic rollouts showing the exact front-left and eye-in-hand RGB streams fed to zero-shot DROID VLA policies under MuJoCo 35 N physics and exact-mesh collision auditing.",
     sc_note_rua: "Diagnostic rollouts of multi-turn open-weight Robot-Use Agents executing RGB-D perception + Python tool calls with native Cartesian IK vs. collision-aware VAMP RRT-Connect.",
+    sc_note_cua: "Recorded Track E browser console rollouts from gpt-6.3-astra (Codex CLI): numbered green markers show exact model pixel clicks (mouse.jsonl), paired with smooth MuJoCo playback from the recorded 60 Hz trajectory. Compare E2 (4/4 StrictCF PASS, incl. lateral 'front' cube-shelf entry on EketShelf t3) against E1 raw Cartesian clicks (approach collision on the same shelf).",
     sc_note_default: "Click any card to open full-size video inspection with playback controls and scrubbing.",
     leg_rgb_streams: "Front-Left & Eye-in-Hand RGB Streams",
     leg_rua_tools: "RGB-D 3D Tool Calls & Motion Execution",
+    leg_cua_clicks: "Numbered Model Pixel Clicks (1440×840 GUI)",
+    leg_cua_vamp: "Depth Pregrasp + Lateral Align + VAMP",
     leg_partial_scene: "Partial Scene PC (2-cam depth)",
     leg_full_scene: "Full 360° Scene PC (surface)",
     leg_target_pc: "Target Object PC (goal_xyz)",
@@ -595,12 +620,17 @@ const I18N = {
     sc_table_t1:  "桌面 · Desk_0 t1",
     sc_drawer_t0: "抽屉 · DrawerShelf t0",
     sc_drawer_t3: "抽屉 · DrawerShelf t3",
+    sc_drawer_raw_t2: "抽屉 · Drawer_0 t2",
     sc_shelf_t1:  "多层书架 · LargeShelf t1",
+    sc_shelf_eket_t3: "方格书架 · EketShelf t3",
     sc_basket_t0: "篮筐 · ShelfDesk t0",
     sc_basket_t1: "篮筐 · ShelfDesk t1",
+    sc_basket_rt_t0: "篮筐 · RoundTable t0",
     sc_badge_pass: "StrictCF 零碰通过",
     sc_badge_retcol: "原协议通过 · 回撤穿模",
     sc_badge_fail: "0/52 零样本鸿沟",
+    sc_badge_cua_fail: "E1 裸点击未取回",
+    sc_badge_cua_col: "E1 接近穿模碰撞",
     sc_badge_rua: "具身智能体 RGB-D 回放",
     sc_badge_ga_ref: "固定 GA · 参考回放",
     sc_badge_grasp_prev: "SO(3) 抓取候选",
@@ -620,12 +650,17 @@ const I18N = {
     sc_sub_rua: (modeLabel, top) => top
       ? `赛道 D 闭环具身智能体 (RUA) 回放（双目 RGB-D + Python 工具沙箱）。当前第一：${top.name}（StrictCF ${top.count}/${top.n} = ${top.pct}%）。`
       : `赛道 D 闭环具身智能体 (RUA) 仿真诊断回放（双目 RGB-D + Python 工具沙箱）。`,
+    sc_sub_cua: (modeLabel, top) => top
+      ? `赛道 E 截屏点击式计算机操作智能体（${modeLabel}）真实控制台回放，叠加模型点击编号与连续 MuJoCo 双视角轨迹。当前第一：${top.name}（StrictCF ${top.count}/${top.n} = ${top.pct}%）。`
+      : `赛道 E 截屏点击式计算机操作智能体（${modeLabel}）真实控制台回放。`,
     sc_pill_mode: {
       "partial-pc": "双目局部点云输入",
       "full-pc":    "360° 完整点云输入",
       "exact-mesh": "精确真值网格 · 0.0 mm 审计",
       "closed-loop-rgb": "双目 RGB · 15 Hz 闭环控制",
       "closed-loop-rgbd": "双目 RGB-D · 多轮代码工具闭环",
+      "gui-basic": "1440×840 截图 · 裸笛卡尔点击",
+      "gui-vamp": "1440×840 截图 · 点击 + VAMP",
     },
     sc_pill_trackb: "协议示意 · 锁定 OMPL",
     sc_note_partial_joint: "注：在局部点云 (Partial-PC) 下，篮筐（ShelfDesk t1）展示了 FetchBench++ 捕获的典型“伪成功”——按原论文协议 (z&x&e) 判为通过，但 FetchBench++ 的 C++17 精确三角网格审计检出回撤阶段擦碰了被相机遮挡的篮筐边缘。",
@@ -633,9 +668,12 @@ const I18N = {
     sc_note_grasp: "呈现赛道 B 在当前观测模态下的 6-DoF 候选抓取空间（黄绿=高分有效抓取，青绿=有效抓取，橙黄=无效/碰撞候选），点击任意卡片可放大检视。",
     sc_note_vla: "左右分屏展示零样本 DROID VLA 策略实际接收的前左与腕部双目 RGB 视觉输入及 MuJoCo 35 N 物理闭环执行轨迹。",
     sc_note_rua: "展示开源权重具身智能体（Fast-RUA）通过 RGB-D 3D 感知与 Python 工具调用完成抓取与避障运动执行的闭环过程。",
+    sc_note_cua: "呈现赛道 E 领跑模型 gpt-6.3-astra（Codex CLI）真实浏览器控制台回放：绿色编号标记为模型实际点击像素（mouse.jsonl），双相机区域由记录的 60 Hz 物理轨迹连续渲染。对比 E2（四类场景全部 StrictCF 零碰通过，含 EketShelf t3 侧向“从正面”探入）与 E1 裸笛卡尔点击（同书架接近碰撞）。",
     sc_note_default: "点击任意卡片即可打开大图检视窗口，支持暂停与拖拽时间轴逐帧观察点云与机械臂间隙。",
     leg_rgb_streams: "前左视角与腕部双目 RGB 流",
     leg_rua_tools: "RGB-D 3D 感知工具与运动执行",
+    leg_cua_clicks: "模型实际鼠标点击坐标编号 (1440×840 GUI)",
+    leg_cua_vamp: "深度预抓 + 横向对齐 + VAMP 规划",
     leg_partial_scene: "局部场景点云 (双目深度)",
     leg_full_scene: "完整 360° 场景点云 (表面采样)",
     leg_target_pc: "目标物体点云 (goal_xyz)",
@@ -2162,6 +2200,12 @@ function showcaseLegendItems(track, mode) {
     items.push(["#dc2626", dict.leg_gt_target, ""]);
     return items;
   }
+  if (mode === "gui-basic" || mode === "gui-vamp") {
+    items.push(["#276C48", dict.leg_cua_clicks, ""]);
+    if (mode === "gui-vamp") items.push(["#46736C", dict.leg_cua_vamp, ""]);
+    items.push(["#dc2626", dict.leg_gt_target, ""]);
+    return items;
+  }
   if (mode === "partial-pc") {
     items.push(["#0ea5e9", dict.leg_partial_scene, ""]);
     items.push(["#f43f5e", dict.leg_target_pc, ""]);
@@ -2243,8 +2287,7 @@ function closeShowcaseModal() {
 function renderShowcase(entries) {
   const dict = t();
   const track = state.track;
-  document.querySelector(".showcase-section").hidden = track === "computer_use";
-  if (track === "computer_use") return;
+  document.querySelector(".showcase-section").hidden = false;
   const mode = activeMode();
   const key = `${state.lang}|${track}|${mode}|${entries.length}|${entries[0]?.meta.submission_id || ""}`;
   if (state.showcaseKey === key) return;
@@ -2274,7 +2317,9 @@ function renderShowcase(entries) {
         ? dict.sc_sub_grasp(modeLabel, topInfo)
         : track === "closed_loop_vla"
           ? dict.sc_sub_vla(modeLabel, topInfo)
-          : dict.sc_sub_rua(modeLabel, topInfo);
+          : track === "agentic_rua"
+            ? dict.sc_sub_rua(modeLabel, topInfo)
+            : dict.sc_sub_cua(modeLabel, topInfo);
 
   const pill = $("showcase-pill");
   pill.className = `pill ${track === "grasp_planning" && !topInfo ? "preview" : mode === "partial-pc" ? "pill-pc" : mode === "full-pc" ? "pill-fullpc" : ""}`;
@@ -2285,7 +2330,7 @@ function renderShowcase(entries) {
   const grid = $("showcase-grid");
   grid.replaceChildren();
   const cards = SHOWCASE_CARDS[mode] || SHOWCASE_CARDS["partial-pc"];
-  const modeShort = mode === "partial-pc" ? "Partial-PC" : mode === "full-pc" ? "Full-PC" : mode === "exact-mesh" ? "Exact-Mesh" : mode === "closed-loop-rgb" ? "Dual RGB" : "RGB-D + Code";
+  const modeShort = mode === "partial-pc" ? "Partial-PC" : mode === "full-pc" ? "Full-PC" : mode === "exact-mesh" ? "Exact-Mesh" : mode === "closed-loop-rgb" ? "Dual RGB" : mode === "closed-loop-rgbd" ? "RGB-D + Code" : mode === "gui-vamp" ? "E2 · GUI+VAMP" : "E1 · Basic GUI";
 
   for (const c of cards) {
     const fig = add(grid, "figure", "showcase-card");
@@ -2325,6 +2370,17 @@ function renderShowcase(entries) {
     } else if (track === "agentic_rua") {
       badgeText = c.jointVerdict === "pass" ? dict.sc_badge_pass : dict.sc_badge_rua;
       badgeCls = c.jointVerdict === "pass" ? "sc-pass" : "sc-info";
+    } else if (track === "computer_use") {
+      if (c.jointVerdict === "pass") {
+        badgeText = dict.sc_badge_pass;
+        badgeCls = "sc-pass";
+      } else if (c.jointVerdict === "app_col") {
+        badgeText = dict.sc_badge_cua_col;
+        badgeCls = "sc-warn";
+      } else {
+        badgeText = dict.sc_badge_cua_fail;
+        badgeCls = "sc-fail";
+      }
     }
 
     const cap = add(fig, "figcaption");
@@ -2351,7 +2407,9 @@ function renderShowcase(entries) {
           ? dict.sc_note_vla
           : track === "agentic_rua"
             ? dict.sc_note_rua
-            : dict.sc_note_default;
+            : track === "computer_use"
+              ? dict.sc_note_cua
+              : dict.sc_note_default;
 }
 
 function render() {
