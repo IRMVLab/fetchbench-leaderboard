@@ -46,39 +46,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/roboterax/Fast-RUA",
         "commit_sha": "2f4056a5d9bb1f208b6ac9e33d5209bb525ca67f",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-14",
+        "date": "2026-12-16",
         "verification_tier": "tier3_log_verified",
         "budget_tier": "custom",
         "timeout_s": 120,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD EPYC 7532 32-Core Processor",
+          "num_threads": 64,
+          "ram_gb": 503.6
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 2236.4,
-          "plan_med_ms": 22448.4,
-          "total_wall_med_ms": 24626.05
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 24211.2,
+          "total_wall_med_ms": 24211.2
         },
-        "notes": "Fast-RUA-4B-SFT (Qwen3.5-4B) multi-turn Python RGB-D agent with native Cartesian DLS-IK robot.goto (zero GT leak)."
+        "notes": "Fast-RUA-4B-SFT (Qwen3.5-4B) multi-turn Python RGB-D agent with native Cartesian DLS-IK robot.goto (zero GT leak); v2.1.0 24-piece CoACD exact-mesh audit (52/52 60 Hz trajectories archived)."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 4,
-          "pct": 8.0,
+          "count": 5,
+          "pct": 10.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 2,
-          "pct": 4.166666666666667,
+          "count": 4,
+          "pct": 8.333333333333334,
           "denominator": 48
         }
       },
@@ -86,48 +86,48 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
+            "count": 5,
+            "pct": 9.615384615384615
+          },
+          "strict_cf_success": {
             "count": 4,
             "pct": 7.6923076923076925
           },
-          "strict_cf_success": {
-            "count": 2,
-            "pct": 3.8461538461538463
-          },
           "pure_approach_ok": {
-            "count": 40,
-            "pct": 76.92307692307692
+            "count": 39,
+            "pct": 75.0
           },
           "pure_retrieval_ok": {
-            "count": 15,
-            "pct": 28.846153846153847
+            "count": 14,
+            "pct": 26.923076923076923
           },
           "app_gt_mesh_col": {
             "count": 27,
             "pct": 51.92307692307692
           },
           "ret_gt_mesh_col": {
-            "count": 6,
-            "pct": 11.538461538461538
+            "count": 2,
+            "pct": 3.8461538461538463
           },
           "official_zxe": {
-            "count": 4,
-            "pct": 7.6923076923076925
+            "count": 5,
+            "pct": 9.615384615384615
           },
           "grasp_contact_ok": {
-            "count": 15,
-            "pct": 28.846153846153847
+            "count": 14,
+            "pct": 26.923076923076923
           },
           "retract_contact_ok": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 5,
+            "pct": 9.615384615384615
           }
         },
         "failure_buckets": {
-          "success": 2,
-          "physical_grasp_slip": 5,
+          "success": 4,
+          "physical_grasp_slip": 7,
           "retrieval_plan_fail": 0,
-          "retrieval_collision": 6,
-          "approach_plan_fail": 12,
+          "retrieval_collision": 1,
+          "approach_plan_fail": 13,
           "approach_collision": 27,
           "start_invalid": 0
         },
@@ -146,12 +146,12 @@ window.FETCHBENCH_LOCAL_DATA = {
           "in_drawer": {
             "n": 8,
             "official": {
-              "count": 1,
-              "pct": 12.5
+              "count": 2,
+              "pct": 25.0
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 12.5
+              "count": 2,
+              "pct": 25.0
             }
           },
           "on_shelf": {
@@ -172,16 +172,16 @@ window.FETCHBENCH_LOCAL_DATA = {
               "pct": 11.11111111111111
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 5.555555555555555
+              "count": 2,
+              "pct": 11.11111111111111
             }
           }
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 2236.4,
-          "plan_med_ms": 22448.4,
-          "total_wall_med_ms": 24626.05
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 24211.2,
+          "total_wall_med_ms": 24211.2
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -193,8 +193,8 @@ window.FETCHBENCH_LOCAL_DATA = {
       },
       "phase_totals_ms": {
         "build": 0.0,
-        "ik": 129276.59999999999,
-        "plan": 1148964.1000000003
+        "ik": 0.0,
+        "plan": 1246992.9000000004
       },
       "audit": "log_in_process",
       "pack_verified": true,
@@ -235,39 +235,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/roboterax/Fast-RUA",
         "commit_sha": "2f4056a5d9bb1f208b6ac9e33d5209bb525ca67f",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-14",
+        "date": "2026-12-16",
         "verification_tier": "tier3_log_verified",
         "budget_tier": "custom",
         "timeout_s": 120,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD EPYC 7532 32-Core Processor",
+          "num_threads": 64,
+          "ram_gb": 503.6
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 2920.8999999999996,
-          "plan_med_ms": 21781.6,
-          "total_wall_med_ms": 24185.55
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 24996.9,
+          "total_wall_med_ms": 24996.9
         },
-        "notes": "Fast-RUA-4B-SFT (Qwen3.5-4B) multi-turn Python RGB-D agent with collision-aware observed-depth VAMP RRT-Connect tool."
+        "notes": "Fast-RUA-4B-SFT (Qwen3.5-4B) multi-turn Python RGB-D agent with observed-depth VAMP RRT-Connect tool (zero GT leak); v2.1.0 24-piece CoACD exact-mesh audit (52/52 60 Hz trajectories archived)."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 7,
-          "pct": 14.0,
+          "count": 9,
+          "pct": 18.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 6,
-          "pct": 12.5,
+          "count": 7,
+          "pct": 14.583333333333334,
           "denominator": 48
         }
       },
@@ -275,36 +275,36 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 7,
-            "pct": 13.461538461538462
+            "count": 9,
+            "pct": 17.307692307692307
           },
           "strict_cf_success": {
-            "count": 6,
-            "pct": 11.538461538461538
+            "count": 8,
+            "pct": 15.384615384615385
           },
           "pure_approach_ok": {
-            "count": 38,
-            "pct": 73.07692307692308
+            "count": 40,
+            "pct": 76.92307692307692
           },
           "pure_retrieval_ok": {
-            "count": 14,
-            "pct": 26.923076923076923
+            "count": 15,
+            "pct": 28.846153846153847
           },
           "app_gt_mesh_col": {
-            "count": 26,
-            "pct": 50.0
+            "count": 27,
+            "pct": 51.92307692307692
           },
           "ret_gt_mesh_col": {
-            "count": 5,
-            "pct": 9.615384615384615
+            "count": 3,
+            "pct": 5.769230769230769
           },
           "official_zxe": {
-            "count": 7,
-            "pct": 13.461538461538462
+            "count": 9,
+            "pct": 17.307692307692307
           },
           "grasp_contact_ok": {
-            "count": 14,
-            "pct": 26.923076923076923
+            "count": 15,
+            "pct": 28.846153846153847
           },
           "retract_contact_ok": {
             "count": 9,
@@ -312,12 +312,12 @@ window.FETCHBENCH_LOCAL_DATA = {
           }
         },
         "failure_buckets": {
-          "success": 6,
-          "physical_grasp_slip": 2,
+          "success": 8,
+          "physical_grasp_slip": 3,
           "retrieval_plan_fail": 0,
-          "retrieval_collision": 4,
-          "approach_plan_fail": 14,
-          "approach_collision": 26,
+          "retrieval_collision": 2,
+          "approach_plan_fail": 12,
+          "approach_collision": 27,
           "start_invalid": 0
         },
         "categories": {
@@ -346,12 +346,12 @@ window.FETCHBENCH_LOCAL_DATA = {
           "on_shelf": {
             "n": 22,
             "official": {
-              "count": 0,
-              "pct": 0.0
+              "count": 2,
+              "pct": 9.090909090909092
             },
             "strict_cf": {
-              "count": 0,
-              "pct": 0.0
+              "count": 2,
+              "pct": 9.090909090909092
             }
           },
           "in_basket": {
@@ -368,9 +368,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 2920.8999999999996,
-          "plan_med_ms": 21781.6,
-          "total_wall_med_ms": 24185.55
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 24996.9,
+          "total_wall_med_ms": 24996.9
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -382,8 +382,8 @@ window.FETCHBENCH_LOCAL_DATA = {
       },
       "phase_totals_ms": {
         "build": 0.0,
-        "ik": 151477.7,
-        "plan": 1098404.0999999999
+        "ik": 0.0,
+        "plan": 1265290.2999999996
       },
       "audit": "log_in_process",
       "pack_verified": true,
@@ -424,39 +424,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/roboterax/Fast-RUA",
         "commit_sha": "2f4056a5d9bb1f208b6ac9e33d5209bb525ca67f",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-14",
+        "date": "2026-12-16",
         "verification_tier": "tier3_log_verified",
         "budget_tier": "custom",
         "timeout_s": 120,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD EPYC 7532 32-Core Processor",
+          "num_threads": 64,
+          "ram_gb": 503.6
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1267.0500000000002,
-          "plan_med_ms": 22495.2,
-          "total_wall_med_ms": 23203.85
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 23678.699999999997,
+          "total_wall_med_ms": 23678.699999999997
         },
-        "notes": "Fast-RUA-9B-SFT (Qwen3.5-9B) multi-turn Python RGB-D agent with native Cartesian DLS-IK robot.goto (zero GT leak)."
+        "notes": "Fast-RUA-9B-SFT (Qwen3.5-9B) multi-turn Python RGB-D agent with native Cartesian DLS-IK robot.goto (zero GT leak); v2.1.0 24-piece CoACD exact-mesh audit (52/52 60 Hz trajectories archived)."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 6,
-          "pct": 12.0,
+          "count": 7,
+          "pct": 14.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 5,
-          "pct": 10.416666666666666,
+          "count": 6,
+          "pct": 12.5,
           "denominator": 48
         }
       },
@@ -464,61 +464,61 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
+            "count": 7,
+            "pct": 13.461538461538462
+          },
+          "strict_cf_success": {
             "count": 6,
             "pct": 11.538461538461538
           },
-          "strict_cf_success": {
-            "count": 5,
-            "pct": 9.615384615384615
-          },
           "pure_approach_ok": {
-            "count": 38,
-            "pct": 73.07692307692308
+            "count": 36,
+            "pct": 69.23076923076923
           },
           "pure_retrieval_ok": {
             "count": 13,
             "pct": 25.0
           },
           "app_gt_mesh_col": {
-            "count": 26,
-            "pct": 50.0
+            "count": 24,
+            "pct": 46.15384615384615
           },
           "ret_gt_mesh_col": {
-            "count": 3,
-            "pct": 5.769230769230769
+            "count": 4,
+            "pct": 7.6923076923076925
           },
           "official_zxe": {
-            "count": 6,
-            "pct": 11.538461538461538
+            "count": 7,
+            "pct": 13.461538461538462
           },
           "grasp_contact_ok": {
             "count": 13,
             "pct": 25.0
           },
           "retract_contact_ok": {
-            "count": 9,
-            "pct": 17.307692307692307
+            "count": 7,
+            "pct": 13.461538461538462
           }
         },
         "failure_buckets": {
-          "success": 5,
-          "physical_grasp_slip": 4,
+          "success": 6,
+          "physical_grasp_slip": 2,
           "retrieval_plan_fail": 0,
-          "retrieval_collision": 3,
-          "approach_plan_fail": 14,
-          "approach_collision": 26,
+          "retrieval_collision": 4,
+          "approach_plan_fail": 16,
+          "approach_collision": 24,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 1,
-              "pct": 25.0
+              "count": 2,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 25.0
+              "count": 2,
+              "pct": 50.0
             }
           },
           "in_drawer": {
@@ -557,9 +557,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1267.0500000000002,
-          "plan_med_ms": 22495.2,
-          "total_wall_med_ms": 23203.85
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 23678.699999999997,
+          "total_wall_med_ms": 23678.699999999997
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -571,8 +571,8 @@ window.FETCHBENCH_LOCAL_DATA = {
       },
       "phase_totals_ms": {
         "build": 0.0,
-        "ik": 85722.30000000003,
-        "plan": 1148856.2000000002
+        "ik": 0.0,
+        "plan": 1228492.8999999994
       },
       "audit": "log_in_process",
       "pack_verified": true,
@@ -613,39 +613,39 @@ window.FETCHBENCH_LOCAL_DATA = {
         "repo_url": "https://github.com/roboterax/Fast-RUA",
         "commit_sha": "2f4056a5d9bb1f208b6ac9e33d5209bb525ca67f",
         "source_ref": "refs/heads/main",
-        "date": "2026-12-14",
+        "date": "2026-12-16",
         "verification_tier": "tier3_log_verified",
         "budget_tier": "custom",
         "timeout_s": 120,
         "hardware": {
           "gpu": "NVIDIA GeForce RTX 4090",
-          "cpu": "AMD EPYC 7352 24-Core Processor",
-          "num_threads": 48,
-          "ram_gb": 251.5
+          "cpu": "AMD EPYC 7532 32-Core Processor",
+          "num_threads": 64,
+          "ram_gb": 503.6
         },
         "fairness_declaration": {
           "online_ik_included": true,
           "zero_scene_cache": true,
           "partial_pc_no_gt_access": true,
-          "fixed_eval_client_version": "fetchbench-protocol==2.0.0"
+          "fixed_eval_client_version": "fetchbench-protocol==2.1.0"
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1789.55,
-          "plan_med_ms": 23639.199999999997,
-          "total_wall_med_ms": 25426.7
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 23772.45,
+          "total_wall_med_ms": 23772.45
         },
-        "notes": "Fast-RUA-9B-SFT (Qwen3.5-9B) multi-turn Python RGB-D agent with collision-aware observed-depth VAMP RRT-Connect tool."
+        "notes": "Fast-RUA-9B-SFT (Qwen3.5-9B) multi-turn Python RGB-D agent with observed-depth VAMP RRT-Connect tool (zero GT leak); v2.1.0 24-piece CoACD exact-mesh audit (52/52 60 Hz trajectories archived)."
       },
       "adjusted_scores": {
         "official_success": {
-          "count": 7,
-          "pct": 14.0,
+          "count": 8,
+          "pct": 16.0,
           "denominator": 50
         },
         "strict_cf_success": {
-          "count": 7,
-          "pct": 14.583333333333334,
+          "count": 8,
+          "pct": 16.666666666666668,
           "denominator": 48
         }
       },
@@ -653,61 +653,61 @@ window.FETCHBENCH_LOCAL_DATA = {
         "n": 52,
         "metrics": {
           "official_success": {
-            "count": 7,
-            "pct": 13.461538461538462
+            "count": 8,
+            "pct": 15.384615384615385
           },
           "strict_cf_success": {
-            "count": 7,
-            "pct": 13.461538461538462
+            "count": 8,
+            "pct": 15.384615384615385
           },
           "pure_approach_ok": {
-            "count": 37,
-            "pct": 71.15384615384616
+            "count": 36,
+            "pct": 69.23076923076923
           },
           "pure_retrieval_ok": {
-            "count": 14,
-            "pct": 26.923076923076923
+            "count": 15,
+            "pct": 28.846153846153847
           },
           "app_gt_mesh_col": {
-            "count": 24,
-            "pct": 46.15384615384615
+            "count": 22,
+            "pct": 42.30769230769231
           },
           "ret_gt_mesh_col": {
             "count": 2,
             "pct": 3.8461538461538463
           },
           "official_zxe": {
-            "count": 7,
-            "pct": 13.461538461538462
+            "count": 8,
+            "pct": 15.384615384615385
           },
           "grasp_contact_ok": {
-            "count": 14,
-            "pct": 26.923076923076923
+            "count": 15,
+            "pct": 28.846153846153847
           },
           "retract_contact_ok": {
-            "count": 10,
-            "pct": 19.23076923076923
+            "count": 8,
+            "pct": 15.384615384615385
           }
         },
         "failure_buckets": {
-          "success": 7,
+          "success": 8,
           "physical_grasp_slip": 5,
           "retrieval_plan_fail": 0,
           "retrieval_collision": 1,
-          "approach_plan_fail": 15,
-          "approach_collision": 24,
+          "approach_plan_fail": 16,
+          "approach_collision": 22,
           "start_invalid": 0
         },
         "categories": {
           "on_table": {
             "n": 4,
             "official": {
-              "count": 1,
-              "pct": 25.0
+              "count": 2,
+              "pct": 50.0
             },
             "strict_cf": {
-              "count": 1,
-              "pct": 25.0
+              "count": 2,
+              "pct": 50.0
             }
           },
           "in_drawer": {
@@ -746,9 +746,9 @@ window.FETCHBENCH_LOCAL_DATA = {
         },
         "timing_breakdown_ms": {
           "build_med_ms": 0.0,
-          "ik_med_ms": 1789.55,
-          "plan_med_ms": 23639.199999999997,
-          "total_wall_med_ms": 25426.7
+          "ik_med_ms": 0.0,
+          "plan_med_ms": 23772.45,
+          "total_wall_med_ms": 23772.45
         },
         "settle_diagnostics": {
           "n_checked": 52,
@@ -760,8 +760,8 @@ window.FETCHBENCH_LOCAL_DATA = {
       },
       "phase_totals_ms": {
         "build": 0.0,
-        "ik": 111263.5,
-        "plan": 1205399.7
+        "ik": 0.0,
+        "plan": 1238430.9999999998
       },
       "audit": "log_in_process",
       "pack_verified": true,
