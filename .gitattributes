@@ -1,2 +1,5 @@
 # Preserve the byte-pinned upstream robot asset on all platforms.
 protocols/robot/franka_r3_cvx.urdf -text whitespace=-blank-at-eof
+# Unified diff context lines include a literal prefix, even on empty lines.
+scripts/patches/vamp-fr3.patch -text whitespace=-blank-at-eol
+track_e/examples/*.npz binary

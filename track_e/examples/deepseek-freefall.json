@@ -1,0 +1,526 @@
+{
+  "source": "deepseek_freefall",
+  "model": "deepseek-flash",
+  "case": "RigidObjLargeShelf_0__t1",
+  "scene_name": "RigidObjLargeShelf_0",
+  "task_id": 1,
+  "profile": "E1",
+  "ticks": 286,
+  "elapsed_s": 33.0022,
+  "reason": "model_stop",
+  "grasped": false,
+  "holding": false,
+  "fetched": false,
+  "passed": false,
+  "format": "fetchbench-track-e-clicks-v1",
+  "viewport": [
+    1440,
+    840
+  ],
+  "sdk": "2.1.0",
+  "vamp_limits": null,
+  "effort": "disabled",
+  "wall_budget_s": null,
+  "trajectory_sha256": "313de85a014994b84a003f54cef40acbc2fa2705d5b6579d01acedbd8b333f26",
+  "turns": [
+    {
+      "clicks": [],
+      "commands": 0,
+      "ticks": 0
+    },
+    {
+      "clicks": [
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ]
+      ],
+      "commands": 0,
+      "ticks": 0
+    },
+    {
+      "clicks": [],
+      "commands": 0,
+      "ticks": 0
+    },
+    {
+      "clicks": [],
+      "commands": 0,
+      "ticks": 0
+    },
+    {
+      "clicks": [
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ],
+        [
+          1275,
+          149
+        ]
+      ],
+      "commands": 0,
+      "ticks": 0
+    },
+    {
+      "clicks": [
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ]
+      ],
+      "commands": 8,
+      "ticks": 208
+    },
+    {
+      "clicks": [
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ]
+      ],
+      "commands": 13,
+      "ticks": 286
+    },
+    {
+      "clicks": [
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ]
+      ],
+      "commands": 21,
+      "ticks": 286
+    },
+    {
+      "clicks": [
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ],
+        [
+          1152,
+          183
+        ]
+      ],
+      "commands": 29,
+      "ticks": 286
+    },
+    {
+      "clicks": [],
+      "commands": 29,
+      "ticks": 286
+    }
+  ],
+  "actions": [
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": false,
+      "ticks": 26
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": false,
+      "ticks": 52
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": false,
+      "ticks": 78
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": false,
+      "ticks": 104
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": false,
+      "ticks": 130
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": false,
+      "ticks": 156
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": false,
+      "ticks": 182
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": false,
+      "ticks": 208
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": false,
+      "ticks": 234
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": false,
+      "ticks": 260
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": false,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 40
+      },
+      "rejected": true,
+      "ticks": 286
+    }
+  ]
+}

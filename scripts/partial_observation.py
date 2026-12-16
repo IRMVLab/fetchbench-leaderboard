@@ -12,6 +12,7 @@ POLICY_V2 = "partial-camera-fk-v2"
 CLOSED_LOOP_POLICIES = {
     "closed_loop_vla": "closed-loop-rgb-v2",
     "agentic_rua": "closed-loop-rgbd-v2",
+    "computer_use": "gui-screenshot-v1",
 }
 
 
@@ -61,7 +62,10 @@ def verify_partial_log(log, tasks, track="motion_planning"):
     if len(tasks) != 52 or len(keys) != 52:
         raise ValueError("partial observation evidence must cover all 52 tasks")
 
-    # Protocol v2.0 closed-loop sensor egress logs (Tracks C2 VLA & D RUA)
+    if track == "computer_use" and log.get("policy") != CLOSED_LOOP_POLICIES[track]:
+        raise ValueError("Track E requires the screenshot policy")
+
+    # Closed-loop sensor egress logs (Tracks C2, D and E).
     if set(log) == {"policy", "tasks"} and log.get("policy") in CLOSED_LOOP_POLICIES.values():
         expected_policy = CLOSED_LOOP_POLICIES.get(track)
         if not expected_policy or log["policy"] != expected_policy:
@@ -69,8 +73,16 @@ def verify_partial_log(log, tasks, track="motion_planning"):
         task_logs = log["tasks"]
         if not isinstance(task_logs, dict) or set(task_logs) != keys:
             raise ValueError("partial observation evidence must cover all 52 tasks")
-        for tk in keys:
+        for task in tasks:
+            tk = "%s__t%d" % (task["scene_name"], task["task_id"])
             rec = task_logs[tk]
+            if track == "computer_use":
+                if (not isinstance(rec, dict) or rec.get("cameras") != ["screen"]
+                        or set(rec) != {"policy", "cameras", "queries", "sha256"}):
+                    raise ValueError("Track E exposes only the rendered screen")
+                evidence = task.get("screen_eval", {})
+                if rec["sha256"] != evidence.get("trace_sha256") or rec["queries"] != evidence.get("turns"):
+                    raise ValueError("Track E trace and decision count must match the task")
             if (not isinstance(rec, dict) or rec.get("policy") != expected_policy
                     or not re.fullmatch("[a-f0-9]{64}", str(rec.get("sha256", "")))
                     or type(rec.get("queries")) != int or rec["queries"] < 0

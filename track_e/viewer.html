@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Track E replay · FetchBench++</title>
+<style>
+:root{font:15px/1.45 system-ui,sans-serif;background:#f4f6f4;color:#17372f;--ink:#153b33;--accent:#086c58}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(100% - 32px,1460px)}
+header,section,footer,.controls,.brand,.stats{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header,section,footer{justify-content:space-between}
+header{padding:14px 0;border-bottom:1px solid #cfd9d4}
+.brand{font-weight:750;letter-spacing:-.5px;font-size:18px}
+.logo{padding:7px 9px;background:var(--ink);color:#d9f58e;border-radius:8px;font-size:14px}
+small,footer,p{color:#47635c;font-size:13px}
+main{margin:14px auto;max-width:min(100%,max(720px,calc((100vh - 310px) * 1.7143)))}
+h1{margin:0;font-size:clamp(18px,2vw,24px);letter-spacing:-.7px;overflow-wrap:anywhere}
+p{margin:4px 0 0}
+figure{margin:12px 0;position:relative;aspect-ratio:12/7;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #cbd6d3}
+img{display:block;width:100%;height:auto}
+#pins{position:absolute;inset:0;pointer-events:none}
+#pins span{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;padding:2px 6px;
+ min-width:25px;min-height:25px;border-radius:18px;background:#a3320a;color:white;font:bold 13px system-ui;
+ border:2px solid white;box-shadow:0 1px 6px #1236}
+.stats{gap:18px;font-variant-numeric:tabular-nums;font-size:13px}
+b{font-weight:680}
+button,select{cursor:pointer;background:white;color:var(--ink);font:600 14px system-ui;border-radius:8px;
+ border:1px solid #b8c8c2;min-height:38px;padding:0 14px}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+#play{background:var(--ink);color:white;min-width:92px}
+input{accent-color:var(--accent);cursor:pointer}
+#seek{width:100%;display:block;margin:0 0 10px;height:20px}
+label{display:flex;align-items:center;gap:5px}
+footer{margin-top:12px;padding:12px 0;border-top:1px solid #cfd9d4}
+#position{min-width:94px;font-variant-numeric:tabular-nums}
+@media(max-width:670px){body{width:calc(100% - 20px)}.controls{gap:7px}button,select{padding:0 9px}#pins span{font-size:10px;min-width:16px;min-height:16px;padding:1px 3px}.stats{gap:10px}}
+</style></head>
+<body>
+<header><div class="brand"><span class="logo">FB</span> FetchBench++ <small>Track E / Offline replay</small></div><small id="provider"></small></header>
+<main>
+<section><div><h1 id="heading">Open an exported replay</h1><p id="task"></p></div><div class="stats"><span id="ticks"></span><span id="commands"></span><b id="outcome"></b></div></section>
+<figure><img id="screen" alt="Recorded simulation window with external and wrist cameras"><div id="pins" aria-hidden="true"></div></figure>
+<input type="range" min="0" value="0" id="seek" aria-label="Recorded turn">
+<section><div class="controls">
+<button id="back" aria-label="Previous screenshot">←</button><button id="play">Play</button><button id="next" aria-label="Next screenshot">→</button>
+<b id="position" aria-live="polite"></b>
+<select id="pace" aria-label="Playback interval"><option value="2000">2 s / turn</option><option value="1000" selected>1 s / turn</option><option value="400">0.4 s / turn</option></select>
+</div><label><input id="pointer" type="checkbox" checked>Show next clicks</label></section>
+<footer><span id="caption"></span><span id="time"></span></footer>
+</main>
+<script>
+const data = /*REPLAY_DATA*/null
+const el = id => document.getElementById(id)
+if(data){
+ const {trace:t, images} = data
+ const n = t.turns.length
+ let i = 0, timer = null
+ const providers = {codex:"GPT · Codex",freefall:"GPT · Freefall",deepseek:"DeepSeek · JSON",deepseek_cua:"DeepSeek · DSH",deepseek_freefall:"DeepSeek · Freefall"}
+ el("heading").textContent = (providers[t.source] || t.source)+"   /   "+t.profile+(t.profile==="E1"?" Basic":" VAMP")
+ el("provider").textContent = t.model+"  ·  "+t.effort
+ el("task").textContent = t.scene_name+"   /   Task "+t.task_id+"   ·   Retrieve the red object and keep it grasped."
+ el("time").textContent = (t.reason==="click_replay"?"Re-simulated duration ":"Recorded duration ")+t.elapsed_s.toFixed(1)+" s   ·   Playback by turn"
+ el("seek").max = n
+ function stop(){
+   clearInterval(timer); timer = null
+   el("play").textContent = i===n ? "Replay" : "Play"
+ }
+ function show(index){
+   i = Math.max(0,Math.min(n,index))
+   const current = t.turns[i-1]
+   el("screen").src = images[i]
+   el("seek").value = i
+   el("ticks").textContent = (current?.ticks || 0)+" / 1050 steps"
+   el("commands").textContent = (current?.commands || 0)+" robot commands"
+   el("position").textContent = "Turn "+i+" / "+n
+   el("back").disabled = i===0
+   el("next").disabled = i===n
+   el("outcome").textContent = i===n ? (t.passed ? "Console pass" : "No pass") : ""
+   el("pins").replaceChildren()
+   const points = new Map()
+   const batch = t.turns[i]?.clicks || []
+   batch.forEach(([x,y],k)=>{
+      const key = x+","+y
+      if(!points.has(key)) points.set(key,{x,y,order:[]})
+      points.get(key).order.push(k+1)
+   })
+   for(const {x,y,order} of points.values()){
+     const pin = document.createElement("span")
+     pin.textContent = order.length>2 && order.at(-1)-order[0]===order.length-1
+         ? order[0]+"–"+order.at(-1) : order.join(",")
+     pin.style.left = 100*x/1440+"%"
+     pin.style.top = 100*y/840+"%"
+     el("pins").appendChild(pin)
+   }
+   el("caption").textContent = i===n ? "End of recording · "+t.reason : batch.length
+      ? "Next turn · "+batch.length+" click"+(batch.length===1?"":"s")+" in numbered order" : "Next turn · No clicks"
+   if(i===n || timer===null) stop()
+ }
+ function play(){
+   if(timer!==null){ stop(); return }
+   if(i===n) show(0)
+   el("play").textContent = "Pause"
+   timer = setInterval(()=>show(i+1),Number(el("pace").value))
+ }
+ el("play").onclick=play
+ el("pace").onchange=()=>{if(timer!==null){stop();play()}}
+ el("pointer").onchange=()=>{el("pins").hidden=!el("pointer").checked}
+ el("seek").oninput=()=>{stop();show(Number(el("seek").value))}
+ el("back").onclick=()=>{stop();show(i-1)}
+ el("next").onclick=()=>{stop();show(i+1)}
+ document.addEventListener("keydown",event=>{
+   if(["INPUT","SELECT"].includes(event.target.tagName))return
+   if(event.key==="ArrowLeft")el("back").click()
+   if(event.key==="ArrowRight")el("next").click()
+   if(event.key===" " && event.target.tagName!=="BUTTON"){event.preventDefault();play()}
+ })
+ show(0)
+}
+</script>
+</body></html>

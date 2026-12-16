@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FetchBench++ · 仿真控制台</title>
+<link rel="icon" href="data:,">
+<style>
+:root{font:14px system-ui,sans-serif;color:#152a38;background:#f3f5f7;--line:#d8e1e6;--teal:#006e64}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:1380px;margin:auto;padding:14px 20px}
+header,.row,figcaption,footer,.meter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,figcaption,footer,.meter{justify-content:space-between}
+header{margin-bottom:14px}
+h1{font-size:18px;margin:0;letter-spacing:-.6px}
+small{color:#516979;font-size:13px}
+.badge{font-size:12px;color:var(--teal);background:#dcf0ea;border-radius:5px;padding:4px 8px;font-weight:600}
+button,select{color:inherit;background:white;border:1px solid #bdcbd3;border-radius:7px;padding:0 11px;font:inherit;min-height:35px;cursor:pointer;font-weight:550}
+button:enabled:hover,select:hover{background:#e1f2ef;border-color:var(--teal);color:var(--teal)}
+:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.dark{background:#20384a;color:white;border-color:#20384a}
+:focus-visible{outline:3px solid #039f94;outline-offset:2px}
+section,figure,aside{background:white;border:1px solid var(--line);border-radius:12px;margin:0;overflow:hidden}
+section,aside{padding:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 305px;align-items:start;gap:14px}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figcaption{padding:10px 13px;font-weight:600}
+.view{position:relative;background:#27333b;aspect-ratio:1}
+img{display:block;width:100%;user-select:none}
+.pick{cursor:crosshair}
+#pin{position:absolute;pointer-events:none;width:19px;height:19px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 2px #00766b,0 0 0 1px #00766b inset;transform:translate(-50%,-50%)}
+#pin::after{content:'';position:absolute;left:6px;top:6px;width:3px;height:3px;background:white}
+.meter{margin-top:12px;gap:12px}
+code{font:600 14px ui-monospace,monospace;color:#193a4b}
+h2{font-size:14px;margin:0}
+.group{display:grid;gap:9px}
+.group+.group{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+.grid button{padding:0 3px}
+.fill>*{flex:1}
+.end{margin-left:auto}
+#point{color:var(--teal);font-size:13px}
+#status{margin:12px 0 0;border-left:3px solid var(--teal);padding:5px 10px;line-height:1.6}
+#status.error{border-color:#ab4221;color:#a33814}
+footer{margin-top:14px}
+[hidden]{display:none!important}
+.assessment main{max-width:1399px}
+.assessment header .row:last-child{display:none}
+.assessment aside{padding:12px}
+.assessment .group+.group{margin-top:10px;padding-top:10px}
+.assessment .group{gap:7px}
+.assessment button{min-height:36px}
+.assessment .choice{display:flex;gap:4px}
+.assessment .choice button{flex:1;padding:0 4px}
+.assessment .choice [aria-pressed=true]{background:#20384a;color:white}
+.assessment .selection{font-weight:bold;color:var(--teal)}
+@media(max-width:950px){
+ main{padding:12px}.layout{grid-template-columns:1fr}
+ aside{display:flex;gap:15px;align-items:flex-start;flex-wrap:wrap}
+ .group{flex:1;min-width:220px}.group+.group{border:0;margin:0;padding:0}
+}
+@media(max-width:550px){
+ .views{grid-template-columns:1fr}.group{min-width:100%}figcaption{padding:6px 10px}
+}
+/* The measured 1440 x 840 assessment layout is fixed. These rules are manual only. */
+.manual{background:#f1f5f3;color:#18332d;--teal:#006a56;--line:#d3dfdb}
+.manual main{max-width:1416px;padding:18px clamp(12px,2vw,28px)}
+.manual header{gap:14px;margin-bottom:18px}
+.manual h1{font-size:21px}
+.manual .badge{color:#175c4b;background:#d7eae0}
+.manual small{color:#506760}
+.manual select{max-width:100%;min-width:0;border-color:#c1d0ca}
+.manual button{min-height:37px;border-color:#c1d0ca}
+.manual button.primary,.manual #start{background:#13584b;color:white;border-color:#13584b}
+.manual button.dark{background:#233f38;color:white;border-color:#233f38}
+.manual button.primary:enabled:hover,.manual button.dark:enabled:hover,.manual #start:enabled:hover{background:#007861}
+.manual .layout{gap:18px;grid-template-columns:minmax(0,1fr) 316px}
+.manual figure,.manual aside,.manual .meter{box-shadow:0 2px 4px #133d3010}
+.manual .meter{display:grid;grid-template-columns:1.6fr 1.4fr .8fr 1fr;gap:12px;padding:12px 16px}
+.manual .meter>*{display:grid;gap:4px;min-width:0}
+.manual code{font-size:15px;color:#173f36}
+.manual #status{margin-top:14px}
+.manual footer{border-top:1px solid var(--line);padding-top:12px}
+.manual #finish{margin-left:auto}
+.manual #pin{background:#1232}
+@media(max-width:1120px){
+ .manual .meter{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:950px){
+ .manual .layout{grid-template-columns:1fr}
+ .manual aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .manual .group{min-width:0}
+ .manual header .row:last-child{flex:1;justify-content:flex-end}
+}
+@media(max-width:720px){
+ .manual header{display:grid;grid-template-columns:100%}
+ .manual header .row:last-child{display:grid;grid-template-columns:1fr 1fr}
+ .manual #start{grid-column:span 2}
+ .manual aside{grid-template-columns:1fr}
+ .manual .group+.group{border-top:1px solid var(--line);padding-top:12px}
+ .manual .views{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .manual figcaption small{display:none}
+ .manual .meter{padding:10px}
+ .manual .meter code,.manual #current{font-size:12px;overflow-wrap:anywhere}
+ .manual .group select{padding:0 6px}
+}
+</style>
+<main>
+ <header>
+  <div class="row"><h1>FetchBench++</h1><span class="badge">本机仿真</span></div>
+  <div class="row">
+   <select id="scene" aria-label="新一轮场景">
+    <option value="desk">桌面</option><option value="drawer">抽屉</option>
+    <option value="basket">圆桌篮筐</option><option value="shelf">置物架</option>
+   </select>
+   <select id="mode" aria-label="新一轮控制方式"></select>
+   <button id="start">开始新一轮</button>
+  </div>
+ </header>
+ <div class="layout">
+  <div>
+   <div class="views">
+    <figure><figcaption>第三方视角 <small>全局定位</small></figcaption>
+     <div class="view"><img id="external" alt="第三方相机" draggable="false"></div>
+    </figure>
+    <figure><figcaption>腕部视角 <small>观察指尖</small></figcaption>
+     <div class="view"><img id="wrist" alt="腕部相机" draggable="false"></div>
+    </figure>
+   </div>
+   <section class="meter">
+    <div><small>当前 </small><b id="current"></b></div>
+    <div><small>指尖 XYZ (mm) </small><code id="xyz"></code></div>
+    <div><small>开度 </small><code id="width"></code></div>
+    <div><small>仿真步 </small><code id="ticks"></code></div>
+   </section>
+   <div id="status" role="status">正在读取相机画面…</div>
+  </div>
+  <aside>
+   <div class="group" id="tools" hidden>
+    <div class="row"><h2>选点规划</h2><span class="end" id="point"></span></div>
+    <div class="row fill">
+     <select id="direction" aria-label="接近方向"><option value="top">从上方</option><option value="front">从正面</option></select>
+     <select id="angle" aria-label="预抓角度"></select>
+    </div>
+    <button class="primary" id="approach">到预抓位 · 距表面 60 mm</button>
+    <div class="row fill"><button id="align">横向对齐</button><button id="home">规划回位</button></div>
+   </div>
+   <div class="group">
+    <div class="row"><h2>平移</h2><small>基座坐标 / 工具轴</small>
+     <select id="distance" class="end" aria-label="平移步长"></select>
+    </div>
+    <div class="grid four" id="move"></div>
+   </div>
+   <div class="group">
+    <div class="row"><h2>旋转</h2><small>绕指尖局部轴</small>
+     <select class="end" id="degrees" aria-label="单次旋转"><option value="5">5°</option><option value="15" selected>15°</option></select>
+    </div>
+    <div class="grid" id="turn"></div>
+   </div>
+   <div class="group">
+    <div class="row"><h2>夹爪</h2><small class="end" id="count"></small></div>
+    <div class="row fill"><button id="open">张开</button><button class="dark" id="close">闭合</button></div>
+   </div>
+  </aside>
+ </div>
+ <footer><small>抓起红色物体并带回基座附近，避开障碍。平移、旋转和横向对齐不自动避障。</small>
+  <button id="finish">结束并保存</button>
+ </footer>
+ <div id="pin" hidden></div>
+</main>
+<script>
+const byId = id => document.getElementById(id)
+const modes = {raw:'裸动作',vamp:'VAMP',curobo_v2_fast:'cuRobo v2 fast'}
+const views = {external:'第三方',wrist:'腕部'}
+let state, point, busy = true
+const assessment = location.pathname === '/assessment'
+document.body.classList.add(assessment ? 'assessment' : 'manual')
+
+async function loadCases() {
+  lock(true)
+  const names = {CellShelfDesk:'格架桌',DeskWall:'靠墙桌',Desk:'桌面',DoubleDoorCabinet:'双门柜',
+    DrawerShelf:'抽屉架',Drawer:'抽屉',EketShelf:'方格架',LargeShelfDesk:'大置物架桌',
+    LargeShelf:'大置物架',LayerShelf:'分层架',RoundTable:'圆桌篮筐',SingleDoorCabinetDesk:'单门柜桌',
+    TriangleShelfDesk:'三角架桌'}
+  const response = await fetch('/cases')
+  if (!response.ok) throw Error('Missing scene list')
+  const groups = new Map()
+  for (const {scene, task, case:id} of await response.json()) {
+    const key = scene.replace(/^RigidObj|_0$/g,'')
+    if (!groups.has(key)) {
+      const g = document.createElement('optgroup')
+      g.label = names[key] || key
+      groups.set(key,g)
+    }
+    const group = groups.get(key)
+    const opt = new Option(group.label+' · '+task, id)
+    opt.title = scene+' / '+task
+    group.append(opt)
+  }
+  byId('scene').replaceChildren(...groups.values())
+}
+
+function addChoices(id, target) {
+  const field = byId(id)
+  field.hidden = true
+  const choices = document.createElement('div')
+  choices.className = 'choice'
+  const refresh = () => Array.from(choices.children).forEach((button,index) =>
+    button.setAttribute('aria-pressed', String(index === field.selectedIndex)))
+  for (const option of field.options) {
+    const button = document.createElement('button')
+    button.textContent = option.textContent.replace(' mm','')
+    button.onclick = () => {field.value = option.value; refresh()}
+    choices.append(button)
+  }
+  refresh()
+  byId(target).before(choices)
+}
+function prepareAssessment() {
+  addChoices('distance','move')
+  addChoices('degrees','turn')
+  addChoices('direction','approach')
+  const angle = byId('angle')
+  angle.hidden = true
+  const adjust = document.createElement('div')
+  adjust.className = 'row fill'
+  const label = document.createElement('span')
+  label.className = 'selection'
+  label.textContent = '预抓 0°'
+  for (const sign of [-1,1]) {
+    const button = document.createElement('button')
+    button.textContent = sign < 0 ? '−15°' : '+15°'
+    button.onclick = () => {
+      angle.value = Math.max(-90,Math.min(90,Number(angle.value)+15*sign))
+      label.textContent = '预抓 '+angle.value+'°'
+    }
+    adjust.append(button)
+    if (sign < 0) adjust.append(label)
+  }
+  byId('approach').before(adjust)
+}
+
+function lock(locked) {
+  busy = locked
+  document.body.dataset.ready = String(!locked)
+  document.querySelectorAll('button,select').forEach(control => {
+    control.disabled = locked || (!control.closest('header') && state.finished)
+  })
+  for (const op of ['approach','align']) byId(op).disabled = locked || !point || state.finished
+  for (const view in views) byId(view).classList.toggle('pick', !locked && state.actions.includes('approach'))
+}
+function message(text, error=false) {
+  byId('status').textContent = text
+  byId('status').classList.toggle('error',error)
+}
+function show(next) {
+  const reset = !state || state.frame.split(':')[0] !== next.frame.split(':')[0]
+  state = next
+  if (reset) {
+    byId('mode').replaceChildren(...state.modes.map(mode => new Option(modes[mode],mode)))
+    byId('mode').value = state.mode
+    byId('scene').value = state.case
+    byId('distance').replaceChildren(...state.steps.map(step => new Option(step+' mm',step)))
+    byId('distance').value = 40
+    byId('angle').value = 0
+    byId('direction').value = 'top'
+    byId('degrees').value = 15
+    if (assessment) prepareAssessment()
+  }
+  point = null
+  byId('pin').hidden = true
+  byId('tools').hidden = state.mode === 'raw'
+  byId('point').textContent = '点击任一画面选点'
+  byId('current').textContent = assessment ? modes[state.mode] :
+    (byId('scene').querySelector('[value="'+state.case+'"]')?.textContent || state.case)+' · '+modes[state.mode]
+  byId('xyz').textContent = state.xyz.join('  /  ')
+  byId('width').textContent = state.width+' mm'
+  byId('ticks').textContent = state.ticks+' / '+state.limit
+  byId('count').textContent = '已发出 '+state.sequence+' 条指令'
+  for (const view in views) byId(view).src = state.images[view]
+  if (state.error) message(state.error,true)
+  else if (state.finished) message('本轮已保存，可选择场景和控制方式开始新一轮。')
+  else if (state.mode === 'raw') message('裸动作模式。X 正向远离基座，Z 正向向上，前进沿夹爪朝向。')
+  else message('先在第三方画面点目标，到预抓位后再用腕部画面对齐。前进沿夹爪朝向。')
+}
+async function send(action) {
+  if (action && busy) return
+  lock(true)
+  message(action?.op === 'start' && action.mode === 'curobo_v2_fast'
+    ? '正在准备 cuRobo 和 GPU，首次启动可能需要几分钟…' : '正在更新仿真画面…')
+  try {
+    const response = action ? await fetch('/action',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({frame:state.frame,action})
+    }) : await fetch('/state')
+    if (!response.ok) {
+      const issue = await response.json().catch(() => ({}))
+      show(await (await fetch('/state')).json())
+      message(issue.error || '请求失败，请核对本轮状态。',true)
+    } else show(await response.json())
+    await Promise.all(Object.keys(views).map(view => byId(view).decode()))
+    lock(false)
+  } catch {
+    message('无法确认当前画面，请刷新后核对动作。', true)
+  }
+}
+for (const view in views) {
+  const image = byId(view)
+  image.onclick = event => {
+    if (busy || !state.actions.includes('approach')) return
+    const rect = image.getBoundingClientRect()
+    const left = (event.clientX - rect.left) / rect.width
+    const top = (event.clientY - rect.top) / rect.height
+    point = {view,column:Math.floor(left*image.naturalWidth),row:Math.floor(top*image.naturalHeight)}
+    const pin = byId('pin')
+    pin.style.left = left*100+'%'
+    pin.style.top = top*100+'%'
+    image.parentNode.append(pin)
+    pin.hidden = false
+    byId('point').textContent = views[view]+' ('+point.column+', '+point.row+')'
+    lock(false)
+  }
+}
+for (let angle=-90;angle<=90;angle+=15) byId('angle').add(new Option('旋转 '+angle+'°',angle))
+for (const sign of [1,-1]) {
+  for (const axis of ['x','y','z','tool']) {
+    const label = axis.toUpperCase()+(sign>0?' +':' −')
+    const move = document.createElement('button')
+    move.textContent = axis === 'tool' ? (sign>0?'前进':'后退') : label
+    move.onclick = () => send({op:'step',axis,mm:sign*Number(byId('distance').value)})
+    byId('move').append(move)
+    if (axis === 'tool') continue
+    const rotate = document.createElement('button')
+    rotate.textContent = '绕 '+label
+    rotate.onclick = () => send({op:'rotate',axis,degrees:sign*Number(byId('degrees').value)})
+    byId('turn').append(rotate)
+  }
+}
+for (const op of ['open','close','finish','home']) byId(op).onclick = () => send({op})
+byId('approach').onclick = () => send({op:'approach',...point,direction:byId('direction').value,angle:Number(byId('angle').value)})
+byId('align').onclick = () => send({op:'align',...point})
+byId('start').onclick = () => send({op:'start',case:byId('scene').value,mode:byId('mode').value})
+if (assessment) send()
+else loadCases().then(()=>send()).catch(()=>message('任务列表读取失败，请刷新重试。',true))
+</script>
+</html>

@@ -6,12 +6,12 @@
 [![Live Leaderboard](https://img.shields.io/badge/Live_Leaderboard-IRMVLab_Pages-2F5E57.svg)](https://irmvlab.github.io/fetchbench-leaderboard/)
 [![Protocol v2.1.0](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.1.0-246744.svg)](https://github.com/IRMVLab/fetchbench-protocol)
 
-A GitHub Pages leaderboard and evidence checker spanning **five manipulation paradigms** on the fixed **52-task** FetchBench evaluation suite — **Joint Grasp-Motion (Main Track C1)**, **Motion Planning (Track A)**, **Grasp Planning (Track B)**, **Closed-Loop VLA (Track C2)**, and **Agentic Robots / RUA (Track D)** — powered by **[fetchbench-protocol v2.1.0](https://github.com/IRMVLab/fetchbench-protocol)** and grounded in [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html).
+A GitHub Pages leaderboard and evidence checker spanning **six manipulation paradigms** on the fixed **52-task** FetchBench evaluation suite — **Joint Grasp-Motion (Main Track C1)**, **Motion Planning (Track A)**, **Grasp Planning (Track B)**, **Closed-Loop VLA (Track C2)**, **Agentic Robots / RUA (Track D)**, and **[Computer-Use Agents (Track E)](protocols/track_e.md)** — powered by **[fetchbench-protocol v2.1.0](https://github.com/IRMVLab/fetchbench-protocol)** and grounded in [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html).
 
 <p align="center">
   <img src="site/assets/showcase/showcase_4cat_strictcf.gif" alt="FetchBench++ StrictCF Zero-Collision Rollouts across On Table, In Drawer, On Shelf, and In Basket" width="88%">
   <br>
-  <em>Unified single-host RTX 4090 five-paradigm evaluation (64 validated 52-task runs, 0/52 settling drops): zero-collision <code>StrictCF</code> MuJoCo 35 N rollouts across all four geometry categories.</em>
+  <em>These 64 validated runs cover the five tracks preceding Track E. The clips show collision-free StrictCF rollouts across all four geometry categories.</em>
 </p>
 
 ### Why FetchBench++?
@@ -20,7 +20,7 @@ Original FetchBench relied on deprecated Python 3.8 Isaac Gym (serial runs takin
 
 - **~99 s full 52-task evaluation**: 8-worker MuJoCo in `fetchbench-protocol v2.1.0` (with planner-pool concurrency) runs all 52 tasks in **`~99 s`** on a single RTX 4090, with **`< 1 s`** C++17 exact-mesh collision auditing against bundled SHA-256-locked **24-piece FR3 CoACD concave convex decompositions (`collision_coacd/*.obj`)**.
 - **Zero settling drops & 52/52 primary denominator**: aligned 35 N MuJoCo gripper dynamics yield **0/52 settling drops** across all 64 runs (3,328 task rollouts, max target Δz ≤ `1.86 mm`).
-- **Zero-collision `StrictCF` + five-paradigm track separation**: Track A fixes GT GA grasps (classical OMPL, SIMD VAMP, GPU cuRoboV2, neural Neural MP & MπNets); Track B locks open-source C++ OMPL `RRT-Connect` (`ompl_rrtconnect`, cap 200 grasps) to compare 8 public 6-DoF grasp generators spanning both Acronym/synthetic 3D (`EdgeGraspNet`, `VN-EdgeGraspNet`, `M2T2`, `Contact-GraspNet`, `GraspGen`) and GraspNet-1Billion tabletop SOTA (`RNGNet`, `EconomicGrasp`, `FineGrasp`); Track C1 evaluates modular joint pipelines; Track C2 evaluates zero-shot closed-loop RGB VLAs (`π0.5-DROID`, `π0-FAST-DROID`, and native Panda-Hand `π0.5-LIBERO`); Track D evaluates multi-turn RGB-D code-executing Robot-Use Agents (`Fast-RUA-4B/9B`, native IK vs. VAMP).
+- **Zero-collision `StrictCF` + six-track evaluation**: Track A fixes GT GA grasps (classical OMPL, SIMD VAMP, GPU cuRoboV2, neural Neural MP & MπNets); Track B locks open-source C++ OMPL `RRT-Connect` (`ompl_rrtconnect`, cap 200 grasps) to compare 8 public 6-DoF grasp generators spanning both Acronym/synthetic 3D (`EdgeGraspNet`, `VN-EdgeGraspNet`, `M2T2`, `Contact-GraspNet`, `GraspGen`) and GraspNet-1Billion tabletop SOTA (`RNGNet`, `EconomicGrasp`, `FineGrasp`); Track C1 evaluates modular joint pipelines; Track C2 evaluates zero-shot closed-loop RGB VLAs (`π0.5-DROID`, `π0-FAST-DROID`, and native Panda-Hand `π0.5-LIBERO`); Track D evaluates multi-turn RGB-D code-executing Robot-Use Agents (`Fast-RUA-4B/9B`, native IK vs. VAMP).
 
 ## Preview and build
 
@@ -42,6 +42,21 @@ To also install the companion protocol SDK (`fetchbench-protocol v2.1.0`):
 ```sh
 python -m pip install '.[protocol]'
 ```
+
+## Track E · Replay a trajectory or test your own GPT or DeepSeek
+
+**[Setup and model login](track_e/README.md)** · [Four click traces](track_e/examples/) · [Manual controls and JSON API](scripts/robot_console.md) · [Scoring](protocols/track_e.md)
+
+<img src="track_e/console.png" width="840" alt="Local FetchBench++ simulation with external and wrist cameras and the VAMP controls">
+
+Use the same 52 tasks with **E1** Cartesian controls or **E2** point selection and VAMP assistance. The model sees the console and clicks within the simulated window. After [installing the simulator and assets](track_e/README.md), try a recorded trajectory without credentials.
+
+```sh
+python3 track_e/run.py preflight --profile both
+python3 track_e/replay.py simulate track_e/examples/gpt.json
+```
+
+For a new single-task test, run `python3 track_e/run.py gpt` or `python3 track_e/run.py deepseek` after configuring your own account. These commands use model quota. The [guide](track_e/README.md) also covers Freefall, exporting an offline HTML replay and comparing recorded positions. Local trials stay outside public rankings.
 
 ## Submit a result
 

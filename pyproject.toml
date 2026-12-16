@@ -21,6 +21,9 @@ test = ["pytest>=8,<10"]
 exact = ["trimesh>=4.12.2,<5", "python-fcl>=0.7,<0.8", "scipy>=1.11,<2"]
 plot = ["matplotlib>=3.8,<4"]
 protocol = ["fetchbench-protocol @ git+https://github.com/IRMVLab/fetchbench-protocol.git@v2.1.0"]
+console = ["Flask>=3.1,<4", "pillow>=10,<13", "mujoco>=3.1,<5", "trimesh>=4,<6", "scipy>=1.11,<2", "h5py>=3.10,<4"]
+vamp = ["vamp-planner==0.6.4"]
+track-e = ["playwright>=1.49,<2"]
 
 [project.urls]
 Homepage = "https://irmvlab.github.io/fetchbench-leaderboard/"

@@ -75,6 +75,20 @@
         "type": "number",
         "minimum": 0
       },
+      "screen_eval": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mode", "end", "turns", "clicks", "commands", "ticks", "trace_sha256"],
+        "properties": {
+          "mode": {"enum": ["gui-basic", "gui-vamp"]},
+          "end": {"enum": ["timeout", "finish", "turn_limit", "tick_limit", "model_stop"]},
+          "turns": {"type": "integer", "minimum": 0, "maximum": 32},
+          "clicks": {"type": "integer", "minimum": 0, "maximum": 256},
+          "commands": {"type": "integer", "minimum": 0, "maximum": 256},
+          "ticks": {"type": "integer", "minimum": 0, "maximum": 1050},
+          "trace_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        }
+      },
       "eval_flags": {
         "type": "object",
         "properties": {

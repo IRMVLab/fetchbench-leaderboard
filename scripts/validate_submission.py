@@ -18,7 +18,8 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = Path(__file__).resolve().parents[1]
 FILE_LIMIT = 5_000_000
 EPS = 1e-6
-TRACKS = ("motion_planning", "grasp_planning", "joint_grasp_motion", "closed_loop_vla", "agentic_rua")
+TRACKS = ("motion_planning", "grasp_planning", "joint_grasp_motion", "closed_loop_vla", "agentic_rua", "computer_use")
+GUI_MODES = ("gui-basic", "gui-vamp")
 TIER1 = "tier1_docker_reproduced"
 TIER2 = "tier2_traj_audited"
 TIER3 = "tier3_log_verified"
@@ -36,11 +37,11 @@ RELEASE_PATH = re.compile(r"/[\w.-]+/[\w.-]+/releases/download/[^/]+/[^/]+", re.
 
 
 def is_partial_mode(mode):
-    return mode in ("partial-pc", "closed-loop-rgb", "closed-loop-rgbd") or mode.endswith("Partial-PC")
+    return mode in ("partial-pc", "closed-loop-rgb", "closed-loop-rgbd", *GUI_MODES) or mode.endswith("Partial-PC")
 
 
 def canonical_observation(mode):
-    if mode in ("exact-mesh", "full-pc", "partial-pc", "closed-loop-rgb", "closed-loop-rgbd"):
+    if mode in ("exact-mesh", "full-pc", "partial-pc", "closed-loop-rgb", "closed-loop-rgbd", *GUI_MODES):
         return mode
     if mode.endswith("-Mesh"):
         return "exact-mesh"
@@ -258,6 +259,12 @@ def check_meta_rules(meta, profile):
     if meta["track"] == "agentic_rua":
         require(meta["mode"] == "closed-loop-rgbd",
                 "Track D (agentic_rua) requires mode closed-loop-rgbd")
+    if meta["track"] == "computer_use":
+        require(is_v2 and meta["mode"] in GUI_MODES, "Track E requires v2 gui-basic or gui-vamp")
+        require(meta["budget_tier"] == "custom" and meta["timeout_s"] == 300,
+                "Track E requires the custom 300 s budget")
+    else:
+        require(meta["mode"] not in GUI_MODES, "GUI modes are reserved for Track E")
     if "sim_backend" in meta and profile.get("sim_backends"):
         require(meta["sim_backend"] in profile["sim_backends"],
                 f"unsupported sim_backend {meta['sim_backend']!r}")
@@ -371,6 +378,17 @@ def check_tasks(tasks, meta):
         seen.add(key)
         strict = task["strict_cf_success"]
         official = task["official_success"]
+        evidence = task.get("screen_eval")
+        if meta.get("track") == "computer_use":
+            require(evidence and evidence["mode"] == meta["mode"], f"{label}: missing or mismatched GUI evidence")
+            require(evidence["commands"] <= evidence["clicks"] <= evidence["turns"] * 8,
+                    f"{label}: inconsistent screen action counts")
+            require(evidence["end"] != "turn_limit" or evidence["turns"] == 32, f"{label}: premature turn limit")
+            require(evidence["end"] != "tick_limit" or evidence["ticks"] == 1050, f"{label}: premature tick limit")
+            require(evidence["end"] != "timeout" or not official, f"{label}: timeout cannot be a success")
+            require(not official or evidence["commands"] > 0, f"{label}: success without robot commands")
+        else:
+            require(evidence is None, f"{label}: GUI evidence requires Track E")
         bucket = task["failure_bucket"]
         app_ok, ret_ok = task["pure_approach_ok"], task["pure_retrieval_ok"]
         app_col, ret_col = task["app_gt_mesh_col"], task["ret_gt_mesh_col"]
@@ -387,7 +405,9 @@ def check_tasks(tasks, meta):
         flags = task.get("eval_flags")
         require(flags is not None or meta.get("demo"), f"{label}: raw eval_flags are required")
         if flags:
-            require(official == (flags["z"] and flags["x"]), f"{label}: Official must equal z&x")
+            within_budget = evidence is None or evidence["end"] != "timeout"
+            require(official == (flags["z"] and flags["x"] and within_budget),
+                    f"{label}: Official must equal z&x within budget")
             if "official_zxe" in task:
                 require(task["official_zxe"] == (official and flags["e"]),
                         f"{label}: official_zxe must equal z&x&e")
@@ -399,7 +419,9 @@ def check_tasks(tasks, meta):
             "approach_plan_fail": not app_ok,
             "approach_collision": app_ok and (app_col or flags is None or not flags["approach_e"]),
             "physical_grasp_slip": app_ok and not official,
-            "retrieval_plan_fail": app_ok and not ret_ok,
+            "retrieval_plan_fail": app_ok and (not ret_ok or (
+                evidence is not None and not official and not ret_col and flags["e"]
+                and task.get("retract_contact_ok") is True)),
             "retrieval_collision": ret_ok and (ret_col or flags is None or not flags["e"]),
         }
         require(reason_ok[bucket], f"{label}: inconsistent {bucket} attribution")
@@ -411,6 +433,8 @@ def check_tasks(tasks, meta):
                     f"{label}: retrieval collision takes precedence over slip with a retrieval path")
         require("total_wall_ms" in task or meta.get("demo"), f"{label}: total_wall_ms is required")
         wall = task_wall(task)
+        if evidence and evidence["end"] == "timeout":
+            require(wall == 300000, f"{label}: a GUI timeout must exhaust the 300 s budget")
         check_close(sum(float(task[f"{s}_ms"]) for s in TIMING[:3]), wall, f"{label}.total_wall_ms")
         require(wall <= meta["timeout_s"] * 1000 + EPS, f"{label}: per-task wall exceeds timeout_s")
     require(seen == registry.keys(), "expected exactly the 52 locked public tasks")
@@ -491,6 +515,8 @@ def validate_submission(path, *, allow_maintainer_tier1=False, allow_demo=False,
     finite(summary)
     schema_check("summary", summary)
     if tier == TIER4:
+        require(meta["track"] != "computer_use" and meta["mode"] not in GUI_MODES,
+                "Track E requires per-task screen evidence")
         require(not any((path / name).exists() for name in ("per_task.json", "trajectories.npz",
                     "trajectories.manifest.json", "execution_receipt.json")), "Tier 4 is a paper-only record")
         historical_summary(meta, summary)

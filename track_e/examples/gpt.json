@@ -1,0 +1,480 @@
+{
+  "source": "codex",
+  "model": "gpt-6.3-astra",
+  "case": "basket",
+  "scene_name": "RigidObjRoundTable_0",
+  "task_id": 0,
+  "profile": "E1",
+  "ticks": 1034,
+  "elapsed_s": 254.528,
+  "reason": "finish",
+  "grasped": true,
+  "holding": true,
+  "fetched": true,
+  "passed": true,
+  "format": "fetchbench-track-e-clicks-v1",
+  "viewport": [
+    1440,
+    840
+  ],
+  "sdk": "2.1.0",
+  "vamp_limits": null,
+  "effort": "low",
+  "wall_budget_s": 300,
+  "trajectory_sha256": "20bf951b730c7329ca04f709afa9a5f36b37a98495b1ac6f181edec83775800a",
+  "turns": [
+    {
+      "clicks": [
+        [
+          1366,
+          132
+        ],
+        [
+          1134,
+          175
+        ],
+        [
+          1134,
+          175
+        ],
+        [
+          1134,
+          175
+        ]
+      ],
+      "commands": 3,
+      "ticks": 138
+    },
+    {
+      "clicks": [
+        [
+          1140,
+          175
+        ]
+      ],
+      "commands": 4,
+      "ticks": 184
+    },
+    {
+      "clicks": [
+        [
+          1140,
+          175
+        ],
+        [
+          1214,
+          217
+        ]
+      ],
+      "commands": 6,
+      "ticks": 276
+    },
+    {
+      "clicks": [
+        [
+          1317,
+          131
+        ],
+        [
+          1213,
+          218
+        ]
+      ],
+      "commands": 7,
+      "ticks": 308
+    },
+    {
+      "clicks": [
+        [
+          1211,
+          217
+        ],
+        [
+          1343,
+          386
+        ],
+        [
+          1343,
+          386
+        ],
+        [
+          1343,
+          386
+        ],
+        [
+          1343,
+          386
+        ],
+        [
+          1343,
+          386
+        ]
+      ],
+      "commands": 13,
+      "ticks": 423
+    },
+    {
+      "clicks": [
+        [
+          1279,
+          216
+        ],
+        [
+          1279,
+          216
+        ],
+        [
+          1279,
+          216
+        ]
+      ],
+      "commands": 16,
+      "ticks": 519
+    },
+    {
+      "clicks": [
+        [
+          1363,
+          134
+        ],
+        [
+          1276,
+          217
+        ]
+      ],
+      "commands": 17,
+      "ticks": 565
+    },
+    {
+      "clicks": [
+        [
+          1270,
+          133
+        ],
+        [
+          1281,
+          214
+        ]
+      ],
+      "commands": 18,
+      "ticks": 591
+    },
+    {
+      "clicks": [
+        [
+          1316,
+          469
+        ]
+      ],
+      "commands": 19,
+      "ticks": 666
+    },
+    {
+      "clicks": [
+        [
+          1364,
+          133
+        ],
+        [
+          1280,
+          177
+        ],
+        [
+          1280,
+          177
+        ]
+      ],
+      "commands": 21,
+      "ticks": 758
+    },
+    {
+      "clicks": [
+        [
+          1281,
+          174
+        ],
+        [
+          1141,
+          216
+        ],
+        [
+          1141,
+          216
+        ],
+        [
+          1141,
+          216
+        ]
+      ],
+      "commands": 25,
+      "ticks": 942
+    },
+    {
+      "clicks": [
+        [
+          1141,
+          217
+        ],
+        [
+          1141,
+          217
+        ]
+      ],
+      "commands": 27,
+      "ticks": 1034
+    },
+    {
+      "clicks": [
+        [
+          1352,
+          746
+        ]
+      ],
+      "commands": 27,
+      "ticks": 1034
+    }
+  ],
+  "actions": [
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 100
+      },
+      "rejected": false,
+      "ticks": 46
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 100
+      },
+      "rejected": false,
+      "ticks": 92
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 100
+      },
+      "rejected": false,
+      "ticks": 138
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 100
+      },
+      "rejected": false,
+      "ticks": 184
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": 100
+      },
+      "rejected": false,
+      "ticks": 230
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "y",
+        "mm": -100
+      },
+      "rejected": false,
+      "ticks": 276
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "y",
+        "mm": -60
+      },
+      "rejected": false,
+      "ticks": 308
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "y",
+        "mm": -60
+      },
+      "rejected": true,
+      "ticks": 308
+    },
+    {
+      "action": {
+        "op": "rotate",
+        "axis": "z",
+        "degrees": -15
+      },
+      "rejected": false,
+      "ticks": 331
+    },
+    {
+      "action": {
+        "op": "rotate",
+        "axis": "z",
+        "degrees": -15
+      },
+      "rejected": false,
+      "ticks": 354
+    },
+    {
+      "action": {
+        "op": "rotate",
+        "axis": "z",
+        "degrees": -15
+      },
+      "rejected": false,
+      "ticks": 377
+    },
+    {
+      "action": {
+        "op": "rotate",
+        "axis": "z",
+        "degrees": -15
+      },
+      "rejected": false,
+      "ticks": 400
+    },
+    {
+      "action": {
+        "op": "rotate",
+        "axis": "z",
+        "degrees": -15
+      },
+      "rejected": false,
+      "ticks": 423
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "z",
+        "mm": -60
+      },
+      "rejected": false,
+      "ticks": 455
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "z",
+        "mm": -60
+      },
+      "rejected": false,
+      "ticks": 487
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "z",
+        "mm": -60
+      },
+      "rejected": false,
+      "ticks": 519
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "z",
+        "mm": -100
+      },
+      "rejected": false,
+      "ticks": 565
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "z",
+        "mm": -40
+      },
+      "rejected": false,
+      "ticks": 591
+    },
+    {
+      "action": {
+        "op": "close"
+      },
+      "rejected": false,
+      "ticks": 666
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "z",
+        "mm": 100
+      },
+      "rejected": false,
+      "ticks": 712
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "z",
+        "mm": 100
+      },
+      "rejected": false,
+      "ticks": 758
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "z",
+        "mm": 100
+      },
+      "rejected": false,
+      "ticks": 804
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": -100
+      },
+      "rejected": false,
+      "ticks": 850
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": -100
+      },
+      "rejected": false,
+      "ticks": 896
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": -100
+      },
+      "rejected": false,
+      "ticks": 942
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": -100
+      },
+      "rejected": false,
+      "ticks": 988
+    },
+    {
+      "action": {
+        "op": "step",
+        "axis": "x",
+        "mm": -100
+      },
+      "rejected": false,
+      "ticks": 1034
+    }
+  ]
+}

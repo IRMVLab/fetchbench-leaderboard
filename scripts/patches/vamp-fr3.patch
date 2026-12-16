@@ -1,0 +1,178 @@
+diff --git a/examples/vamp_adapter.py b/examples/vamp_adapter.py
+index cb6ad93..d0db013 100644
+--- a/examples/vamp_adapter.py
++++ b/examples/vamp_adapter.py
+@@ -3,7 +3,7 @@
+ 
+ Reference VAMP baseline (`vamp.panda.rrtc` + `vamp.panda.simplify`
+ + `vamp.filter_pointcloud` + `vamp.Attachment` with exact `-0.105 m` EEFK-to-panda_hand offset and
+-honest FR3-vs-Panda Joint-6 limit checking).
++FR3 joint bounds on inputs and returned paths).
+ 
+ Usage:
+     # Direct evaluation:
+@@ -22,7 +22,7 @@ from typing import Any, Optional
+ import numpy as np
+ 
+ import fetchbench_protocol as fb
+-from fetchbench_protocol.constants import GOAL_MATCH_TOLERANCES
++from fetchbench_protocol.constants import FR3_Q_MAX, FR3_Q_MIN, GOAL_MATCH_TOLERANCES
+ from fetchbench_protocol.planners import (
+     apply_local_offset_pq7 as _apply_local_offset_pq7,
+     concat_pts as _concat_pts,
+@@ -39,7 +39,8 @@ from fetchbench_protocol.types import (
+     RetrievalResult,
+ )
+ 
+-# Official VAMP Franka Panda joint limits (note: Panda j6 max = 3.7525 rad vs FR3 4.5169 rad)
++# Historical Panda limits kept for import compatibility only. They are neither
++# the VAMP sampler's bounds nor the FR3 task's admissible joint intervals.
+ PANDA_LO = np.array([-2.8973, -1.7628, -2.8973, -3.0718, -2.8973, -0.0175, -2.8973], dtype=np.float64)
+ PANDA_HI = np.array([2.8973, 1.7628, 2.8973, -0.0698, 2.8973, 3.7525, 2.8973], dtype=np.float64)
+ 
+@@ -61,11 +62,53 @@ def _densify_polyline(path: np.ndarray, max_step_rad: float = 0.015) -> np.ndarr
+     for i in range(len(p) - 1):
+         d = float(np.linalg.norm(p[i + 1] - p[i]))
+         n = max(1, int(math.ceil(d / max(1e-4, float(max_step_rad)))))
+-        for k in range(1, n + 1):
++        for k in range(1, n):
+             out.append(p[i] + (k / float(n)) * (p[i + 1] - p[i]))
++        out.append(p[i + 1])
+     return np.ascontiguousarray(np.asarray(out, dtype=np.float64), dtype=np.float64)
+ 
+ 
++def _fr3_violation(q: np.ndarray, stage: str) -> str:
++    """Return the first failing joint and direction, including nonfinite values."""
++    values = np.asarray(q, dtype=np.float64).reshape(-1, 7)
++    invalid = ~np.isfinite(values) | (values < FR3_Q_MIN) | (values > FR3_Q_MAX)
++    if not invalid.any():
++        return ""
++    row, j = np.argwhere(invalid)[0]
++    value = values[row, j]
++    kind = "nonfinite" if not np.isfinite(value) else ("low" if value < FR3_Q_MIN[j] else "high")
++    return f"vamp_fr3_{stage}_limit_q{j + 1}_{kind}"
++
++
++def _checked_path(panda, env, path, start, goals):
++    """Validate the actual route, including intermediate RRTC samples and shortcuts."""
++    q = np.array(path.numpy(), dtype=np.float64, copy=True)
++    if q.ndim != 2 or q.shape[1] != 7 or len(q) < 2:
++        return None, "vamp_invalid_path"
++    # VAMP works in float32 and reconstructs endpoints during tree extension.
++    # Restore only the original, already validated endpoints within roundoff.
++    if not np.allclose(q[0], start, atol=1e-6, rtol=0):
++        return None, "vamp_path_start_mismatch"
++    goal = min(goals, key=lambda g: np.max(np.abs(q[-1] - g)))
++    if not np.allclose(q[-1], goal, atol=1e-6, rtol=0):
++        return None, "vamp_path_goal_mismatch"
++    q[0], q[-1] = start, goal
++    violation = _fr3_violation(q, "path")
++    if violation:
++        return None, violation
++    # FR3 joint intervals are convex under linear interpolation. VAMP still
++    # checks self, scene and attachment collisions, with Panda bounds disabled.
++    if not all(panda.validate_motion(a.tolist(), b.tolist(), env, False) for a, b in zip(q, q[1:])):
++        return None, "vamp_path_collision"
++    dense = _densify_polyline(q)
++    violation = _fr3_violation(dense, "path")
++    if violation:
++        return None, violation
++    if not all(panda.validate(v.tolist(), env, False) for v in dense):
++        return None, "vamp_path_collision"
++    return dense, "solved"
++
++
+ class VAMPPlannerAdapter(fb.Planner):
+     """Thin adapter wrapping KavrakiLab VAMP SIMD + CAPT (`vamp.panda.rrtc` + `vamp.Attachment`)."""
+ 
+@@ -97,7 +140,8 @@ class VAMPPlannerAdapter(fb.Planner):
+             "max_iterations": self.max_iterations,
+             "point_radius_m": self.point_radius_m,
+             "filter_voxel_m": self.filter_voxel_m,
+-            "note": "vamp.panda j6 <= 3.7525 rad vs FR3 4.5169 rad (honestly flagged)",
++            "joint_limits": "fr3_all_joints_v1",
++            "note": "FR3 input and path limits. VAMP Panda sampler and collision spheres.",
+         }
+ 
+     def warmup(self) -> None:
+@@ -260,9 +304,8 @@ class VAMPPlannerAdapter(fb.Planner):
+                     q_sol = _solve_fr3_dls_ik(T_goal, seed)
+                     if q_sol is None:
+                         continue
+-                    in_panda = bool(np.all(q_sol >= PANDA_LO) and np.all(q_sol <= PANDA_HI))
+-                    if in_panda and (
+-                        vamp_env is None or vamp is None or vamp.panda.validate([float(v) for v in q_sol], vamp_env)
++                    if not _fr3_violation(q_sol, "goal") and (
++                        vamp_env is None or vamp is None or vamp.panda.validate(q_sol.tolist(), vamp_env, False)
+                     ):
+                         cands.append(q_sol.reshape(1, 7))
+                         break
+@@ -291,9 +334,9 @@ class VAMPPlannerAdapter(fb.Planner):
+         vamp = self._vamp
+         q0 = np.asarray(q_start, dtype=np.float64).reshape(7)
+ 
+-        # Honest FR3 vs Panda Joint-6 limit compatibility check
+-        if np.any(q0 < PANDA_LO) or np.any(q0 > PANDA_HI):
+-            return None, 0.0, 0.0, "vamp_fr3_j6_limit_incompatible"
++        violation = _fr3_violation(q0, "start")
++        if violation:
++            return None, 0.0, 0.0, violation
+ 
+         t0 = time.perf_counter()
+         deadline_t = t0 + max(0.05, float(deadline_s))
+@@ -314,7 +357,11 @@ class VAMPPlannerAdapter(fb.Planner):
+         )
+         env = vamp.Environment()
+         r_min, r_max = vamp.panda.min_max_radii()
+-        if fpc:
++        # VAMP 0.6.4's CAPT query can crash on a singleton tree. Preserve the
++        # point as a sphere with the same radius instead of dropping it.
++        if len(fpc) == 1:
++            env.add_sphere(vamp.Sphere(fpc[0], self.point_radius_m))
++        elif fpc:
+             env.add_pointcloud(fpc, float(r_min), float(r_max), self.point_radius_m)
+         if attached_spheres_ee is not None and len(attached_spheres_ee) > 0:
+             # vamp.Attachment attaches to vamp.panda.eefk = panda_hand + [0, 0, +0.105] -> shift back -0.105m along Z!
+@@ -343,14 +390,16 @@ class VAMPPlannerAdapter(fb.Planner):
+         if len(Q_cands) == 0:
+             return None, round(bld_ms, 3), round(ik_ms, 3), "vamp_no_ik"
+ 
+-        g_in = [g for g in Q_cands if np.all(g >= PANDA_LO) and np.all(g <= PANDA_HI)]
++        g_in = [g.tolist() for g in Q_cands if not _fr3_violation(g, "goal")]
+         if not g_in:
+-            return None, round(bld_ms, 3), round(ik_ms, 3), "vamp_fr3_j6_limit_incompatible"
++            return None, round(bld_ms, 3), round(ik_ms, 3), _fr3_violation(Q_cands, "goal")
+ 
+-        qs_l = [float(v) for v in q0]
+-        vg = [[float(v) for v in g] for g in g_in if vamp.panda.validate([float(v) for v in g], env)]
+-        if not vg or not vamp.panda.validate(qs_l, env):
+-            return None, round(bld_ms, 3), round(ik_ms, 3), "vamp_endpoint_invalid"
++        qs_l = q0.tolist()
++        vg = [g for g in g_in if vamp.panda.validate(g, env, False)]
++        start_ok = vamp.panda.validate(qs_l, env, False)
++        if not vg or not start_ok:
++            which = "goal" if start_ok else ("start" if vg else "start_and_goal")
++            return None, round(bld_ms, 3), round(ik_ms, 3), f"vamp_{which}_collision"
+ 
+         self._call_idx += 1
+         sett = vamp.RRTCSettings()
+@@ -359,13 +408,14 @@ class VAMPPlannerAdapter(fb.Planner):
+         rng = vamp.panda.halton()
+         rng.skip((self.seed + self._call_idx) * 17)
+         res = vamp.panda.rrtc(qs_l, vg, env, sett, rng)
+-        path_np: Optional[np.ndarray] = None
++        path_np, reason = None, "vamp_timeout"
+         if res.solved:
+             simp = vamp.panda.simplify(res.path, env, vamp.SimplifySettings(), rng)
+-            arr = np.asarray(simp.path.numpy(), dtype=np.float64)
+-            if arr.ndim == 2 and len(arr) >= 2:
+-                path_np = _densify_polyline(arr, max_step_rad=0.015)
+-        return path_np, round(bld_ms, 3), round(ik_ms, 3), ("solved" if path_np is not None else "vamp_timeout")
++            for route in (simp.path, res.path):
++                path_np, reason = _checked_path(vamp.panda, env, route, q0, vg)
++                if path_np is not None:
++                    break
++        return path_np, round(bld_ms, 3), round(ik_ms, 3), reason
+ 
+     def plan_approach(self, req: ApproachRequest) -> ApproachResult:
+         grasps = np.asarray(req.permitted_goals, dtype=np.float64).reshape(-1, 7)

@@ -6,12 +6,12 @@
 [![在线榜单](https://img.shields.io/badge/Live_Leaderboard-IRMVLab_Pages-2F5E57.svg)](https://irmvlab.github.io/fetchbench-leaderboard/)
 [![Protocol v2.1.0](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.1.0-246744.svg)](https://github.com/IRMVLab/fetchbench-protocol)
 
-面向 FetchBench 固定 **52 任务**评测集的 GitHub Pages 公开排行榜与提交证据校验系统，覆盖**联合抓取-运动（主榜 C1）、运动规划（赛道 A）、抓取规划（赛道 B）、闭环 VLA 策略（赛道 C2）与具身智能体 RUA（赛道 D）**五大技术范式，底层由 **[fetchbench-protocol v2.1.0](https://github.com/IRMVLab/fetchbench-protocol)** 驱动，并基于 [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html)。
+面向 FetchBench 固定 **52 任务**评测集的 GitHub Pages 公开排行榜与提交证据校验系统，覆盖**联合抓取-运动（主榜 C1）、运动规划（赛道 A）、抓取规划（赛道 B）、闭环 VLA 策略（赛道 C2）、具身智能体 RUA（赛道 D）和[计算机操作智能体（赛道 E）](protocols/track_e.md)**六个赛道，底层由 **[fetchbench-protocol v2.1.0](https://github.com/IRMVLab/fetchbench-protocol)** 驱动，并基于 [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html)。
 
 <p align="center">
   <img src="site/assets/showcase/showcase_4cat_strictcf.gif" alt="FetchBench++ 四类场景 StrictCF 严格零碰撞成功回放" width="88%">
   <br>
-  <em>统一独占单卡 RTX 4090 五大范式全量体检（64 组完整 52 题已核验记录，全部 0/52 开局掉落）：覆盖桌面、抽屉、书架、篮筐四类几何的 MuJoCo 35 N 零碰撞回放。</em>
+  <em>图中 64 组核验记录覆盖新增赛道 E 之前的五个赛道。画面展示桌面、抽屉、书架、篮筐四类场景的 StrictCF 零碰撞回放。</em>
 </p>
 
 ### 为什么要发展 FetchBench++？
@@ -20,7 +20,7 @@
 
 - **约 `99 秒` 跑完全量 52 题**：`fetchbench-protocol v2.1.0`（8 路并行 MuJoCo + 规划器进程池并发）在单卡 RTX 4090 上约 **`99 秒`** 即可跑完全部 52 题，全量 52 题 C++17 精确三角网格审计基于内置 SHA-256 锁定的 **24 块 FR3 CoACD 真实凹分解网格（`collision_coacd/*.obj`）**，仅需 **`< 1 s`**。
 - **开局零掉落与 `52/52` 主分母**：对齐 35 N 稳态夹持力的 MuJoCo 后端在全部 64 组（3,328 题次）评测中实现 **0/52 开局掉落**（最大目标 Δz ≤ `1.86 mm`），主榜全面采用干净的 52 题分母。
-- **严格零碰撞 `StrictCF` + 五赛道解耦**：Track A 固定真值抓取对比 OMPL / VAMP / cuRoboV2 / Neural MP / MπNets；Track B 锁定开源 C++ OMPL `RRT-Connect`（上限 200 抓取）横向对比 8 个 6-DoF 抓取网络，覆盖 Acronym/合成点云系（EdgeGraspNet / VN-EdgeGraspNet / M2T2 / Contact-GraspNet / GraspGen）与 GraspNet-1B 桌面系 SOTA（RNGNet / EconomicGrasp / FineGrasp）；Track C1 评测端到端联合抓取-运动流水线；Track C2 评测零样本闭环双目 RGB VLA（`π0.5-DROID`、`π0-FAST-DROID` 与原生 Panda Hand `π0.5-LIBERO`）；Track D 评测多轮 RGB-D 代码调用具身智能体（`Fast-RUA-4B/9B` 原生 IK vs. VAMP 避障工具）。
+- **严格零碰撞 `StrictCF` + 六赛道解耦**：Track A 固定真值抓取对比 OMPL / VAMP / cuRoboV2 / Neural MP / MπNets；Track B 锁定开源 C++ OMPL `RRT-Connect`（上限 200 抓取）横向对比 8 个 6-DoF 抓取网络，覆盖 Acronym/合成点云系（EdgeGraspNet / VN-EdgeGraspNet / M2T2 / Contact-GraspNet / GraspGen）与 GraspNet-1B 桌面系 SOTA（RNGNet / EconomicGrasp / FineGrasp）；Track C1 评测端到端联合抓取-运动流水线；Track C2 评测零样本闭环双目 RGB VLA（`π0.5-DROID`、`π0-FAST-DROID` 与原生 Panda Hand `π0.5-LIBERO`）；Track D 评测多轮 RGB-D 代码调用具身智能体（`Fast-RUA-4B/9B` 原生 IK vs. VAMP 避障工具）。
 
 ---
 
@@ -39,13 +39,28 @@ python3 scripts/build_leaderboard.py
 python3 -m http.server 8000 --directory site
 ```
 
-如需同时安装配套的协议 SDK（`fetchbench-protocol v2.0.0`）：
+如需同时安装配套的协议 SDK（`fetchbench-protocol v2.1.0`）：
 
 ```sh
 python -m pip install '.[protocol]'
 ```
 
 ---
+
+## 赛道 E · 回放轨迹，用自己的 GPT 或 DeepSeek 测试
+
+**[安装与账号配置](track_e/README_CN.md)** · [四份点击样例](track_e/examples/) · [手动控制与 JSON 接口](scripts/robot_console.md) · [评分协议](protocols/track_e.md)
+
+<img src="track_e/console.png" width="840" alt="FetchBench++ 本地仿真控制台，左侧为第三方相机和腕部相机，右侧为 VAMP 和手动控制区">
+
+同一组 52 题可用 **E1** 基础位移、旋转和夹爪控制，或用 **E2** 增加图像选点和 VAMP 辅助。模型只看仿真窗口的截图并点击操作。[准备好模拟器和场景资产](track_e/README_CN.md)后，先用原始点击复现轨迹，无需模型账号。
+
+```sh
+python3 track_e/run.py preflight --profile both
+python3 track_e/replay.py simulate track_e/examples/gpt.json
+```
+
+配置自己的账号后，用 `python3 track_e/run.py gpt` 或 `python3 track_e/run.py deepseek` 重测单题。这两条命令会消耗模型额度。[复现指南](track_e/README_CN.md)另含 Freefall 运行、离线 HTML 回放导出及逐帧位置核验。本地试验不直接计入榜单。
 
 ## 如何提交榜单成绩
 

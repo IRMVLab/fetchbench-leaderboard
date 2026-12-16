@@ -43,7 +43,7 @@ GPU_FRONTIER_COLOR = "#9B6450"
 DOMINATED_COLOR = "#A5B2BD"
 USER_COLOR = "#943E4C"
 
-MODES = ("exact-mesh", "full-pc", "partial-pc", "closed-loop-rgb", "closed-loop-rgbd")
+MODES = ("exact-mesh", "full-pc", "partial-pc", "closed-loop-rgb", "closed-loop-rgbd", "gui-basic", "gui-vamp")
 OPEN_LOOP_MODES = ("exact-mesh", "full-pc", "partial-pc")
 MODE_LABELS = {
     "exact-mesh": "Exact-Mesh",
@@ -51,6 +51,8 @@ MODE_LABELS = {
     "partial-pc": "Partial-PC",
     "closed-loop-rgb": "Closed-Loop RGB",
     "closed-loop-rgbd": "Closed-Loop RGB-D",
+    "gui-basic": "E1 · Basic GUI",
+    "gui-vamp": "E2 · VAMP GUI",
 }
 TRACK_LABELS = {
     "joint_grasp_motion": "Joint Grasp-Motion (Track C)",
@@ -58,6 +60,7 @@ TRACK_LABELS = {
     "grasp_planning": "Grasp Planning (Track B)",
     "closed_loop_vla": "Closed-Loop VLA (Track C2)",
     "agentic_rua": "Agentic Robots / RUA (Track D)",
+    "computer_use": "Computer-Use Agents (Track E)",
 }
 METRIC_LABELS = {
     "strict_cf_success": "StrictCF Success (%)",
@@ -98,6 +101,8 @@ MODE_STYLE = {
     "partial-pc": ("#B88B72", "^"),
     "closed-loop-rgb": ("#8A6D8B", "D"),
     "closed-loop-rgbd": ("#5B7B6B", "P"),
+    "gui-basic": ("#405390", "X"),
+    "gui-vamp": ("#217665", "v"),
 }
 
 STYLE_PRESETS: dict[str, dict[str, Any]] = {
@@ -178,6 +183,8 @@ STYLE_PRESETS: dict[str, dict[str, Any]] = {
 
 def canonical_obs(mode: str) -> str:
     m = str(mode or "").strip().lower()
+    if m in ("gui-basic", "gui-vamp"):
+        return m
     if m in ("closed-loop-rgb", "closed_loop_rgb"):
         return "closed-loop-rgb"
     if m in ("closed-loop-rgbd", "closed_loop_rgbd"):
@@ -1161,7 +1168,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--layout", choices=("single", "double", "wide"), default="double", help="Figure width preset")
     parser.add_argument(
         "--track",
-        choices=("joint_grasp_motion", "motion_planning", "grasp_planning", "closed_loop_vla", "agentic_rua"),
+        choices=tuple(TRACK_LABELS),
         default="motion_planning",
     )
     parser.add_argument("--mode", choices=MODES, default="partial-pc")

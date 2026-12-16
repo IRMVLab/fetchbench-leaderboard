@@ -1,10 +1,11 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const MODES = ["partial-pc", "full-pc", "exact-mesh", "closed-loop-rgb", "closed-loop-rgbd"];
+const GUI_MODES = ["gui-basic", "gui-vamp"];
+const MODES = ["partial-pc", "full-pc", "exact-mesh", "closed-loop-rgb", "closed-loop-rgbd", ...GUI_MODES];
 const OPEN_LOOP_MODES = ["partial-pc", "full-pc", "exact-mesh"];
-const TRACKS = ["joint_grasp_motion", "motion_planning", "grasp_planning", "closed_loop_vla", "agentic_rua"];
-const CLOSED_LOOP_TRACKS = new Set(["closed_loop_vla", "agentic_rua"]);
+const TRACKS = ["joint_grasp_motion", "motion_planning", "grasp_planning", "closed_loop_vla", "agentic_rua", "computer_use"];
+const CLOSED_LOOP_TRACKS = new Set(["closed_loop_vla", "agentic_rua", "computer_use"]);
 const observation = mode => {
   if (MODES.includes(mode)) return mode;
   return mode.endsWith("-Mesh") ? "exact-mesh" : mode.endsWith("-Full-PC") ? "full-pc" : "partial-pc";
@@ -22,6 +23,7 @@ const TRACK_MODE = {
   grasp_planning: "partial-pc",
   closed_loop_vla: "closed-loop-rgb",
   agentic_rua: "closed-loop-rgbd",
+  computer_use: "gui-basic",
 };
 const TIER1 = "tier1_docker_reproduced";
 const TIER4 = "tier4_paper_reported";
@@ -63,12 +65,12 @@ const I18N = {
     nav_sdk: "Protocol SDK ↗",
     nav_protocol: "Protocol ↗",
     nav_submit: "Submit ↗",
-    hero_eyebrow: "FETCHBENCH++ / PROTOCOL V2.0 · 52 TASKS · ~99s FULL RUN",
+    hero_eyebrow: "FETCHBENCH++ / PROTOCOL V2.0 · 52 TASKS · 6 TRACKS",
     hero_h1_top: "FetchBench++",
     hero_h1_bot: "Leaderboard",
-    hero_desc: "Standardized 52-task evaluation in ~99 s (8-worker MuJoCo) with <1 s C++17 exact triangle-mesh collision auditing across 5 paradigms: Joint Grasp-Motion (Main Track), Motion Planning (Track A), Grasp Planning (Track B), Closed-Loop VLA (Track C2), and Agentic Robots / RUA (Track D).",
+    hero_desc: "52 fixed tasks with exact triangle-mesh collision auditing across six tracks. Compare motion and grasp planners, joint pipelines, VLA policies, robot-use agents and screenshot-based computer-use agents. Model decision time varies by track.",
     stat_tasks: "Fixed tasks",
-    stat_speed: "52-task eval",
+    stat_speed: "Planner baseline",
     stat_inputs: "Scene inputs",
     stat_tracks: "Benchmark tracks",
     rankings: "Rankings",
@@ -80,7 +82,12 @@ const I18N = {
     track_b: "Grasp Planning",
     track_vla: "Closed-Loop VLA",
     track_rua: "Agentic RUA",
+    track_cua: "Computer Use",
+    e1: "E1 · Basic GUI",
+    e2: "E2 · VAMP GUI",
     mode_names: {
+      "gui-basic": "E1 · Basic GUI",
+      "gui-vamp": "E2 · VAMP GUI",
       "partial-pc": "Partial-PC",
       "full-pc": "Full-PC",
       "exact-mesh": "Exact-Mesh",
@@ -100,6 +107,7 @@ const I18N = {
       grasp_planning:     ["Diagnostic Track B (Grasp Planning)", "Locked open-source OMPL RRT-Connect (cap 200) · Compares SO(3) grasp generators"],
       closed_loop_vla:    ["Diagnostic Track C2 (Closed-Loop VLA)", "Zero-shot closed-loop RGB vision-language-action policies · Exact triangle-mesh audit"],
       agentic_rua:        ["Diagnostic Track D (Agentic Robots · RUA)", "Multi-turn code-executing Robot-Use Agents with RGB-D 3D tools · Native IK vs. VAMP motion tool"],
+      computer_use:       ["Track E · Computer-Use Agents", "One screenshot with two camera views · mouse clicks only · 300 s per task"],
     },
     slice_mode: {
       "partial-pc": "Input: Dual-camera EGL depth + seg partial point clouds (scene_xyz, goal_xyz) — realistic occlusion, no GT meshes",
@@ -107,6 +115,8 @@ const I18N = {
       "exact-mesh": "Input: Privileged watertight GT triangle meshes & exact object poses",
       "closed-loop-rgb": "Input: Dual RGB streams (unobstructed front-left + calibrated eye-in-hand) + 7-DoF proprioception + text instruction — zero GT/depth",
       "closed-loop-rgbd": "Input: Dual calibrated RGB-D views + Python tool sandbox (HSV 3D perception + robot.goto) — zero GT mesh/pose leakage",
+      "gui-basic": "E1 · Incremental translation, rotation and gripper control",
+      "gui-vamp": "E2 · Adds point selection, lateral alignment and VAMP approach and return planning",
     },
     filter_budget: "Budget",
     filter_tier: "Verification",
@@ -169,7 +179,7 @@ const I18N = {
     empty_trackb_title: "Track B · Grasp Planning is open for submissions",
     empty_trackb_body: "Track B fixes the open-source C++ OMPL RRT-Connect motion planner (FCL exact mesh / 5 mm voxel, cap 200 ranked grasps) so 6-DoF grasp generators are compared strictly apples-to-apples under MuJoCo 35 N physics and C++17 exact-mesh auditing.",
     empty_trackb_cta: "Submit a Track B Grasp Generator ↗",
-    table_caption: "All primary rates use the full 52-task denominator (0/52 settling drops on MuJoCo via fetchbench-protocol v2.1.0; ~99 s full 52-task run with 8 workers). Fetch (z&x) measures target lift and pull; Original Protocol (z&x&e) matches the original FetchBench paper (CoRL 2024) by adding non-target disturbance < 0.10 m; StrictCF (FetchBench++ official primary metric) additionally enforces zero exact triangle-mesh collision on both planned phases against SHA-256-locked 24-piece FR3 CoACD concave link decompositions. Expand any row for 7-bucket failure attribution, category breakdown, timing shares, and provenance.",
+    table_caption: "All primary rates use the full 52-task denominator (0/52 settling drops on MuJoCo via fetchbench-protocol v2.1.0). Fetch (z&x) measures target lift and pull; Original Protocol (z&x&e) matches the original FetchBench paper (CoRL 2024) by adding non-target disturbance < 0.10 m; StrictCF (FetchBench++ official primary metric) additionally enforces zero exact triangle-mesh collision on both planned phases against SHA-256-locked 24-piece FR3 CoACD concave link decompositions. Expand any row for 7-bucket failure attribution, category breakdown, timing shares, and provenance.",
     pareto_title: "Speed vs. Success Trade-off",
     pareto_sub: "Pareto frontier of median planning latency against 52-task success rate (higher & further left is better).",
     pareto_sub_all: "Comparing all 3 observation inputs (Exact-Mesh → Full-PC → Partial-PC) for the active track to highlight the sim-to-perception gap.",
@@ -216,7 +226,7 @@ const I18N = {
     tt_col: "GT Col (App / Ret)",
     tt_click: "Click to inspect",
     notes_title: "Dataset & MuJoCo Physics Notes",
-    notes_p1: "Under Protocol v2.0 (fetchbench-protocol v2.1.0, MuJoCo 35 N aligned gripper, 8-worker parallel CPU execution), all 52 public tasks settle with 0/52 drops (max target Δz = 0.31 mm) and evaluate end-to-end in ~99 s (92.5–107.4 s for curobo_v2_fast / GraspGen; 101.5–126.1 s for VAMP; 198.5 s for OMPL RRT-Connect Mesh) with <1 s C++17 exact-mesh collision auditing against SHA-256-locked 24-piece FR3 CoACD concave link decompositions (0.001 mm max underfill, zero outward bloat beyond conv(visual/*.dae)). All primary leaderboard metrics use the full 52-task denominator.",
+    notes_p1: "Under Protocol v2.0 (fetchbench-protocol v2.1.0, MuJoCo 35 N aligned gripper, 8-worker parallel CPU execution), all 52 public tasks settle with 0/52 drops (max target Δz = 0.31 mm) and planner baselines evaluate in ~99 s (92.5–107.4 s for curobo_v2_fast / GraspGen; 101.5–126.1 s for VAMP; 198.5 s for OMPL RRT-Connect Mesh) with <1 s C++17 exact-mesh collision auditing against SHA-256-locked 24-piece FR3 CoACD concave link decompositions (0.001 mm max underfill, zero outward bloat beyond conv(visual/*.dae)). All primary leaderboard metrics use the full 52-task denominator.",
     footer_title: "FetchBench++ Public Leaderboard · MIT License",
     categories: {on_table: "On table", in_drawer: "In drawer", on_shelf: "On shelf", in_basket: "In basket"},
     failure: {
@@ -348,12 +358,12 @@ const I18N = {
     nav_sdk: "协议 SDK ↗",
     nav_protocol: "评测协议 ↗",
     nav_submit: "提交成绩 ↗",
-    hero_eyebrow: "FETCHBENCH++ / 协议 V2.0 · 全量 52 题 · 约 99 秒跑完",
+    hero_eyebrow: "FETCHBENCH++ / 协议 V2.0 · 52 题 · 6 个赛道",
     hero_h1_top: "FetchBench++",
     hero_h1_bot: "公开排行榜",
-    hero_desc: "8 路并行 MuJoCo 引擎仅需约 99 秒跑完全量 52 题，并附带 <1 秒 C++17 精确三角网格碰撞审计，覆盖五大技术范式：联合抓取-运动（主榜 C1）、运动规划（赛道 A）、抓取规划（赛道 B）、闭环 VLA 策略（赛道 C2）与具身智能体 RUA（赛道 D）。",
+    hero_desc: "六个赛道共用 52 道固定任务和精确三角网格碰撞审计，覆盖运动规划、抓取规划、联合抓取与运动、闭环 VLA、具身智能体和通过截图操作控制台的智能体。各赛道的模型决策耗时不同。",
     stat_tasks: "固定任务",
-    stat_speed: "52 题全量耗时",
+    stat_speed: "规划基线耗时",
     stat_inputs: "观测模态",
     stat_tracks: "评测赛道",
     rankings: "榜单排名",
@@ -365,7 +375,12 @@ const I18N = {
     track_b: "抓取规划",
     track_vla: "闭环 VLA",
     track_rua: "具身智能体 RUA",
+    track_cua: "计算机操作智能体",
+    e1: "E1 · 基础界面",
+    e2: "E2 · VAMP 辅助",
     mode_names: {
+      "gui-basic": "E1 · 基础界面",
+      "gui-vamp": "E2 · VAMP 辅助",
       "partial-pc": "局部点云 Partial-PC",
       "full-pc": "完整点云 Full-PC",
       "exact-mesh": "精确网格 Exact-Mesh",
@@ -385,6 +400,7 @@ const I18N = {
       grasp_planning:     ["诊断赛道 B · 抓取规划", "锁定开源 OMPL RRT-Connect（上限 200 抓取）· 横向对比 6-DoF 抓取生成器"],
       closed_loop_vla:    ["诊断赛道 C2 · 闭环 VLA 策略", "零样本闭环 RGB 视觉-语言-动作策略 · 精确三角网格碰撞审计"],
       agentic_rua:        ["诊断赛道 D · 具身智能体 (RUA)", "多轮 Python 代码调用具身智能体 · 原生笛卡尔 IK 对比 VAMP 避障规划工具"],
+      computer_use:       ["赛道 E · 计算机操作智能体", "仅通过双视角截图和鼠标点击操作机器人 · 每题 300 秒"],
     },
     slice_mode: {
       "partial-pc": "输入：双目 EGL 深度+分割局部点云（scene_xyz, goal_xyz），存在真实相机遮挡，无真值网格",
@@ -392,6 +408,8 @@ const I18N = {
       "exact-mesh": "输入：特权精确三角网格（Exact GT Mesh）与真值位姿",
       "closed-loop-rgb": "输入：双路 RGB 图像流（无遮挡前左视角 + 标定腕部相机）+ 7-DoF 本体状态 + 文本指令，零真值/零深度",
       "closed-loop-rgbd": "输入：双目标定 RGB-D 视图 + Python 工具沙箱（HSV 3D 定位与测距 + robot.goto），严格零真值泄露",
+      "gui-basic": "E1 · 增量平移、旋转和夹爪开合",
+      "gui-vamp": "E2 · 增加图像选点、横向对齐以及 VAMP 预抓和回位规划",
     },
     filter_budget: "时间预算",
     filter_tier: "验证等级",
@@ -454,7 +472,7 @@ const I18N = {
     empty_trackb_title: "赛道 B · 抓取规划榜单开放提交中",
     empty_trackb_body: "赛道 B 锁定开源 C++ OMPL RRT-Connect 运动规划器（FCL 精确网格 / 5 mm 体素，最多 200 个排序候选抓取），在 MuJoCo 35 N 物理引擎与 C++17 精确网格审计下严格公平对比各类 6-DoF 抓取生成算法。",
     empty_trackb_cta: "提交赛道 B 抓取规划成绩 ↗",
-    table_caption: "所有主榜指标均以完整 52 题为分母（fetchbench-protocol v2.1.0 MuJoCo 后端 0/52 开局掉落，8 路并行全量评测约 99 秒）。取出率 (z&x) 考核目标抬升与取出；原论文协议 (z&x&e) 沿用 FetchBench 原论文 (CoRL 2024) 指标，增加非目标物位移 < 0.10 m；StrictCF（FetchBench++ 官方主指标）进一步基于 SHA-256 锁定的 24 块 FR3 CoACD 真实凹分解网格，要求接近与回撤两阶段零精确三角网格碰撞。点击任意行可展开查看 7 桶失败归因、场景几何分布、阶段耗时与溯源信息。",
+    table_caption: "所有主榜指标均以完整 52 题为分母（fetchbench-protocol v2.1.0 MuJoCo 后端 0/52 开局掉落）。取出率 (z&x) 考核目标抬升与取出；原论文协议 (z&x&e) 沿用 FetchBench 原论文 (CoRL 2024) 指标，增加非目标物位移 < 0.10 m；StrictCF（FetchBench++ 官方主指标）进一步基于 SHA-256 锁定的 24 块 FR3 CoACD 真实凹分解网格，要求接近与回撤两阶段零精确三角网格碰撞。点击任意行可展开查看 7 桶失败归因、场景几何分布、阶段耗时与溯源信息。",
     pareto_title: "速度–成功率权衡曲线",
     pareto_sub: "中位规划耗时与 52 题成功率的帕累托前沿（越靠左上角代表成功率越高且速度越快）。",
     pareto_sub_all: "同屏对比当前赛道在 Exact-Mesh → Full-PC → Partial-PC 三种观测输入下的成功率与耗时变化。",
@@ -630,6 +648,12 @@ const I18N = {
   },
 };
 
+function allowedMode(track, mode) {
+  if (track === "computer_use") return GUI_MODES.includes(mode);
+  if (CLOSED_LOOP_TRACKS.has(track)) return TRACK_MODE[track] === mode;
+  return OPEN_LOOP_MODES.includes(mode);
+}
+
 function readInitialParams() {
   let lang = "en", track = "joint_grasp_motion", mode = null, scope = "current", labels = "smart", compute = "";
   try {
@@ -643,7 +667,7 @@ function readInitialParams() {
     const qt = q.get("track");
     if (TRACKS.includes(qt)) track = qt;
     const qm = q.get("mode");
-    if (MODES.includes(qm)) mode = qm;
+    if (allowedMode(track, qm)) mode = qm;
     const qs = q.get("scope");
     if (qs === "all" || qs === "current") scope = qs;
     const qlab = q.get("labels");
@@ -813,10 +837,12 @@ function syncTabButtons() {
   const mode = activeMode();
   const modeTabs = $("mode-tabs");
   const clPill = $("closed-loop-mode-pill");
+  const isScreen = state.track === "computer_use";
+  $("screen-modes").hidden = !isScreen;
   if (modeTabs) modeTabs.hidden = isCL;
   if (clPill) {
-    clPill.hidden = !isCL;
-    if (isCL) {
+    clPill.hidden = !isCL || isScreen;
+    if (isCL && !isScreen) {
       const [title, sub] = (t().cl_mode_pill && t().cl_mode_pill[mode]) || [mode, ""];
       clPill.replaceChildren();
       add(clPill, "strong", "", title);
@@ -853,6 +879,13 @@ function renderSliceSpec() {
   add(host, "span", "", trDesc);
   add(host, "span", "spec-sep", "·");
   add(host, "span", "", modeDesc);
+  if (state.track === "computer_use") {
+    const zh = state.lang === "zh";
+    const guide = add(host, "a", "replay-guide", zh ? "复现轨迹与测试模型 ↗" : "Replay or test your model ↗");
+    guide.href = new URL(zh ? "../track_e/README_CN.md" : "../track_e/README.md", $("protocol-link").href).href;
+    guide.target = "_blank";
+    guide.rel = "noopener noreferrer";
+  }
 }
 
 function applyLanguage() {
@@ -2159,6 +2192,7 @@ function trackDisplayLabel(track) {
   if (track === "grasp_planning") return dict.track_b;
   if (track === "closed_loop_vla") return dict.track_vla;
   if (track === "agentic_rua") return dict.track_rua;
+  if (track === "computer_use") return dict.track_cua;
   return track;
 }
 
@@ -2197,6 +2231,8 @@ function closeShowcaseModal() {
 function renderShowcase(entries) {
   const dict = t();
   const track = state.track;
+  document.querySelector(".showcase-section").hidden = track === "computer_use";
+  if (track === "computer_use") return;
   const mode = activeMode();
   const key = `${state.lang}|${track}|${mode}|${entries.length}|${entries[0]?.meta.submission_id || ""}`;
   if (state.showcaseKey === key) return;
@@ -2375,7 +2411,7 @@ function chooseTrack(tab) {
 }
 
 function chooseMode(modeKey) {
-  if (!MODES.includes(modeKey)) return;
+  if (!allowedMode(state.track, modeKey)) return;
   state.modes[state.track] = modeKey;
   state.expanded = null;
   state.zoom = null;
@@ -2399,6 +2435,7 @@ function buildCurrentLatex(entries) {
     grasp_planning: "Grasp Planning (Track B)",
     closed_loop_vla: "Closed-Loop VLA (Track C2)",
     agentic_rua: "Agentic Robots / RUA (Track D)",
+    computer_use: "Computer-Use Agents (Track E)",
   };
   const trackTitle = trackTitles[state.track] || state.track;
   const cols = [

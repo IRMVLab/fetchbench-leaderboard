@@ -90,6 +90,7 @@ h1 span { color: var(--accent); }
 .slice-spec { margin: 10px 0 0; padding: 8px 13px; border-radius: 9px; background: #edf3ee; border: 1px solid var(--rule); color: #2b443c; font-size: .77rem; line-height: 1.48; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .slice-spec strong { color: var(--dark); font-weight: 740; }
 .slice-spec .spec-sep { color: #9ab0a5; }
+.slice-spec .replay-guide { margin-left: auto; color: var(--dark); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 .controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.35fr); gap: 10px; margin: 12px 0 10px; }
 .controls label { display: grid; gap: 4px; font-size: .72rem; font-weight: 740; color: #364e46; }
