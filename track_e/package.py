@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from replay import ROOT, extract, viewer
+from replay import ROOT, extract, tasks, viewer
 
 # Never walk the working tree or include a raw run directory.
 FILES = """
@@ -24,6 +24,31 @@ schemas/meta.schema.json schemas/per_task.schema.json schemas/summary.schema.jso
 tests/test_track_e_systems.py tests/test_robot_console.py tests/test_track_e_kit.py
 """.split()
 NAMES = ("gpt", "gpt-freefall", "deepseek", "deepseek-freefall")
+DATA_GUIDE = """# FetchBench++ Track E trajectories
+
+Use the companion Track E kit or the repository. The simulation requires Chrome, the SDK
+and the original FetchBench assets. No provider login or API key is needed for replay.
+
+Extract the archive next to the kit. From the kit directory, run the following command
+with PATH set to one of the paths in `index.json` under `../fetchbench-trajectories/`.
+
+    python3 track_e/replay.py simulate PATH/clicks.json --html
+
+For the historical GPT direct E2 campaign (`codex/E2` with null `vamp_limits`), add
+`--legacy-panda` to reproduce the original adapter. New model runs always use the FR3
+patch installed by `bash track_e/setup.sh e2`. All other recordings use the default replay.
+
+Each task pairs the executed pixel clicks with `trajectory.npz`. The replay checks its
+SHA-256 and compares every position. Read the settled state and subsequent steps with
+`numpy.load(path, allow_pickle=False)["qpos"]`. The first seven columns hold arm joint
+angles and the next two hold the finger positions. See `comparison.json` in the new run.
+
+The index uses `codex` for GPT direct, `freefall` for GPT with Freefall, `deepseek_cua`
+for DeepSeek max and `deepseek_freefall` for DeepSeek with Freefall. The systems used
+different planning, reasoning, history and timing settings. Null wall budgets are
+uncapped. The `passed` field is the local console outcome. Retain failed attempts in
+aggregate results. See the Track E protocol for official scoring.
+"""
 
 
 def index(items):
@@ -68,24 +93,28 @@ def build(output, demos, campaigns=()):
 
         if campaigns:
             records = []
+            expected = {(p, task[0]) for p in ("E1", "E2") for task in tasks()}
             for root in campaigns:
                 paths = sorted(root.glob("*/*/*/result.json"))
-                if len(paths) != 104:
+                if len(paths) != len(expected):
                     raise ValueError("Expected one completed campaign with 104 results per directory")
+                remaining = expected.copy()
+                source = None
                 for path in paths:
                     trace, directory = extract(path)
+                    source = source or trace["source"]
+                    key = (trace["profile"], trace["case"])
+                    if trace["source"] != source or key not in remaining:
+                        raise ValueError("Expected one system and one attempt per profile and task")
+                    remaining.remove(key)
                     name = trace["source"] + "/" + trace["profile"] + "/" + trace["case"]
                     put(name + "/clicks.json", json.dumps(trace, indent=2) + "\n")
                     put(name + "/trajectory.npz", (directory / "trajectory.npz").read_bytes())
-                    records.append(dict(path=name, **{k: trace[k] for k in ("profile", "case", "model", "source",
-                                                                           "ticks", "reason", "passed", "grasped")}))
+                    fields = ("profile", "case", "model", "source", "vamp_limits", "effort", "wall_budget_s",
+                              "elapsed_s", "ticks", "reason", "passed", "grasped", "holding", "fetched")
+                    records.append(dict(path=name, **{k: trace[k] for k in fields}))
             put("index.json", json.dumps(records, indent=2))
-            put("README.md", "# Track E trajectories\n\nEach folder has the recorded MuJoCo qpos array and "
-                "pixel clicks. From the Track E kit, run\n\n    python3 track_e/replay.py simulate PATH/clicks.json "
-                "--reference PATH/trajectory.npz\n\nRead qpos with numpy.load(path, allow_pickle=False). "
-                "The four systems used different planning, effort, and timing settings. "
-                "The GPT direct campaign predates the FR3 limits patch. Compare hardware and adapter versions "
-                "before interpreting differences. Results are local research records.\n")
+            put("README.md", DATA_GUIDE)
         else:
             for name in FILES + [f"track_e/examples/{n}.{ext}" for n in NAMES for ext in ("json", "npz")]:
                 put(name, (ROOT / name).read_bytes())

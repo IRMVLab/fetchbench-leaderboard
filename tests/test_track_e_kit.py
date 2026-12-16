@@ -84,3 +84,49 @@ def test_html_is_self_contained_and_escapes_data(tmp_path, kit):
     text = replay.viewer({"turns": [], "model": "</script><script>bad()</script>"}, tmp_path)
     assert "data:image/png;base64," in text and "/*REPLAY_DATA*/" not in text
     assert "</script><script>bad()" not in text and "default-src 'none'" in text
+
+
+def test_reference_selection_and_legacy_guard(tmp_path, kit):
+    _, replay, _ = kit
+    path = tmp_path / "clicks.json"
+    assert replay.reference_for(path) is None
+    (tmp_path / "trajectory.npz").touch()
+    assert replay.reference_for(path) == tmp_path / "trajectory.npz"
+    assert replay.reference_for(tmp_path / "unrelated.json") is None
+    path.with_suffix(".npz").touch()
+    assert replay.reference_for(path) == path.with_suffix(".npz")
+    for name in ("gpt", "gpt-freefall", "deepseek"):
+        trace = json.loads((ROOT / f"track_e/examples/{name}.json").read_text())
+        with pytest.raises(ValueError, match="pre-patch"):
+            replay.replay(trace, tmp_path / "replay", legacy_panda=True)
+
+
+def test_campaign_archive_pairs_and_validates_tasks(tmp_path, kit, monkeypatch):
+    _, _, package = kit
+    monkeypatch.setattr(package, "tasks", lambda: [("basket",)])
+    records = {}
+    for profile, name in (("E1", "gpt"), ("E2", "gpt-freefall")):
+        folder = tmp_path / "run/codex" / profile / "basket"
+        folder.mkdir(parents=True)
+        (folder / "result.json").touch()
+        doc = json.loads((ROOT / f"track_e/examples/{name}.json").read_text())
+        doc["source"] = "codex"
+        records[profile] = doc
+        (folder / "trajectory.npz").write_bytes((ROOT / f"track_e/examples/{name}.npz").read_bytes())
+    monkeypatch.setattr(package, "extract", lambda f: (records[f.parents[1].name], f.parent))
+    target = tmp_path / "data.zip"
+    package.build(target, [], [tmp_path / "run"])
+    with zipfile.ZipFile(target) as archive:
+        prefix = "fetchbench-trajectories/"
+        index = json.loads(archive.read(prefix + "index.json"))
+        assert {r["path"] for r in index} == {"codex/E1/basket", "codex/E2/basket"}
+        for row in index:
+            base = prefix + row["path"]
+            trace = json.loads(archive.read(base + "/clicks.json"))
+            assert trace["trajectory_sha256"] == hashlib.sha256(archive.read(base + "/trajectory.npz")).hexdigest()
+    records["E2"]["source"] = "freefall"
+    with pytest.raises(ValueError, match="one system"):
+        package.build(tmp_path / "mixed.zip", [], [tmp_path / "run"])
+    records["E2"].update(source="codex", profile="E1")
+    with pytest.raises(ValueError, match="one system"):
+        package.build(tmp_path / "duplicate.zip", [], [tmp_path / "run"])

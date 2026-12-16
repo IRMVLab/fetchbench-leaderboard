@@ -54,13 +54,25 @@ python3 track_e/replay.py simulate track_e/examples/deepseek.json
 | `deepseek.json` | DeepSeek max · E2 | RigidObjDrawerShelf_0__t0 | 502.8 秒取回成功，超过 300 秒 |
 | `deepseek-freefall.json` | DeepSeek + Freefall · E1 | RigidObjLargeShelf_0__t1 | 机械臂发生运动，未取回 |
 
-程序会自动读取同目录、同名的 NPZ 原始轨迹，逐帧比对。加 `--html` 可生成新仿真的离线回放。若原始轨迹另存于其他路径，用 `--reference` 指定。
+程序会自动读取同目录、同名的 NPZ 原始轨迹，逐帧比对。对于导出的 `clicks.json`，也会自动查找旁边的 `trajectory.npz`。加 `--html` 可生成新仿真的离线回放。若原始轨迹另存于其他路径，用 `--reference` 指定。
 
 ```sh
 python3 track_e/replay.py simulate track_e/examples/gpt.json --reference track_e/examples/gpt.npz
 ```
 
 查看输出目录里的 `comparison.json`。它会记录点击与动作是否一致、从哪一轮起步数或命令数有差异。传入原始轨迹后，`qpos_identical` 和 `qpos_max_abs_delta` 分别表示逐帧位置是否完全一致和最大绝对偏差。用 `numpy.load(path, allow_pickle=False)["qpos"]` 读取机械臂与物体位置，第 0 行为静置后的初始状态。版本、字体和渲染差异都可能影响复现。重新调用模型会产生新的决策。
+
+### 从完整轨迹包任选一题
+
+将单独提供的轨迹包解压到复现包旁边。打开 `../fetchbench-trajectories/index.json`，用 `path` 找到某次尝试。目录名 `codex`、`freefall`、`deepseek_cua` 和 `deepseek_freefall` 分别对应 GPT 直连、GPT + Freefall、DeepSeek 直连和 DeepSeek + Freefall。每组包含 E1 和 E2 各 52 题，包含失败和零运动记录。
+
+```sh
+data=../fetchbench-trajectories
+python3 track_e/replay.py simulate "$data/deepseek_cua/E2/desk/clicks.json" --html
+python3 track_e/replay.py simulate "$data/codex/E2/desk/clicks.json" --legacy-panda
+```
+
+第二条命令专用于修复 VAMP 前的 GPT 直连 E2 历史记录，其 `vamp_limits` 为空。旧版本会拒绝部分在 FR3 限位内的动作。省略 `--legacy-panda` 可观察修复对同一组点击的影响。新测试始终使用安装步骤中的 FR3 补丁。回放失败的任务也能逐帧一致，任务是否成功和复现是否一致是两个独立结果。
 
 ## 3 · 用自己的模型测试
 
@@ -104,4 +116,4 @@ python3 track_e/replay.py export runs/robot-console/my-ds/deepseek/E2/desk/resul
 
 检查截图后，可以分享导出的目录。导出内容不含模型笔记、API 响应或本机路径。原始运行目录另存有决策、点击、机器人指令和审计记录。每次测试请使用新目录，汇报评测时保留失败回合。
 
-运行 `python3 track_e/package.py dist/track-e.zip` 可打包源码和四份点击样例。若持有原始记录，给打包命令加 `--demos` 并按上表顺序指定四个匹配的 `result.json`，即可附带原始截图与位置数组。加 `--campaigns` 并指定完整的 104 回合目录，可另打包轨迹数据集。解压后可通过 `sha256sum -c SHA256SUMS` 检查完整性。渲染样例遵守 [FetchBench](https://github.com/princeton-vl/FetchBench-CORL2024) 上游数据条款。
+运行 `python3 track_e/package.py dist/track-e.zip` 可打包源码、四份点击样例和对应的位置数组。若持有原始记录，给打包命令加 `--demos` 并按上表顺序指定四个匹配的 `result.json`，即可附带原始截图和离线播放器。加 `--campaigns` 并指定完整的 104 回合目录，可另打包轨迹数据集。解压后可通过 `sha256sum -c SHA256SUMS` 检查完整性。渲染样例遵守 [FetchBench](https://github.com/princeton-vl/FetchBench-CORL2024) 上游数据条款。

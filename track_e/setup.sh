@@ -43,6 +43,8 @@ for feature in "$@"; do
       patch --batch -o "$dst/vamp_adapter.new" "$dst/vamp_adapter.orig" < scripts/patches/vamp-fr3.patch
       check_hash 634c044ac54471d176061487bf4b965d75ad918dce6b2010e987a0de1ab81da7 "$dst/vamp_adapter.new"
       mv "$dst/vamp_adapter.new" "$dst/vamp_adapter.py"
+      # Separate import used exclusively by replay.py --legacy-panda.
+      cp "$dst/vamp_adapter.orig" "$dst/vamp_adapter_legacy.py"
       ;;
     deepseek)
       dst=$base/track-e-cua

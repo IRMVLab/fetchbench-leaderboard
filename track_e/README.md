@@ -55,13 +55,25 @@ The four examples illustrate selected trajectories. Use the full task suite for 
 | `deepseek.json` | DeepSeek max · E2 | RigidObjDrawerShelf_0__t0 | Returned in 502.8 s, outside 300 s |
 | `deepseek-freefall.json` | DeepSeek via Freefall · E1 | RigidObjLargeShelf_0__t1 | Motion without a successful fetch |
 
-The runner automatically compares a matching sibling NPZ file. Add `--html` to watch the new simulation offline. For a separately saved trajectory, specify its path.
+The runner automatically compares a matching sibling NPZ file. For an exported `clicks.json`, it also checks for `trajectory.npz` alongside it. Add `--html` to watch the new simulation offline. For a separately saved trajectory, specify its path.
 
 ```sh
 python3 track_e/replay.py simulate track_e/examples/gpt.json --reference track_e/examples/gpt.npz
 ```
 
 `comparison.json` reports executed clicks, command agreement, divergent turns and step counts. With a reference it also compares every MuJoCo `qpos` value, including object positions. Load the array with `numpy.load(path, allow_pickle=False)["qpos"]`. The first row is the settled starting state. Array length is ticks + 1. A file hash checks the NPZ bytes. Physics, planner, font and rendering versions can affect replay even with fixed clicks. A fresh model run can choose entirely different clicks.
+
+### Choose any attempt from the trajectory archive
+
+Extract the separate data ZIP beside the kit. Find a `path` in `../fetchbench-trajectories/index.json`. The directories `codex`, `freefall`, `deepseek_cua` and `deepseek_freefall` correspond to GPT direct, GPT with Freefall, DeepSeek direct and DeepSeek with Freefall. Each campaign includes 52 tasks per profile, including failures and attempts with no motion.
+
+```sh
+data=../fetchbench-trajectories
+python3 track_e/replay.py simulate "$data/deepseek_cua/E2/desk/clicks.json" --html
+python3 track_e/replay.py simulate "$data/codex/E2/desk/clicks.json" --legacy-panda
+```
+
+The second command reproduces the historical GPT direct E2 run with null `vamp_limits`. The original VAMP adapter rejected some movements within FR3 limits. Omit `--legacy-panda` to see how the patch affects the same clicks. New evaluations use the corrected FR3 adapter from setup. A failed attempt can replay exactly. Check replay fidelity separately from task success.
 
 ## 3 · Run your own model
 
@@ -105,4 +117,4 @@ python3 track_e/replay.py export runs/robot-console/my-ds/deepseek/E2/desk/resul
 
 Share the exported folder after reviewing its screenshots. The exporter omits model notes, API data and host paths. Local run folders also contain `client.jsonl`, `mouse.jsonl`, `actions.jsonl` when commands were issued, and `diagnostics.json`. Use a new output folder for each attempt. Keep unsuccessful attempts in any reported evaluation.
 
-Build the source kit with `python3 track_e/package.py dist/track-e.zip`. The source kit includes the four small click traces. To include original screenshots and reference arrays, pass `--demos` followed by the four matching result paths in table order. A separate data ZIP can be created with `--campaigns` followed by complete 104-episode directories. Verify an extracted kit with `sha256sum -c SHA256SUMS`. The upstream [FetchBench](https://github.com/princeton-vl/FetchBench-CORL2024) data terms apply to the rendered examples.
+Build the source kit with `python3 track_e/package.py dist/track-e.zip`. The source kit includes four click traces and their reference arrays. To include original screenshots and the offline player, pass `--demos` followed by the four matching result paths in table order. A separate data ZIP can be created with `--campaigns` followed by complete 104-episode directories. Verify an extracted kit with `sha256sum -c SHA256SUMS`. The upstream [FetchBench](https://github.com/princeton-vl/FetchBench-CORL2024) data terms apply to the rendered examples.

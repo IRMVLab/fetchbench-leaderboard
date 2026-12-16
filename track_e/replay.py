@@ -90,9 +90,22 @@ def viewer(trace, folder):
     return Path(__file__).with_name("viewer.html").read_text().replace("/*REPLAY_DATA*/null", data)
 
 
-def replay(trace, output, reference=None, html=False):
+def reference_for(path):
+    sibling = path.with_suffix(".npz")
+    if sibling.is_file():
+        return sibling
+    paired = path.with_name("trajectory.npz")
+    if path.name == "clicks.json" and paired.is_file():
+        return paired
+    return None
+
+
+def replay(trace, output, reference=None, html=False, legacy_panda=False):
     """Replay only validated pixel coordinates. Recorded command text never controls the simulator."""
     validate(trace)
+    if legacy_panda:
+        check(trace["profile"] == "E2" and trace["source"] == "codex" and trace.get("vamp_limits") is None,
+              "--legacy-panda is only for pre-patch GPT direct E2 records")
     env = environment()
     if not env.get("FETCHBENCH_ASSETS"):
         raise ValueError("Set FETCHBENCH_ASSETS first")
@@ -109,6 +122,11 @@ def replay(trace, output, reference=None, html=False):
     pilot = Pilot(Path(env["FETCHBENCH_ASSETS"]), output)
     different = []
     try:
+        if legacy_panda:
+            from vamp_adapter_legacy import VAMPPlannerAdapter
+            planner = VAMPPlannerAdapter(max_iterations=120000, point_radius_m=0.006)
+            planner.warmup()
+            pilot.sim.planners["vamp"] = planner
         pilot.start(trace["case"], MODES[trace["profile"]])
         with sync_playwright() as driver:
             browser = driver.chromium.launch(channel="chrome", headless=True)
@@ -129,6 +147,8 @@ def replay(trace, output, reference=None, html=False):
                   for a in read_lines(folder / "actions.jsonl")]
         mouse = read_lines(folder / "mouse.jsonl")
         report = dict(kind="offline_click_replay", source=trace["source"], profile=trace["profile"],
+                      vamp_limits="legacy_panda" if legacy_panda else
+                      (diag.get("vamp_identity") or {}).get("joint_limits"),
                       case=trace["case"], turns=len(mouse), clicks=sum(m["executed"] for m in mouse),
                       clicks_match=all(m["executed"] == len(m["clicks"]) for m in mouse),
                       actions_match=events == trace["actions"], differing_turns=different,
@@ -165,6 +185,8 @@ def main():
     sim.add_argument("trace", type=Path)
     sim.add_argument("--output", type=Path)
     sim.add_argument("--reference", type=Path, help="Optional original trajectory.npz for numeric comparison")
+    sim.add_argument("--legacy-panda", action="store_true",
+                     help="Reproduce the historical GPT direct E2 run with its original VAMP limits")
     sim.add_argument("--html", action="store_true", help="Render a self-contained viewer of the new simulation")
     args = parser.parse_args()
     if args.op == "export":
@@ -178,9 +200,8 @@ def main():
     else:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
         dest = args.output or ROOT / "runs/robot-console" / ("replay-" + stamp)
-        sibling = args.trace.with_suffix(".npz")
-        reference = args.reference or (sibling if sibling.is_file() else None)
-        report = replay(json.loads(args.trace.read_text()), dest, reference, args.html)
+        reference = args.reference or reference_for(args.trace)
+        report = replay(json.loads(args.trace.read_text()), dest, reference, args.html, args.legacy_panda)
         print(json.dumps(report, indent=2))
         print(dest.resolve())
 
