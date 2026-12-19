@@ -2,11 +2,12 @@
 
 [English](README.md) | **简体中文**
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.25782-B31B1B.svg)](https://arxiv.org/abs/2612.25782)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![在线榜单](https://img.shields.io/badge/Live_Leaderboard-IRMVLab_Pages-2F5E57.svg)](https://irmvlab.github.io/fetchbench-leaderboard/)
 [![Protocol v2.1.0](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.1.0-246744.svg)](https://github.com/IRMVLab/fetchbench-protocol)
 
-面向 FetchBench 固定 **52 任务**评测集的 GitHub Pages 公开排行榜与提交证据校验系统，覆盖**联合抓取-运动（主榜 C1）、运动规划（赛道 A）、抓取规划（赛道 B）、闭环 VLA 策略（赛道 C2）、具身智能体 RUA（赛道 D）和[计算机操作智能体（赛道 E）](protocols/track_e.md)**六个赛道，底层由 **[fetchbench-protocol v2.1.0](https://github.com/IRMVLab/fetchbench-protocol)** 驱动，并基于 [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html)。
+面向 FetchBench 固定 **52 任务**评测集的 GitHub Pages 公开排行榜与提交证据校验系统，覆盖**联合抓取-运动（主榜 C1）、运动规划（赛道 A）、抓取规划（赛道 B）、闭环 VLA 策略（赛道 C2）、具身智能体 RUA（赛道 D）和[计算机操作智能体（赛道 E）](protocols/track_e.md)**六个赛道，配套论文 **[Where Does Cluttered Manipulation Stand? A Six-Paradigm SOTA Audit on FetchBench++（arXiv:2612.25782）](https://arxiv.org/abs/2612.25782)**，底层由 **[fetchbench-protocol v2.1.0](https://github.com/IRMVLab/fetchbench-protocol)** 驱动，并基于 [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html)。
 
 <p align="center">
   <img src="site/assets/showcase/showcase_4cat_strictcf.gif" alt="FetchBench++ 四类场景 StrictCF 严格零碰撞成功回放" width="88%">
@@ -124,14 +125,15 @@ python3 scripts/plot_paper_figures.py --style ai --layout double \
 
 ## 引用格式（Citation）
 
-如果你在研究中使用了 FetchBench++ 评测协议或公开排行榜，请**同时引用**本项目与原始 **FetchBench** 基准论文：
+如果你在研究中使用了 FetchBench++ 实证审计论文、评测协议或公开排行榜，请**同时引用**本论文（[arXiv:2612.25782](https://arxiv.org/abs/2612.25782)）与原始 **FetchBench** 基准论文：
 
 ```bibtex
-@misc{zhou2026fetchbenchprotocol,
-  title   = {FetchBench++: Standardized Evaluation Protocol, Exact-Mesh Audit, and Public Leaderboard for Cluttered Fetch Manipulation},
+@article{zhou2026fetchbenchplusplus,
+  title   = {Where Does Cluttered Manipulation Stand? A Six-Paradigm SOTA Audit on FetchBench++},
   author  = {Zhou, Yixuan and Huang, Tianyu and Wang, Hesheng},
+  journal = {arXiv preprint arXiv:2612.25782},
   year    = {2026},
-  url     = {https://github.com/IRMVLab/fetchbench-protocol}
+  url     = {https://arxiv.org/abs/2612.25782}
 }
 
 @inproceedings{han2024fetchbench,

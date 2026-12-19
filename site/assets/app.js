@@ -74,6 +74,7 @@ const SHOWCASE_CARDS = {
 const I18N = {
   en: {
     page_title: "FetchBench++ · Public Leaderboard",
+    nav_paper: "Paper (arXiv) ↗",
     nav_sdk: "Protocol SDK ↗",
     nav_protocol: "Protocol ↗",
     nav_submit: "Submit ↗",
@@ -382,6 +383,7 @@ const I18N = {
   },
   zh: {
     page_title: "FetchBench++ · 公开排行榜",
+    nav_paper: "论文 (arXiv) ↗",
     nav_sdk: "协议 SDK ↗",
     nav_protocol: "评测协议 ↗",
     nav_submit: "提交成绩 ↗",
@@ -939,6 +941,7 @@ function applyLanguage() {
   const dict = t();
   document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
   document.title = dict.page_title;
+  if ($("paper-link")) $("paper-link").textContent = dict.nav_paper;
   $("sdk-link").textContent = dict.nav_sdk;
   $("protocol-link").textContent = dict.nav_protocol;
   $("submit-link").textContent = dict.nav_submit;

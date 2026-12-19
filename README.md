@@ -2,11 +2,12 @@
 
 **English** | [简体中文](README_CN.md)
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.25782-B31B1B.svg)](https://arxiv.org/abs/2612.25782)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Live Leaderboard](https://img.shields.io/badge/Live_Leaderboard-IRMVLab_Pages-2F5E57.svg)](https://irmvlab.github.io/fetchbench-leaderboard/)
 [![Protocol v2.1.0](https://img.shields.io/badge/Protocol-fetchbench--protocol%20v2.1.0-246744.svg)](https://github.com/IRMVLab/fetchbench-protocol)
 
-A GitHub Pages leaderboard and evidence checker spanning **six manipulation paradigms** on the fixed **52-task** FetchBench evaluation suite — **Joint Grasp-Motion (Main Track C1)**, **Motion Planning (Track A)**, **Grasp Planning (Track B)**, **Closed-Loop VLA (Track C2)**, **Agentic Robots / RUA (Track D)**, and **[Computer-Use Agents (Track E)](protocols/track_e.md)** — powered by **[fetchbench-protocol v2.1.0](https://github.com/IRMVLab/fetchbench-protocol)** and grounded in [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html).
+A GitHub Pages leaderboard and evidence checker spanning **six manipulation paradigms** on the fixed **52-task** FetchBench evaluation suite — **Joint Grasp-Motion (Main Track C1)**, **Motion Planning (Track A)**, **Grasp Planning (Track B)**, **Closed-Loop VLA (Track C2)**, **Agentic Robots / RUA (Track D)**, and **[Computer-Use Agents (Track E)](protocols/track_e.md)** — accompanying **[Where Does Cluttered Manipulation Stand? A Six-Paradigm SOTA Audit on FetchBench++ (arXiv:2612.25782)](https://arxiv.org/abs/2612.25782)**, powered by **[fetchbench-protocol v2.1.0](https://github.com/IRMVLab/fetchbench-protocol)**, and grounded in [Han et al., CoRL 2024](https://proceedings.mlr.press/v270/han25a.html).
 
 <p align="center">
   <img src="site/assets/showcase/showcase_4cat_strictcf.gif" alt="FetchBench++ StrictCF Zero-Collision Rollouts across On Table, In Drawer, On Shelf, and In Basket" width="88%">
@@ -116,14 +117,15 @@ Useful flags: `--label-mode smart|all` (default `smart` declutters dense Pareto 
 
 ## Citation
 
-If you use the FetchBench++ protocol or leaderboard in your research, please cite **both** this project and the original **FetchBench** benchmark:
+If you use the FetchBench++ audit, protocol, or leaderboard in your research, please cite **both** our paper ([arXiv:2612.25782](https://arxiv.org/abs/2612.25782)) and the original **FetchBench** benchmark:
 
 ```bibtex
-@misc{zhou2026fetchbenchprotocol,
-  title   = {FetchBench++: Standardized Evaluation Protocol, Exact-Mesh Audit, and Public Leaderboard for Cluttered Fetch Manipulation},
+@article{zhou2026fetchbenchplusplus,
+  title   = {Where Does Cluttered Manipulation Stand? A Six-Paradigm SOTA Audit on FetchBench++},
   author  = {Zhou, Yixuan and Huang, Tianyu and Wang, Hesheng},
+  journal = {arXiv preprint arXiv:2612.25782},
   year    = {2026},
-  url     = {https://github.com/IRMVLab/fetchbench-protocol}
+  url     = {https://arxiv.org/abs/2612.25782}
 }
 
 @inproceedings{han2024fetchbench,
